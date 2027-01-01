@@ -1,0 +1,3192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Terms of Service — GEAH Systems</title>
+<meta name="description" content="The commercial terms for a GEAH Systems website build: $1,500 flat, 8 custom pages, 10 days, nothing due until you approve the homepage preview, 65% then 35%, and full ownership at launch." />
+<meta name="theme-color" content="#0B1220" />
+<meta name="robots" content="index, follow" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Terms of Service — GEAH Systems" />
+<meta property="og:description" content="$1,500 flat. 8 pages. Nothing due until you approve the preview. You own everything at launch." />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5/index.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/jetbrains-mono@5/index.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif@5/400.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif@5/400-italic.css" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ink: { 950:'#070B14', 900:'#0B1220', 850:'#0E1628', 800:'#152036', 700:'#22304E', 600:'#31426B' },
+          gold: { 50:'#FFF4DC', 200:'#FFE3A3', 300:'#FFD37A', 400:'#FFB224', 500:'#F59E0B', 600:'#D97706' },
+          ember: { 400:'#FF7A3D', 500:'#FF5A1F', 600:'#E8480F', 700:'#C2410C' },
+          ocean: { 400:'#4C8DFF', 500:'#2E6BE6' },
+          leaf: { 400:'#2FD483', 500:'#12B76A', 700:'#067647' },
+          paper: { 50:'#FBF8F3', 100:'#F4EFE6', 200:'#EAE2D3' },
+          hair: { DEFAULT:'#E6DECF', strong:'#D8CDB8' },
+          ink2: '#171C28',
+          slate2: { 700:'#3C4254', 500:'#5C6270', 400:'#8A8F9C', 300:'#AEB4C2', 200:'#CBD0DB' }
+        },
+        fontFamily: {
+          sans: ['"Inter Variable"','-apple-system','BlinkMacSystemFont','"Segoe UI"','sans-serif'],
+          mono: ['"JetBrains Mono Variable"','"SF Mono"','Consolas','monospace'],
+          serif: ['"Instrument Serif"','Georgia','serif']
+        },
+        boxShadow: {
+          md2: '0 14px 30px -14px rgba(11,18,32,.18), 0 2px 6px -2px rgba(11,18,32,.06)',
+          lg2: '0 34px 64px -26px rgba(11,18,32,.26), 0 8px 20px -10px rgba(11,18,32,.10)'
+        }
+      }
+    }
+  };
+</script>
+<link rel="stylesheet" href="style.css" />
+<noscript><style>.reveal{opacity:1!important;transform:none!important}.tm-tools{display:none!important}</style></noscript>
+
+<style>
+/* ============================================================
+   TERMS OF SERVICE — page system (tm- namespace)
+   Self-contained. Loads after style.css and wins on ties.
+   ============================================================ */
+:root{
+  --tm-offset:150px;
+  --tm-rule:rgba(23,28,40,.055);
+  --tm-read:1;
+}
+
+.tm-block{ scroll-margin-top:var(--tm-offset); }
+
+/* ---------- Type ---------- */
+.tm-title{
+  font-size:clamp(2.2rem,5.2vw,3.7rem);
+  font-weight:900; letter-spacing:-.042em; line-height:1.03;
+  margin:0 0 20px;
+}
+.tm-h2{
+  font-size:calc(clamp(1.3rem,2.5vw,1.8rem) * var(--tm-read));
+  font-weight:900; letter-spacing:-.03em; line-height:1.16;
+  margin:0; color:var(--ink2);
+}
+.tm-h2.text-white{ color:#fff; }
+.tm-lede{
+  font-size:clamp(1rem,1.5vw,1.125rem);
+  line-height:1.7; color:var(--s300);
+  max-width:56ch; margin:0;
+}
+
+/* ---------- Hero ---------- */
+.tm-hero{ padding:76px 0 78px; }
+@media(min-width:1024px){ .tm-hero{ padding:100px 0 94px; } }
+.tm-hero-grid{ display:grid; grid-template-columns:1fr; gap:40px; align-items:start; }
+@media(min-width:1024px){
+  .tm-hero-grid{ grid-template-columns:1.14fr .86fr; gap:58px; align-items:center; }
+}
+.tm-meta{ display:flex; flex-wrap:wrap; gap:8px; margin-top:26px; }
+.tm-meta-item{
+  display:inline-flex; align-items:center; gap:7px;
+  padding:7px 14px; border-radius:999px;
+  border:1px solid rgba(255,255,255,.15);
+  background:rgba(255,255,255,.045);
+  font-family:var(--font-mono); font-size:10.5px;
+  letter-spacing:.04em; color:var(--s300);
+}
+.tm-meta-item svg{ width:13px; height:13px; flex-shrink:0; color:var(--gold-400); }
+.tm-meta-item strong{ color:var(--gold-300); font-weight:700; }
+.tm-hero-fine{
+  margin:18px 0 0;
+  font-family:var(--font-mono); font-size:10.5px; letter-spacing:.05em;
+  color:var(--s400);
+}
+
+/* ---------- Deal card ---------- */
+.tm-deal{
+  position:relative;
+  padding:26px 24px 22px;
+  border-radius:20px;
+  border:1px solid rgba(255,178,36,.32);
+  background:linear-gradient(180deg,rgba(245,158,11,.1),rgba(14,22,40,.86));
+  box-shadow:0 34px 68px -28px rgba(0,0,0,.75), inset 0 1px 0 rgba(255,255,255,.07);
+}
+.tm-deal::before{
+  content:''; position:absolute; left:24px; right:24px; top:0; height:2px;
+  border-radius:0 0 3px 3px;
+  background:linear-gradient(90deg,var(--leaf-500),var(--gold-400) 48%,var(--ember-500));
+}
+.tm-deal-label{
+  display:inline-flex; align-items:center; gap:8px;
+  font-family:var(--font-mono); font-size:10px; font-weight:600;
+  text-transform:uppercase; letter-spacing:.14em;
+  color:var(--gold-300); margin-bottom:18px;
+}
+.tm-deal-rows{ display:flex; flex-direction:column; gap:6px; margin-bottom:20px; }
+.tm-deal-row{
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding:11px 13px; border-radius:11px;
+  border:1px solid rgba(255,255,255,.09);
+  background:rgba(7,11,20,.44);
+}
+.tm-deal-row--free{ border-color:rgba(18,183,106,.34); background:rgba(18,183,106,.09); }
+.tm-deal-key{
+  font-family:var(--font-mono); font-size:9.5px; font-weight:600;
+  text-transform:uppercase; letter-spacing:.12em; color:var(--s400);
+}
+.tm-deal-row--free .tm-deal-key{ color:var(--leaf-400); }
+.tm-deal-val{
+  font-family:var(--font-mono); font-size:1.05rem; font-weight:700;
+  letter-spacing:-.03em; color:#fff; font-variant-numeric:tabular-nums;
+}
+.tm-deal-row--free .tm-deal-val{ color:var(--leaf-400); }
+.tm-deal-split{ padding-top:18px; border-top:1px solid rgba(255,255,255,.1); }
+.tm-deal-split-title{
+  display:block; margin-bottom:11px;
+  font-family:var(--font-mono); font-size:9px; font-weight:700;
+  text-transform:uppercase; letter-spacing:.14em; color:var(--s400);
+}
+.tm-deal-bar{
+  display:flex; height:34px; border-radius:10px; overflow:hidden;
+  border:1px solid rgba(255,255,255,.11); margin-bottom:10px;
+}
+.tm-deal-bar span{ display:grid; place-items:center; }
+.tm-deal-bar em{ font-style:normal; font-family:var(--font-mono); font-size:11px; font-weight:700; }
+.tm-deal-bar-a{ width:65%; background:linear-gradient(135deg,var(--gold-400),var(--ember-500)); color:#221503; }
+.tm-deal-bar-b{ width:35%; background:rgba(255,255,255,.07); color:var(--s200); }
+.tm-deal-keys{
+  display:flex; flex-wrap:wrap; gap:12px;
+  font-family:var(--font-mono); font-size:10px; color:var(--s400);
+}
+.tm-deal-keys span{ display:inline-flex; align-items:center; gap:6px; }
+.tm-dot{ width:7px; height:7px; border-radius:50%; flex-shrink:0; }
+.tm-dot--a{ background:linear-gradient(135deg,var(--gold-400),var(--ember-500)); }
+.tm-dot--b{ background:rgba(255,255,255,.3); }
+.tm-deal-link{
+  display:flex; align-items:center; justify-content:space-between; gap:9px;
+  margin-top:18px; padding-top:16px;
+  border-top:1px solid rgba(255,255,255,.1);
+  font-family:var(--font-mono); font-size:10.5px; font-weight:700;
+  text-transform:uppercase; letter-spacing:.07em;
+  color:var(--gold-300); text-decoration:none;
+  transition:color .18s var(--ease);
+}
+.tm-deal-link svg{ width:14px; height:14px; flex-shrink:0; transition:transform .2s var(--ease); }
+.tm-deal-link:hover{ color:var(--gold-200); }
+.tm-deal-link:hover svg{ transform:translateX(4px); }
+
+/* ---------- Reading toolbar ---------- */
+.tm-tools{
+  position:sticky; top:var(--header-h); z-index:40;
+  background:rgba(11,18,32,.95);
+  backdrop-filter:blur(16px) saturate(170%);
+  -webkit-backdrop-filter:blur(16px) saturate(170%);
+  border-bottom:1px solid rgba(255,255,255,.09);
+}
+.tm-tools-inner{
+  display:flex; align-items:center; gap:10px;
+  padding:11px 0;
+}
+@media(max-width:1023px){ .tm-tools-inner{ flex-wrap:wrap; gap:8px; } }
+
+/* search */
+.tm-search{
+  display:flex; align-items:center; gap:9px;
+  flex:1; min-width:180px;
+  padding:0 9px 0 13px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,.14);
+  background:rgba(255,255,255,.045);
+  cursor:text;
+  transition:border-color .2s var(--ease), background .2s var(--ease), box-shadow .2s var(--ease);
+}
+.tm-search:focus-within{
+  border-color:rgba(255,178,36,.55);
+  background:rgba(245,158,11,.08);
+  box-shadow:0 0 0 3px rgba(245,158,11,.12);
+}
+.tm-search > svg{ width:15px; height:15px; flex-shrink:0; color:var(--gold-400); }
+.tm-search input{
+  flex:1; min-width:0;
+  padding:11px 0;
+  border:0; outline:0; background:transparent;
+  font-family:var(--font-sans); font-size:16px; color:#fff;
+}
+.tm-search input::placeholder{ color:var(--s400); font-size:13px; }
+.tm-search input::-webkit-search-cancel-button{ display:none; }
+.tm-search-count{
+  flex-shrink:0;
+  font-family:var(--font-mono); font-size:9.5px; font-weight:700;
+  padding:4px 8px; border-radius:999px;
+  background:rgba(255,178,36,.16); color:var(--gold-300);
+  font-variant-numeric:tabular-nums;
+}
+.tm-search-count[hidden]{ display:none; }
+.tm-search-clear{
+  display:grid; place-items:center;
+  width:28px; height:28px; flex-shrink:0;
+  border-radius:8px; cursor:pointer;
+  border:0; background:rgba(255,255,255,.08); color:var(--s200);
+  transition:background .18s var(--ease), color .18s var(--ease);
+}
+.tm-search-clear svg{ width:12px; height:12px; }
+.tm-search-clear:hover{ background:rgba(232,72,15,.26); color:#FFC7A8; }
+.tm-search-clear[hidden]{ display:none; }
+@media(max-width:1023px){ .tm-search{ order:1; width:100%; flex:none; } }
+
+/* control cluster */
+.tm-ctrls{ display:flex; align-items:center; gap:7px; flex-shrink:0; }
+@media(max-width:1023px){
+  .tm-ctrls{ order:2; width:100%; overflow-x:auto; padding-bottom:2px; scrollbar-width:none; }
+  .tm-ctrls::-webkit-scrollbar{ display:none; }
+}
+.tm-ctrl{
+  display:inline-flex; align-items:center; gap:7px;
+  flex-shrink:0;
+  padding:9px 13px; border-radius:11px; cursor:pointer;
+  border:1px solid rgba(255,255,255,.13);
+  background:rgba(255,255,255,.035);
+  font-family:var(--font-mono); font-size:10px; font-weight:700;
+  text-transform:uppercase; letter-spacing:.07em;
+  color:var(--s300); white-space:nowrap;
+  transition:background .18s var(--ease), color .18s var(--ease), border-color .18s var(--ease), transform .12s var(--ease);
+}
+.tm-ctrl svg{ width:14px; height:14px; flex-shrink:0; }
+.tm-ctrl:hover{ background:rgba(245,158,11,.11); border-color:rgba(255,178,36,.42); color:var(--gold-300); }
+.tm-ctrl:active{ transform:scale(.96); }
+.tm-ctrl.is-on{
+  background:linear-gradient(135deg,var(--gold-400),var(--ember-500));
+  border-color:transparent; color:#221503;
+}
+.tm-ctrl:disabled{ opacity:.34; cursor:not-allowed; }
+.tm-ctrl--icon{ padding:9px 11px; }
+.tm-ctrl--icon span{ display:none; }
+.tm-size-val{
+  font-family:var(--font-mono); font-size:10px; font-weight:700;
+  color:var(--gold-300); min-width:30px; text-align:center;
+  font-variant-numeric:tabular-nums;
+}
+.tm-divider-v{ width:1px; height:24px; background:rgba(255,255,255,.12); flex-shrink:0; }
+@media(max-width:1023px){ .tm-divider-v{ display:none; } }
+
+/* progress rail under toolbar */
+.tm-progress{
+  position:absolute; left:0; right:0; bottom:-1px; height:2px;
+  background:rgba(255,255,255,.07);
+}
+.tm-progress i{
+  display:block; height:100%; width:0;
+  background:linear-gradient(90deg,var(--leaf-500),var(--gold-400) 50%,var(--ember-500));
+  transition:width .12s linear;
+}
+
+/* ---------- Layout ---------- */
+.tm-layout{ display:grid; grid-template-columns:1fr; gap:30px; align-items:start; }
+@media(min-width:1024px){ .tm-layout{ grid-template-columns:268px 1fr; gap:52px; } }
+
+/* ---------- Sidebar ---------- */
+.tm-side{ display:none; }
+@media(min-width:1024px){
+  .tm-side{ display:block; position:sticky; top:calc(var(--header-h) + 84px); }
+}
+.tm-toc{
+  position:relative;
+  padding:20px 15px 16px; margin-bottom:14px;
+  border-radius:17px;
+  border:1px solid var(--hair);
+  background:#fff;
+  box-shadow:var(--shadow-md);
+  max-height:calc(100vh - 250px);
+  overflow-y:auto;
+  scrollbar-width:thin;
+  scrollbar-color:var(--gold-500) var(--paper-100);
+}
+.tm-toc::-webkit-scrollbar{ width:7px; }
+.tm-toc::-webkit-scrollbar-track{ background:var(--paper-100); border-radius:99px; }
+.tm-toc::-webkit-scrollbar-thumb{ background:var(--gold-500); border-radius:99px; border:0; }
+.tm-toc::-webkit-scrollbar-thumb:hover{ background:var(--ember-600); }
+.tm-toc-head{
+  display:flex; align-items:baseline; justify-content:space-between; gap:10px;
+  margin-bottom:12px; padding:0 8px;
+}
+.tm-toc-title{
+  font-family:var(--font-mono); font-size:9px; font-weight:700;
+  text-transform:uppercase; letter-spacing:.15em; color:var(--s400);
+}
+.tm-toc-pct{
+  font-family:var(--font-mono); font-size:9.5px; font-weight:700;
+  color:var(--ember-600); font-variant-numeric:tabular-nums;
+}
+.tm-toc-link{
+  display:flex; align-items:center; gap:10px;
+  padding:9px 10px; border-radius:9px;
+  font-size:12.5px; font-weight:600; color:var(--s500);
+  text-decoration:none;
+  transition:background .18s var(--ease), color .18s var(--ease), opacity .18s var(--ease);
+}
+.tm-toc-link span{
+  font-family:var(--font-mono); font-size:9.5px; font-weight:700;
+  color:var(--hair-strong); flex-shrink:0;
+  transition:color .18s var(--ease);
+}
+.tm-toc-link em{
+  font-style:normal; margin-left:auto; flex-shrink:0;
+  font-family:var(--font-mono); font-size:8.5px; font-weight:700;
+  color:var(--gold-600);
+}
+.tm-toc-link:hover{ background:var(--paper-100); color:var(--ink2); }
+.tm-toc-link.is-on{
+  background:linear-gradient(135deg,var(--gold-400),var(--ember-500));
+  color:#221503;
+}
+.tm-toc-link.is-on span{ color:rgba(34,21,3,.62); }
+.tm-toc-link.is-muted{ opacity:.32; }
+
+.tm-side-card{
+  padding:18px 16px 14px;
+  border-radius:17px;
+  border:1px solid var(--gold-200);
+  background:linear-gradient(170deg,var(--gold-50),#fff 72%);
+}
+.tm-side-card-title{
+  display:block; margin-bottom:10px; padding:0 8px;
+  font-family:var(--font-mono); font-size:9px; font-weight:700;
+  text-transform:uppercase; letter-spacing:.15em; color:var(--s400);
+}
+.tm-side-link{
+  display:flex; align-items:center; gap:9px;
+  padding:10px; border-radius:9px;
+  font-size:12.5px; font-weight:600; color:var(--s700);
+  text-decoration:none;
+  transition:background .18s var(--ease), color .18s var(--ease);
+}
+.tm-side-link svg{ width:15px; height:15px; flex-shrink:0; color:var(--ember-600); }
+.tm-side-link:hover{ background:#fff; color:var(--ember-700); }
+
+/* ---------- Document ---------- */
+.tm-doc{ position:relative; min-width:0; }
+.tm-doc::before{
+  content:''; position:absolute; inset:-10px -14px; z-index:0;
+  pointer-events:none; border-radius:18px;
+  background-image:repeating-linear-gradient(to bottom, var(--tm-rule) 0 1px, transparent 1px 34px);
+  -webkit-mask-image:linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
+  mask-image:linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
+  opacity:.85;
+}
+.tm-doc > *{ position:relative; z-index:1; }
+
+/* status strip */
+.tm-status{
+  display:flex; align-items:center; justify-content:space-between; gap:14px;
+  flex-wrap:wrap;
+  padding:13px 17px; margin-bottom:26px;
+  border-radius:13px;
+  border:1px solid var(--hair);
+  background:#fff;
+}
+.tm-status-left{ display:flex; align-items:center; gap:11px; flex-wrap:wrap; min-width:0; }
+.tm-status-text{
+  font-family:var(--font-mono); font-size:11.5px; font-weight:600;
+  letter-spacing:.03em; color:var(--s700);
+}
+.tm-status-text strong{ color:var(--ember-700); }
+.tm-status-chip{
+  display:inline-flex; align-items:center; gap:6px;
+  font-family:var(--font-mono); font-size:9px; font-weight:700;
+  text-transform:uppercase; letter-spacing:.1em;
+  padding:5px 10px; border-radius:999px;
+  border:1px solid rgba(18,183,106,.34);
+  background:rgba(18,183,106,.1); color:var(--leaf-700);
+}
+.tm-status-chip svg{ width:11px; height:11px; }
+.tm-status-chip[hidden]{ display:none; }
+.tm-status-reset{
+  font-family:var(--font-mono); font-size:9.5px; font-weight:700;
+  text-transform:uppercase; letter-spacing:.1em;
+  padding:7px 13px; border-radius:999px; cursor:pointer;
+  border:1px solid var(--hair-strong); background:transparent; color:var(--s500);
+  transition:border-color .2s var(--ease), color .2s var(--ease), background .2s var(--ease);
+}
+.tm-status-reset:hover{ border-color:var(--ember-600); color:var(--ember-600); background:var(--gold-50); }
+.tm-status-reset[hidden]{ display:none; }
+
+/* intro */
+.tm-intro{
+  padding:24px 26px; margin-bottom:34px;
+  border-radius:17px;
+  border:1px solid var(--hair);
+  border-left:3px solid var(--gold-400);
+  background:#fff;
+}
+.tm-intro p{
+  margin:0 0 14px;
+  font-size:calc(15px * var(--tm-read)); line-height:1.76; color:var(--s700);
+}
+.tm-intro p:last-child{ margin-bottom:0; }
+.tm-intro strong{ color:var(--ink2); }
+
+/* sections */
+.tm-section{ margin-bottom:42px; }
+.tm-section:last-of-type{ margin-bottom:0; }
+.tm-section[hidden]{ display:none; }
+.tm-section-head{
+  display:flex; align-items:center; gap:14px;
+  padding-bottom:14px; margin-bottom:18px;
+  border-bottom:2px solid var(--hair);
+}
+.tm-num{
+  display:grid; place-items:center;
+  width:38px; height:38px; flex-shrink:0;
+  border-radius:12px;
+  background:var(--ink-900); color:var(--gold-300);
+  font-family:var(--font-mono); font-size:12px; font-weight:700;
+  transition:background .3s var(--ease), color .3s var(--ease), transform .3s var(--ease);
+}
+.tm-section.is-current .tm-num{
+  background:linear-gradient(135deg,var(--gold-400),var(--ember-500));
+  color:#221503; transform:scale(1.06);
+}
+.tm-section-head .tm-h2{ flex:1; min-width:0; }
+.tm-anchor{
+  display:inline-flex; align-items:center; gap:6px;
+  flex-shrink:0;
+  padding:7px 12px; border-radius:999px; cursor:pointer;
+  border:1px solid var(--hair); background:#fff;
+  font-family:var(--font-mono); font-size:9px; font-weight:700;
+  text-transform:uppercase; letter-spacing:.08em; color:var(--s400);
+  opacity:0;
+  transition:opacity .2s var(--ease), border-color .2s var(--ease), color .2s var(--ease), background .2s var(--ease);
+}
+.tm-anchor svg{ width:12px; height:12px; flex-shrink:0; }
+.tm-section-head:hover .tm-anchor, .tm-anchor:focus-visible{ opacity:1; }
+.tm-anchor:hover{ border-color:var(--gold-400); background:var(--gold-50); color:var(--ember-600); }
+.tm-anchor.is-copied{
+  opacity:1; border-color:rgba(18,183,106,.45);
+  background:rgba(18,183,106,.1); color:var(--leaf-700);
+}
+@media (hover:none){ .tm-anchor{ opacity:1; } }
+
+/* plain-english marginalia */
+.tm-plain{
+  position:relative;
+  display:flex; align-items:flex-start; gap:13px;
+  margin:0 0 20px; padding:16px 18px 15px;
+  border-radius:14px;
+  border:1px solid var(--gold-200);
+  border-left:3px solid var(--gold-500);
+  background:linear-gradient(120deg,var(--gold-50),#fff 78%);
+}
+.tm-plain[hidden]{ display:none; }
+.tm-plain-mark{
+  flex-shrink:0;
+  font-family:var(--font-serif); font-style:italic;
+  font-size:30px; line-height:.8; color:var(--gold-500);
+  margin-top:2px;
+}
+.tm-plain-body{ min-width:0; }
+.tm-plain-label{
+  display:block; margin-bottom:5px;
+  font-family:var(--font-mono); font-size:8.5px; font-weight:700;
+  text-transform:uppercase; letter-spacing:.15em; color:var(--ember-600);
+}
+.tm-plain-body p{
+  margin:0;
+  font-size:calc(13.5px * var(--tm-read)); line-height:1.66;
+  color:var(--s700); font-weight:500;
+}
+.tm-plain-body strong{ color:var(--ink2); }
+
+/* prose */
+.tm-prose p{
+  margin:0 0 16px;
+  font-size:calc(15px * var(--tm-read)); line-height:1.78; color:var(--s700);
+  max-width:70ch;
+}
+.tm-prose p:last-child{ margin-bottom:0; }
+.tm-prose strong{ color:var(--ink2); font-weight:700; }
+.tm-prose a{
+  color:var(--ember-600); font-weight:600;
+  text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:2px;
+}
+.tm-prose a:hover{ color:var(--ember-700); }
+.tm-prose code{
+  font-family:var(--font-mono); font-size:.87em;
+  padding:2px 7px; border-radius:6px;
+  background:var(--paper-100); border:1px solid var(--hair);
+  color:var(--ink2); word-break:break-word;
+}
+.tm-mark{
+  background:rgba(255,178,36,.4); color:inherit;
+  border-radius:3px; padding:0 2px;
+  box-shadow:inset 0 -2px 0 rgba(232,72,15,.45);
+}
+
+/* lists */
+.tm-list{ list-style:none; margin:0 0 18px; padding:0; display:flex; flex-direction:column; gap:10px; }
+.tm-list--tight{ gap:7px; margin-bottom:0; }
+.tm-list li{
+  position:relative; padding-left:26px;
+  font-size:calc(14.5px * var(--tm-read)); line-height:1.68; color:var(--s700);
+}
+.tm-list li::before{
+  content:''; position:absolute; left:0; top:3px;
+  width:16px; height:16px; border-radius:50%;
+  background:var(--gold-50) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E8480F' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/9px no-repeat;
+  border:1px solid var(--gold-200);
+}
+.tm-list--x li::before{
+  background:rgba(194,65,12,.09) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C2410C' stroke-width='3.2' stroke-linecap='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E") center/9px no-repeat;
+  border-color:rgba(194,65,12,.22);
+}
+.tm-list--dot li::before{
+  width:7px; height:7px; top:8px; left:5px;
+  background:var(--gold-500); border:0;
+  box-shadow:0 0 0 3px rgba(245,158,11,.16);
+}
+.tm-list li strong{ color:var(--ink2); }
+.tm-list--tight li{ font-size:calc(13px * var(--tm-read)); padding-left:23px; }
+.tm-list--tight li::before{ width:14px; height:14px; background-size:8px; }
+
+.tm-ol{ margin:0 0 18px; padding:0; list-style:none; counter-reset:tmol; display:flex; flex-direction:column; gap:11px; }
+.tm-ol li{
+  position:relative; padding-left:34px; counter-increment:tmol;
+  font-size:calc(14.5px * var(--tm-read)); line-height:1.68; color:var(--s700);
+}
+.tm-ol li::before{
+  content:counter(tmol,decimal-leading-zero);
+  position:absolute; left:0; top:1px;
+  width:24px; height:24px; display:grid; place-items:center;
+  border-radius:8px;
+  background:var(--ink-900); color:var(--gold-300);
+  font-family:var(--font-mono); font-size:9.5px; font-weight:700;
+}
+.tm-ol li strong{ color:var(--ink2); }
+
+/* callouts */
+.tm-callout{
+  margin:0 0 18px; padding:17px 19px;
+  border-radius:13px;
+  border-left:3px solid var(--gold-400);
+  background:var(--gold-50);
+  font-size:calc(14px * var(--tm-read)); line-height:1.72; color:var(--s700);
+}
+.tm-callout strong{ color:var(--ink2); }
+.tm-callout--good{ border-left-color:var(--leaf-500); background:rgba(18,183,106,.07); }
+.tm-callout--warn{ border-left-color:var(--ember-600); background:rgba(232,72,15,.06); }
+.tm-callout--info{ border-left-color:var(--ocean-500); background:rgba(46,107,230,.06); }
+
+/* tables */
+.tm-table-wrap{ overflow-x:auto; margin:0 0 18px; border-radius:13px;
+  scrollbar-width:thin; scrollbar-color:var(--gold-500) var(--paper-100); }
+.tm-table-wrap::-webkit-scrollbar{ height:7px; }
+.tm-table-wrap::-webkit-scrollbar-track{ background:var(--paper-100); border-radius:99px; }
+.tm-table-wrap::-webkit-scrollbar-thumb{ background:var(--gold-500); border-radius:99px; }
+.tm-table{
+  width:100%; min-width:460px; border-collapse:collapse;
+  border:1px solid var(--hair); border-radius:13px; overflow:hidden;
+  font-size:calc(13.5px * var(--tm-read));
+}
+.tm-table th, .tm-table td{
+  padding:13px 16px; text-align:left; vertical-align:top;
+  border-bottom:1px solid var(--hair); line-height:1.6;
+}
+.tm-table thead th{
+  background:var(--paper-100);
+  font-family:var(--font-mono); font-size:9.5px; font-weight:700;
+  text-transform:uppercase; letter-spacing:.1em; color:var(--s500);
+  white-space:nowrap;
+}
+.tm-table tbody td{ color:var(--s700); }
+.tm-table tbody td:first-child{ font-weight:600; color:var(--ink2); }
+.tm-table tbody td strong{
+  color:var(--ember-700); font-family:var(--font-mono); font-variant-numeric:tabular-nums;
+}
+.tm-table tbody tr:last-child td{ border-bottom:0; }
+.tm-table tbody tr:hover td{ background:var(--paper-50); }
+.tm-table-total td{ background:var(--gold-50) !important; font-weight:700; }
+
+/* cards */
+.tm-cards{ display:grid; grid-template-columns:1fr; gap:12px; margin:0 0 18px; }
+@media(min-width:700px){ .tm-cards{ grid-template-columns:1fr 1fr; } }
+.tm-card{
+  padding:20px 20px 18px; border-radius:15px;
+  border:1px solid var(--hair); background:#fff;
+  transition:border-color .25s var(--ease), transform .25s var(--ease);
+}
+.tm-card:hover{ border-color:var(--gold-300); transform:translateY(-3px); }
+.tm-card-key{
+  display:block; margin-bottom:12px; padding-bottom:10px;
+  border-bottom:1px solid var(--hair);
+  font-family:var(--font-mono); font-size:9.5px; font-weight:700;
+  text-transform:uppercase; letter-spacing:.13em; color:var(--ember-600);
+}
+
+/* definitions */
+.tm-defs{ display:flex; flex-direction:column; gap:8px; margin:0 0 18px; }
+.tm-def{
+  display:grid; grid-template-columns:158px 1fr; gap:16px;
+  padding:14px 17px; border-radius:12px;
+  border:1px solid var(--hair); background:var(--paper-50);
+}
+.tm-def-key{
+  font-family:var(--font-mono); font-size:10px; font-weight:700;
+  text-transform:uppercase; letter-spacing:.11em; color:var(--ember-600);
+  padding-top:2px;
+}
+.tm-def-val{ font-size:calc(13.5px * var(--tm-read)); line-height:1.65; color:var(--s700); }
+@media(max-width:600px){ .tm-def{ grid-template-columns:1fr; gap:5px; } }
+
+/* steps */
+.tm-steps{ display:flex; flex-direction:column; gap:8px; margin:0 0 18px; }
+.tm-step{
+  display:flex; align-items:flex-start; gap:13px;
+  padding:14px 16px; border-radius:12px;
+  border:1px solid var(--hair); background:var(--paper-50);
+}
+.tm-step-tag{
+  flex-shrink:0; min-width:76px; text-align:center;
+  padding:6px 10px; border-radius:8px;
+  background:var(--ink-900); color:var(--gold-300);
+  font-family:var(--font-mono); font-size:9.5px; font-weight:700; letter-spacing:.05em;
+}
+.tm-step-tag--free{ background:rgba(18,183,106,.14); border:1px solid rgba(18,183,106,.35); color:var(--leaf-700); }
+.tm-step-tag--pay{ background:linear-gradient(135deg,var(--gold-400),var(--ember-500)); color:#221503; }
+.tm-step strong{ display:block; font-size:calc(13.5px * var(--tm-read)); font-weight:700; color:var(--ink2); margin-bottom:2px; }
+.tm-step em{ font-style:normal; display:block; font-size:calc(12px * var(--tm-read)); line-height:1.6; color:var(--s500); }
+
+/* ---------- Acknowledgement ---------- */
+.tm-ack{
+  margin-top:44px; padding:28px 28px 24px;
+  border-radius:20px;
+  border:1px solid var(--hair);
+  background:linear-gradient(165deg,#fff,var(--paper-100));
+  box-shadow:var(--shadow-md);
+}
+.tm-ack-head{ display:flex; align-items:flex-start; gap:15px; margin-bottom:20px; }
+.tm-ack-icon{
+  display:grid; place-items:center;
+  width:46px; height:46px; flex-shrink:0;
+  border-radius:14px;
+  border:1px solid var(--gold-200); background:var(--gold-50);
+  color:var(--ember-600);
+}
+.tm-ack-icon svg{ width:21px; height:21px; }
+.tm-ack-title{
+  font-size:1.15rem; font-weight:900; letter-spacing:-.025em;
+  color:var(--ink2); margin:0 0 6px;
+}
+.tm-ack-note{ margin:0; font-size:13px; line-height:1.65; color:var(--s500); max-width:62ch; }
+.tm-ack-note strong{ color:var(--ink2); }
+
+.tm-ack-form{ display:flex; flex-direction:column; gap:14px; }
+.tm-ack-check{
+  display:flex; align-items:flex-start; gap:12px;
+  padding:15px 16px; border-radius:13px;
+  border:1.5px solid var(--hair-strong); background:#fff;
+  cursor:pointer;
+  transition:border-color .2s var(--ease), background .2s var(--ease);
+}
+.tm-ack-check:hover{ border-color:var(--gold-400); background:var(--gold-50); }
+.tm-ack-check.is-checked{ border-color:var(--leaf-500); background:rgba(18,183,106,.06); }
+.tm-ack-check input{ position:absolute; opacity:0; width:1px; height:1px; }
+.tm-ack-box{
+  display:grid; place-items:center;
+  width:24px; height:24px; flex-shrink:0; margin-top:1px;
+  border-radius:8px; border:2px solid var(--hair-strong);
+  background:#fff; color:transparent;
+  transition:background .2s var(--ease), border-color .2s var(--ease), color .2s var(--ease), transform .2s var(--ease);
+}
+.tm-ack-box svg{ width:13px; height:13px; }
+.tm-ack-check input:checked ~ .tm-ack-box{
+  background:linear-gradient(135deg,var(--leaf-500),#0EA05C);
+  border-color:transparent; color:#fff; transform:scale(1.05);
+}
+.tm-ack-check input:focus-visible ~ .tm-ack-box{ outline:2px solid var(--gold-500); outline-offset:2px; }
+.tm-ack-check-text{ font-size:13.5px; line-height:1.6; color:var(--ink2); font-weight:600; }
+.tm-ack-check-text small{ display:block; margin-top:3px; font-size:11.5px; font-weight:400; color:var(--s500); }
+
+.tm-ack-row{ display:flex; gap:12px; flex-wrap:wrap; align-items:flex-end; }
+.tm-ack-field{ flex:1; min-width:200px; display:flex; flex-direction:column; gap:6px; }
+.tm-ack-label{
+  font-family:var(--font-mono); font-size:9.5px; font-weight:700;
+  text-transform:uppercase; letter-spacing:.12em; color:var(--s700);
+}
+.tm-ack-input{
+  width:100%; padding:12px 14px; border-radius:11px;
+  border:1.5px solid var(--hair-strong); background:#fff;
+  font-family:var(--font-sans); font-size:16px; color:var(--ink2);
+  outline:none;
+  transition:border-color .2s var(--ease), box-shadow .2s var(--ease);
+}
+.tm-ack-input:focus{ border-color:var(--gold-500); box-shadow:0 0 0 3px rgba(245,158,11,.14); }
+.tm-ack-btn{ flex-shrink:0; }
+.tm-ack-btn:disabled{ opacity:.42; cursor:not-allowed; transform:none !important; filter:none !important; }
+
+.tm-ack-receipt{
+  display:flex; align-items:center; gap:16px; flex-wrap:wrap;
+  padding:20px 22px; border-radius:15px;
+  border:1px solid rgba(18,183,106,.36);
+  background:linear-gradient(120deg,rgba(18,183,106,.08),#fff 70%);
+  animation:tmFade .4s var(--ease);
+}
+.tm-ack-receipt[hidden]{ display:none; }
+@keyframes tmFade{ from{ opacity:0; transform:translateY(8px); } to{ opacity:1; transform:none; } }
+.tm-stamp{
+  display:grid; place-items:center;
+  width:66px; height:66px; flex-shrink:0;
+  border-radius:50%;
+  border:2px dashed var(--leaf-500);
+  color:var(--leaf-700);
+  transform:rotate(-7deg);
+  font-family:var(--font-mono); font-size:9px; font-weight:700;
+  text-transform:uppercase; letter-spacing:.1em;
+  text-align:center; line-height:1.25;
+}
+.tm-stamp span{ display:block; font-size:15px; letter-spacing:0; }
+.tm-ack-receipt-body{ flex:1; min-width:220px; }
+.tm-ack-receipt-title{
+  font-size:14.5px; font-weight:800; letter-spacing:-.02em;
+  color:var(--ink2); margin:0 0 5px;
+}
+.tm-ack-receipt-meta{
+  margin:0; font-family:var(--font-mono); font-size:11px;
+  line-height:1.7; color:var(--s500);
+}
+.tm-ack-receipt-meta strong{ color:var(--ink2); }
+.tm-ack-clear{
+  font-family:var(--font-mono); font-size:9.5px; font-weight:700;
+  text-transform:uppercase; letter-spacing:.1em;
+  padding:9px 14px; border-radius:999px; cursor:pointer;
+  border:1px solid var(--hair-strong); background:#fff; color:var(--s500);
+  transition:border-color .2s var(--ease), color .2s var(--ease);
+}
+.tm-ack-clear:hover{ border-color:var(--ember-600); color:var(--ember-600); }
+
+/* ---------- Contact cards ---------- */
+.tm-contact-grid{ display:grid; grid-template-columns:1fr; gap:12px; margin:0 0 18px; }
+@media(min-width:700px){ .tm-contact-grid{ grid-template-columns:repeat(3,1fr); } }
+.tm-contact-card{
+  display:flex; flex-direction:column;
+  padding:22px 20px 18px; border-radius:16px;
+  border:1px solid var(--hair); background:#fff;
+  text-decoration:none;
+  transition:transform .25s var(--ease), border-color .25s var(--ease), box-shadow .25s var(--ease);
+}
+.tm-contact-card:hover{ transform:translateY(-4px); border-color:var(--gold-300); box-shadow:var(--shadow-md); }
+.tm-contact-icon{
+  display:grid; place-items:center;
+  width:42px; height:42px; margin-bottom:16px;
+  border-radius:13px;
+  border:1px solid var(--gold-200); background:var(--gold-50); color:var(--ember-600);
+}
+.tm-contact-icon svg{ width:19px; height:19px; }
+.tm-contact-key{
+  font-family:var(--font-mono); font-size:9px; font-weight:700;
+  text-transform:uppercase; letter-spacing:.13em; color:var(--s400); margin-bottom:7px;
+}
+.tm-contact-val{
+  font-size:14px; font-weight:800; letter-spacing:-.01em; color:var(--ink2);
+  margin-bottom:9px; word-break:break-word;
+}
+.tm-contact-note{ font-size:11.5px; line-height:1.6; color:var(--s500); }
+
+/* endnote */
+.tm-endnote{
+  display:flex; align-items:flex-start; gap:15px;
+  margin-top:32px; padding:22px 24px;
+  border-radius:16px;
+  border:1px solid rgba(76,141,255,.28);
+  background:rgba(46,107,230,.06);
+}
+.tm-endnote-icon{ flex-shrink:0; color:var(--ocean-500); }
+.tm-endnote-icon svg{ width:21px; height:21px; }
+.tm-endnote p{ margin:0; font-size:13.5px; line-height:1.72; color:var(--s700); }
+.tm-endnote strong{ color:var(--ink2); }
+.tm-endnote a{ color:var(--ember-600); font-weight:700; }
+
+/* ---------- Empty state ---------- */
+.tm-empty{
+  padding:44px 30px 38px; border-radius:20px;
+  border:1px dashed var(--hair-strong); background:#fff;
+  text-align:center;
+}
+.tm-empty[hidden]{ display:none; }
+.tm-empty-icon{
+  display:grid; place-items:center;
+  width:62px; height:62px; margin:0 auto 18px;
+  border-radius:19px;
+  border:1px solid var(--gold-200); background:var(--gold-50); color:var(--ember-600);
+}
+.tm-empty-icon svg{ width:28px; height:28px; }
+.tm-empty-title{
+  font-size:clamp(1.15rem,2.4vw,1.45rem); font-weight:900; letter-spacing:-.03em;
+  color:var(--ink2); margin:0 0 10px;
+}
+.tm-empty-title span{ color:var(--ember-600); }
+.tm-empty-text{ margin:0 auto 22px; max-width:50ch; font-size:14px; line-height:1.7; color:var(--s500); }
+.tm-empty-actions{ display:flex; flex-wrap:wrap; gap:11px; justify-content:center; }
+
+/* ---------- Mobile contents sheet ---------- */
+.tm-sheet{ position:fixed; inset:0; z-index:2600; display:flex; align-items:flex-end; }
+.tm-sheet[hidden]{ display:none; }
+.tm-sheet-backdrop{
+  position:absolute; inset:0; background:rgba(7,11,20,.7);
+  backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+  animation:tmFade .28s var(--ease);
+}
+.tm-sheet-card{
+  position:relative; z-index:1; width:100%;
+  max-height:82vh; display:flex; flex-direction:column;
+  border-radius:22px 22px 0 0;
+  border:1px solid var(--hair); border-bottom:0;
+  background:var(--paper-50);
+  box-shadow:0 -30px 70px -24px rgba(0,0,0,.6);
+  animation:tmSheetUp .34s var(--ease);
+  padding-bottom:env(safe-area-inset-bottom);
+}
+@keyframes tmSheetUp{ from{ transform:translateY(100%); } to{ transform:none; } }
+.tm-sheet-head{
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding:18px 20px 14px; border-bottom:1px solid var(--hair);
+}
+.tm-sheet-title{
+  font-family:var(--font-mono); font-size:10px; font-weight:700;
+  text-transform:uppercase; letter-spacing:.15em; color:var(--s500);
+}
+.tm-sheet-x{
+  display:grid; place-items:center; width:34px; height:34px;
+  border-radius:10px; cursor:pointer;
+  border:1px solid var(--hair-strong); background:#fff; color:var(--s500);
+}
+.tm-sheet-x svg{ width:14px; height:14px; }
+.tm-sheet-list{
+  overflow-y:auto; padding:12px 14px 20px;
+  display:flex; flex-direction:column; gap:3px;
+  scrollbar-width:thin; scrollbar-color:var(--gold-500) var(--paper-100);
+}
+.tm-sheet-list::-webkit-scrollbar{ width:7px; }
+.tm-sheet-list::-webkit-scrollbar-track{ background:var(--paper-100); }
+.tm-sheet-list::-webkit-scrollbar-thumb{ background:var(--gold-500); border-radius:99px; }
+.tm-sheet-link{
+  display:flex; align-items:center; gap:12px;
+  padding:14px 14px; border-radius:12px;
+  font-size:14.5px; font-weight:600; color:var(--ink2);
+  text-decoration:none;
+  transition:background .18s var(--ease);
+}
+.tm-sheet-link span{
+  font-family:var(--font-mono); font-size:10px; font-weight:700;
+  color:var(--gold-600); flex-shrink:0;
+}
+.tm-sheet-link.is-on{
+  background:linear-gradient(135deg,var(--gold-400),var(--ember-500)); color:#221503;
+}
+.tm-sheet-link.is-on span{ color:rgba(34,21,3,.62); }
+.tm-sheet-link.is-muted{ opacity:.34; }
+
+/* ---------- Compact density ---------- */
+.tm-doc.is-compact .tm-section{ margin-bottom:26px; }
+.tm-doc.is-compact .tm-section-head{ padding-bottom:10px; margin-bottom:12px; }
+.tm-doc.is-compact .tm-prose p{ margin-bottom:11px; line-height:1.62; }
+.tm-doc.is-compact .tm-list{ gap:6px; margin-bottom:13px; }
+.tm-doc.is-compact .tm-list li{ line-height:1.55; }
+.tm-doc.is-compact .tm-plain{ padding:12px 15px; margin-bottom:14px; }
+.tm-doc.is-compact .tm-callout{ padding:13px 15px; margin-bottom:13px; }
+.tm-doc.is-compact .tm-table th, .tm-doc.is-compact .tm-table td{ padding:9px 13px; }
+.tm-doc.is-compact .tm-intro{ padding:18px 20px; margin-bottom:24px; }
+.tm-doc.is-compact::before{ background-image:repeating-linear-gradient(to bottom, var(--tm-rule) 0 1px, transparent 1px 28px); }
+
+/* ---------- Responsive ---------- */
+@media(max-width:767px){
+  .tm-hero{ padding:56px 0 58px; }
+  .tm-deal{ padding:22px 20px 18px; }
+  .tm-intro{ padding:20px 20px; }
+  .tm-section{ margin-bottom:34px; }
+  .tm-section-head{ gap:11px; padding-bottom:12px; margin-bottom:15px; }
+  .tm-num{ width:34px; height:34px; border-radius:10px; font-size:11px; }
+  .tm-ack{ padding:22px 20px 20px; }
+  .tm-ack-row{ flex-direction:column; align-items:stretch; }
+  .tm-ack-btn{ width:100%; justify-content:center; }
+  .tm-endnote{ padding:20px 20px; }
+  .tm-empty{ padding:34px 22px 30px; }
+  .tm-empty-actions .btn{ width:100%; justify-content:center; }
+}
+@media(max-width:479px){
+  .tm-hero{ padding:44px 0 46px; }
+  .tm-title{ font-size:clamp(1.9rem,8vw,2.4rem) !important; }
+  .tm-h2{ font-size:calc(clamp(1.15rem,5.2vw,1.45rem) * var(--tm-read)) !important; }
+  .tm-lede{ font-size:15px; }
+  .tm-meta-item{ font-size:9.5px; padding:6px 11px; }
+  .tm-anchor span{ display:none; }
+  .tm-anchor{ padding:8px; }
+  .tm-intro{ padding:18px 16px; }
+  .tm-plain{ padding:13px 14px; gap:10px; }
+  .tm-plain-mark{ font-size:24px; }
+  .tm-callout{ padding:14px 15px; }
+  .tm-card{ padding:17px 16px 15px; }
+  .tm-def{ padding:12px 14px; }
+  .tm-step{ padding:12px 13px; gap:10px; }
+  .tm-step-tag{ min-width:66px; font-size:8.5px; padding:5px 7px; }
+  .tm-contact-card{ padding:19px 17px 16px; }
+  .tm-deal-val{ font-size:.95rem; }
+  .tm-ack{ padding:20px 16px 18px; }
+  .tm-stamp{ width:56px; height:56px; font-size:8px; }
+  .tm-status{ padding:11px 14px; }
+}
+@media(max-width:359px){
+  .tm-section-head{ flex-wrap:wrap; }
+  .tm-step{ flex-direction:column; }
+  .tm-step-tag{ align-self:flex-start; }
+}
+@media (hover:none) and (pointer:coarse){
+  .tm-card:hover, .tm-contact-card:hover{ transform:none; }
+  .tm-toc-link{ padding:11px 10px; }
+  .tm-ctrl{ padding:11px 14px; }
+  .tm-ctrl--icon{ padding:11px 12px; }
+}
+
+/* ---------- Print ---------- */
+@media print{
+  .site-header, .topbar-phone, .to-top, #mobile-menu, .mobile-backdrop,
+  .tm-tools, .tm-side, .tm-anchor, .tm-status, .tm-empty, .tm-sheet,
+  .tm-hero .glow, .hero-grid, .cta-bg-image, .section-bg,
+  footer, .tm-deal-link, #cta, .tm-ack-form, .tm-ack-clear,
+  .relative.bg-ink-850{ display:none !important; }
+  body{ background:#fff !important; color:#000 !important; }
+  body::after{ display:none !important; }
+  .tm-hero{ background:#fff !important; color:#000 !important; padding:0 0 20px !important; }
+  .tm-title, .tm-h2, .tm-lede{ color:#000 !important; }
+  .serif-grad{ background:none !important; -webkit-text-fill-color:#000 !important; color:#000 !important; }
+  .tm-meta-item{ border-color:#999 !important; background:#fff !important; color:#000 !important; }
+  .tm-meta-item strong{ color:#000 !important; }
+  .tm-deal{ border-color:#999 !important; background:#fff !important; box-shadow:none !important; }
+  .tm-deal-row{ border-color:#bbb !important; background:#fff !important; }
+  .tm-deal-key, .tm-deal-val{ color:#000 !important; }
+  .tm-layout{ display:block !important; }
+  .tm-doc::before{ display:none !important; }
+  .tm-section{ page-break-inside:avoid; margin-bottom:22px; }
+  .tm-section[hidden]{ display:block !important; }
+  .tm-num{ background:#eee !important; color:#000 !important; }
+  .tm-plain, .tm-callout, .tm-card, .tm-def, .tm-step, .tm-intro, .tm-endnote, .tm-ack, .tm-ack-receipt{
+    background:#fff !important; border-color:#999 !important; color:#000 !important; box-shadow:none !important;
+  }
+  .tm-prose p, .tm-list li, .tm-ol li, .tm-table td, .tm-plain-body p{ color:#000 !important; }
+  .tm-mark{ background:none !important; box-shadow:none !important; font-weight:700; }
+  a[href^="http"]::after{ content:" (" attr(href) ")"; font-size:9pt; color:#555; }
+  .wrap{ max-width:none !important; padding:0 !important; }
+}
+@media (prefers-reduced-motion: reduce){
+  .tm-toc-link, .tm-side-link, .tm-contact-card, .tm-anchor, .tm-deal-link,
+  .tm-card, .tm-num, .tm-ctrl, .tm-progress i{ transition:none !important; }
+  .tm-sheet-backdrop, .tm-sheet-card, .tm-ack-receipt{ animation:none !important; }
+}
+</style>
+</head>
+<body class="font-sans bg-paper-50 text-ink2 leading-relaxed antialiased overflow-x-hidden" data-page="terms" id="top">
+
+<!-- ============ TOP BAR ============ -->
+<div class="relative bg-ink-950 text-slate2-300 overflow-hidden">
+  <div class="absolute inset-0 pointer-events-none" style="background:linear-gradient(90deg,transparent,rgba(245,158,11,.12) 50%,transparent)"></div>
+  <div class="wrap relative flex items-center justify-between flex-wrap gap-x-4 gap-y-2.5 py-[9px]">
+    <div class="flex items-center gap-3 flex-wrap">
+      <span class="pulse" aria-hidden="true"></span>
+      <p class="m-0 text-[11.5px] sm:text-[12.5px] leading-normal">
+        Booking Q1 2027 · <strong class="text-gold-300 font-semibold">$1,500 flat</strong> · <strong class="text-gold-300 font-semibold">Preview before you pay</strong>
+      </p>
+    </div>
+    <a href="tel:+15551234567" class="topbar-phone">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <span>(555) 123-4567</span>
+    </a>
+  </div>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header sticky top-0 z-50 bg-ink-900/85 backdrop-blur-xl backdrop-saturate-150 border-b border-white/[.07] transition-[box-shadow,background-color] duration-300" id="site-header">
+  <div class="wrap flex items-center justify-between gap-4 h-[66px]">
+    <a href="index.html" class="inline-flex items-center gap-[11px] group" aria-label="GEAH Systems — home">
+  <img
+    src="images/geahgg.png"
+    alt="GEAH Systems Logo"
+    class="w-[37px] h-[37px] shrink-0 object-contain transition-transform duration-300 group-hover:scale-105"
+  />
+
+  <span class="flex flex-col leading-none">
+    <span class="text-[15px] font-extrabold tracking-[-.02em] text-white">GEAH Systems</span>
+    <span class="mt-1 font-mono text-[9px] font-semibold uppercase tracking-[.18em] text-gold-400">Websites for the trades</span>
+  </span>
+</a>
+
+    <nav class="hidden lg:flex items-center gap-0.5" aria-label="Primary">
+      <a href="index.html" class="nav-link px-3 py-2 rounded-lg text-[13px] font-medium text-slate2-300 hover:text-white hover:bg-white/[.06] transition-colors">Home</a>
+      <a href="about.html" class="nav-link px-3 py-2 rounded-lg text-[13px] font-medium text-slate2-300 hover:text-white hover:bg-white/[.06] transition-colors">About</a>
+
+      <div class="nav-item has-dropdown">
+        <a href="services.html" class="nav-link px-3 py-2 rounded-lg text-[13px] font-medium text-slate2-300 hover:text-white hover:bg-white/[.06] transition-colors" aria-haspopup="true" aria-expanded="false">
+          Services
+          <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </a>
+        <div class="dropdown" role="menu">
+          <a href="services.html#design" class="dropdown-link" role="menuitem">
+            <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg></span>
+            <span class="dd-text"><span class="dd-title">Custom Website Design</span><span class="dd-desc">Built from scratch, never a template</span></span>
+          </a>
+          <a href="services.html#dashboard" class="dropdown-link" role="menuitem">
+            <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></span>
+            <span class="dd-text"><span class="dd-title">Admin Dashboard</span><span class="dd-desc">Edit anything, publish in seconds</span></span>
+          </a>
+          <a href="services.html#redesign" class="dropdown-link" role="menuitem">
+            <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg></span>
+            <span class="dd-text"><span class="dd-title">Website Redesign</span><span class="dd-desc">Keep your domain, rebuild what matters</span></span>
+          </a>
+          <a href="services.html#seo" class="dropdown-link" role="menuitem">
+            <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            <span class="dd-text"><span class="dd-title">Local SEO &amp; Google</span><span class="dd-desc">Get found when neighbors search</span></span>
+          </a>
+          <a href="services.html#forms" class="dropdown-link" role="menuitem">
+            <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg></span>
+            <span class="dd-text"><span class="dd-title">Quote Forms &amp; Booking</span><span class="dd-desc">Pre-qualified leads to your inbox</span></span>
+          </a>
+          <a href="services.html#care" class="dropdown-link" role="menuitem">
+            <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <span class="dd-text"><span class="dd-title">Care &amp; Maintenance</span><span class="dd-desc">Hosting, backups, small edits — optional</span></span>
+          </a>
+        </div>
+      </div>
+
+      <a href="pricing.html" class="nav-link px-3 py-2 rounded-lg text-[13px] font-medium text-slate2-300 hover:text-white hover:bg-white/[.06] transition-colors">Pricing</a>
+
+      <div class="nav-item has-dropdown" data-align="right">
+        <a href="industries.html" class="nav-link px-3 py-2 rounded-lg text-[13px] font-medium text-slate2-300 hover:text-white hover:bg-white/[.06] transition-colors" aria-haspopup="true" aria-expanded="false">
+          Industries
+          <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </a>
+        <div class="dropdown" role="menu">
+          <a href="industries.html#roofing" class="dropdown-link" role="menuitem">
+            <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M6 10v10h12V10"/></svg></span>
+            <span class="dd-text"><span class="dd-title">Roofing</span></span>
+          </a>
+          <a href="industries.html#remodeling" class="dropdown-link" role="menuitem">
+            <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 12-8.5 8.5a2.12 2.12 0 1 1-3-3L12 9"/><path d="M17.64 15 22 10.64"/></svg></span>
+            <span class="dd-text"><span class="dd-title">Remodeling &amp; Renovation</span></span>
+          </a>
+          <a href="industries.html#landscaping" class="dropdown-link" role="menuitem">
+            <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/></svg></span>
+            <span class="dd-text"><span class="dd-title">Landscaping &amp; Lawn Care</span></span>
+          </a>
+          <a href="industries.html#hvac" class="dropdown-link" role="menuitem">
+            <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/></svg></span>
+            <span class="dd-text"><span class="dd-title">HVAC</span></span>
+          </a>
+          <a href="industries.html#plumbing" class="dropdown-link" role="menuitem">
+            <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7s6.5 7 6.5 11.3a6.5 6.5 0 0 1-13 0C5.5 9.7 12 2.7 12 2.7z"/></svg></span>
+            <span class="dd-text"><span class="dd-title">Plumbing &amp; Electrical</span></span>
+          </a>
+          <a href="industries.html#painting" class="dropdown-link" role="menuitem">
+            <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="15" height="6" rx="1"/><path d="M18 6h2a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-8a1 1 0 0 0-1 1v2"/></svg></span>
+            <span class="dd-text"><span class="dd-title">Painting &amp; Drywall</span></span>
+          </a>
+          <a href="industries.html#flooring" class="dropdown-link" role="menuitem">
+            <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h18M12 3v18"/></svg></span>
+            <span class="dd-text"><span class="dd-title">Flooring &amp; Tile</span></span>
+          </a>
+          <a href="industries.html#cleaning" class="dropdown-link" role="menuitem">
+            <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8 5.8 1.9-5.8 1.9L12 18.4l-1.9-5.8-5.8-1.9 5.8-1.9L12 3z"/></svg></span>
+            <span class="dd-text"><span class="dd-title">Cleaning &amp; Pressure Washing</span></span>
+          </a>
+        </div>
+      </div>
+
+      <a href="process.html" class="nav-link px-3 py-2 rounded-lg text-[13px] font-medium text-slate2-300 hover:text-white hover:bg-white/[.06] transition-colors">Process</a>
+      <a href="faq.html" class="nav-link px-3 py-2 rounded-lg text-[13px] font-medium text-slate2-300 hover:text-white hover:bg-white/[.06] transition-colors">FAQ</a>
+      <a href="contact.html" class="nav-link px-3 py-2 rounded-lg text-[13px] font-medium text-slate2-300 hover:text-white hover:bg-white/[.06] transition-colors">Contact</a>
+    </nav>
+
+    <div class="flex items-center gap-2.5">
+      <a href="contact.html" class="btn btn-primary btn-sm hidden xl:inline-flex">Start a project
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <button class="mm-toggle lg:hidden inline-flex items-center justify-center p-2.5 rounded-[9px] border border-white/15 bg-white/[.04] text-white cursor-pointer hover:bg-white/10 hover:border-gold-400/50 transition-colors" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <svg class="icon-menu w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="icon-close hidden w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ============ MOBILE MENU ============ -->
+  <div class="lg:hidden border-t border-white/[.08] bg-ink-950 max-h-[calc(100vh-66px)] overflow-y-auto" id="mobile-menu" hidden>
+    <nav class="flex flex-col gap-1.5 px-4 sm:px-6 py-4 pb-6" aria-label="Mobile">
+      <p class="mm-label">Browse</p>
+      <a href="index.html" class="mm-link">Home</a>
+      <a href="about.html" class="mm-link">About</a>
+
+      <div class="mobile-section">
+        <div class="mobile-section-title" role="button" tabindex="0" aria-expanded="false">
+          <span class="mm-chip" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+          </span>
+          <span>Services</span>
+          <svg class="mm-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="mobile-sub">
+          <div class="mm-sub-inner">
+            <a href="services.html#design">Custom Website Design</a>
+            <a href="services.html#dashboard">Admin Dashboard</a>
+            <a href="services.html#redesign">Website Redesign</a>
+            <a href="services.html#seo">Local SEO &amp; Google Setup</a>
+            <a href="services.html#forms">Quote Forms &amp; Booking</a>
+            <a href="services.html#care">Care &amp; Maintenance</a>
+            <a href="services.html" class="mm-viewall">View all services
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <a href="pricing.html" class="mm-link">Pricing</a>
+
+      <div class="mobile-section">
+        <div class="mobile-section-title" role="button" tabindex="0" aria-expanded="false">
+          <span class="mm-chip" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/></svg>
+          </span>
+          <span>Industries</span>
+          <svg class="mm-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="mobile-sub">
+          <div class="mm-sub-inner">
+            <a href="industries.html#roofing">Roofing</a>
+            <a href="industries.html#remodeling">Remodeling &amp; Renovation</a>
+            <a href="industries.html#landscaping">Landscaping &amp; Lawn Care</a>
+            <a href="industries.html#hvac">HVAC</a>
+            <a href="industries.html#plumbing">Plumbing &amp; Electrical</a>
+            <a href="industries.html#painting">Painting &amp; Drywall</a>
+            <a href="industries.html#flooring">Flooring &amp; Tile</a>
+            <a href="industries.html#cleaning">Cleaning &amp; Pressure Washing</a>
+            <a href="industries.html" class="mm-viewall">View all industries
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <a href="process.html" class="mm-link">Process</a>
+      <a href="faq.html" class="mm-link">FAQ</a>
+      <a href="contact.html" class="mm-link">Contact</a>
+
+      <div class="mm-divider" aria-hidden="true"></div>
+      <p class="mm-label">Get in touch</p>
+
+      <a href="tel:+15551234567" class="mm-contact-card">
+        <span class="mm-contact-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </span>
+        <span class="mm-contact-text">
+          <span class="mm-contact-label">Call us</span>
+          <span class="mm-contact-value">(555) 123-4567</span>
+        </span>
+        <svg class="mm-contact-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+
+      <a href="mailto:contact@geahsystems.com" class="mm-contact-card">
+        <span class="mm-contact-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
+        </span>
+        <span class="mm-contact-text">
+          <span class="mm-contact-label">Email us</span>
+          <span class="mm-contact-value">contact@geahsystems.com</span>
+        </span>
+        <svg class="mm-contact-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+
+      <a href="contact.html" class="btn btn-primary btn-block mm-cta">Start a project — $1,500
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+
+      <p class="mm-foot">8 pages · 10-day launch · Preview before you pay</p>
+    </nav>
+  </div>
+
+  <div class="absolute left-0 right-0 -bottom-0.5 h-0.5 origin-left scale-x-0 bg-gradient-to-r from-gold-400 to-ember-500 pointer-events-none" id="scroll-progress" aria-hidden="true"></div>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="tm-hero relative overflow-hidden bg-ink-900 text-white">
+  <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+    <div class="hero-grid"></div>
+    <div class="glow glow--amber"></div>
+    <div class="glow glow--blue"></div>
+  </div>
+
+  <div class="wrap relative z-10">
+    <div class="tm-hero-grid">
+
+      <div class="reveal min-w-0">
+        <span class="eyebrow eyebrow--light">Legal · Terms of service</span>
+
+        <h1 class="tm-title text-white">
+          Terms you can <span class="serif-grad">actually read</span>.
+        </h1>
+
+        <p class="tm-lede">
+          The commercial agreement for a GEAH Systems build. What you get, what it costs,
+          when you pay, what you own, and what happens if either of us wants out. Written to
+          be understood, not to hide things.
+        </p>
+
+        <div class="tm-meta">
+          <span class="tm-meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
+            Effective <strong>1 Jan 2027</strong>
+          </span>
+          <span class="tm-meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+            Version <strong>1.0</strong>
+          </span>
+          <span class="tm-meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            <strong id="tm-readtime">9 min</strong> read
+          </span>
+          <span class="tm-meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/></svg>
+            <strong>20</strong> clauses
+          </span>
+        </div>
+
+        <div class="flex flex-wrap gap-3 mt-7">
+          <a href="#payment" class="btn btn-primary btn-lg">Payment &amp; ownership
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+          </a>
+          <button type="button" class="btn btn-dark-outline btn-lg" data-tm-print>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
+            Print the terms
+          </button>
+        </div>
+
+        <p class="tm-hero-fine">Plain-English note on every clause · Searchable · Downloadable</p>
+      </div>
+
+      <!-- DEAL CARD -->
+      <aside class="tm-deal reveal d2" aria-label="The deal at a glance">
+        <span class="tm-deal-label">
+          <span class="pulse-dot" aria-hidden="true"></span>The deal at a glance
+        </span>
+
+        <div class="tm-deal-rows">
+          <div class="tm-deal-row">
+            <span class="tm-deal-key">Total price</span>
+            <span class="tm-deal-val">$1,500</span>
+          </div>
+          <div class="tm-deal-row">
+            <span class="tm-deal-key">Pages included</span>
+            <span class="tm-deal-val">8 custom</span>
+          </div>
+          <div class="tm-deal-row">
+            <span class="tm-deal-key">Timeline</span>
+            <span class="tm-deal-val">10 days</span>
+          </div>
+          <div class="tm-deal-row tm-deal-row--free">
+            <span class="tm-deal-key">Due before preview</span>
+            <span class="tm-deal-val">$0</span>
+          </div>
+        </div>
+
+        <div class="tm-deal-split">
+          <span class="tm-deal-split-title">Payment schedule</span>
+          <div class="tm-deal-bar" role="img" aria-label="65 percent after preview approval, 35 percent at launch">
+            <span class="tm-deal-bar-a"><em>65%</em></span>
+            <span class="tm-deal-bar-b"><em>35%</em></span>
+          </div>
+          <div class="tm-deal-keys">
+            <span><i class="tm-dot tm-dot--a"></i>$975 after approval</span>
+            <span><i class="tm-dot tm-dot--b"></i>$525 at launch</span>
+          </div>
+        </div>
+
+        <a href="pricing.html" class="tm-deal-link">
+          See the full pricing page
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ READING TOOLBAR ============ -->
+<div class="tm-tools" id="tm-tools">
+  <div class="wrap">
+    <div class="tm-tools-inner">
+
+      <label class="tm-search" for="tm-q">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="sr-only">Search the terms</span>
+        <input type="search" id="tm-q" placeholder="Search the terms — try “refund”, “own”, “cancel”…" autocomplete="off" spellcheck="false" />
+        <span class="tm-search-count" id="tm-count" hidden>0</span>
+        <button type="button" class="tm-search-clear" id="tm-clear" hidden aria-label="Clear search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </label>
+
+      <div class="tm-ctrls">
+        <button type="button" class="tm-ctrl lg:hidden" id="tm-toc-open">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+          Contents
+        </button>
+
+        <button type="button" class="tm-ctrl is-on" id="tm-plain" aria-pressed="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span id="tm-plain-text">Plain English</span>
+        </button>
+
+        <button type="button" class="tm-ctrl" id="tm-density" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
+          <span id="tm-density-text">Comfortable</span>
+        </button>
+
+        <span class="tm-divider-v" aria-hidden="true"></span>
+
+        <button type="button" class="tm-ctrl tm-ctrl--icon" id="tm-smaller" aria-label="Decrease text size">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>
+          <span>Smaller</span>
+        </button>
+        <span class="tm-size-val" id="tm-size-val" aria-live="polite">100%</span>
+        <button type="button" class="tm-ctrl tm-ctrl--icon" id="tm-bigger" aria-label="Increase text size">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          <span>Bigger</span>
+        </button>
+
+        <span class="tm-divider-v" aria-hidden="true"></span>
+
+        <button type="button" class="tm-ctrl" id="tm-download">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg>
+          <span id="tm-download-text">Download</span>
+        </button>
+
+        <button type="button" class="tm-ctrl" data-tm-print>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
+          Print
+        </button>
+
+        <button type="button" class="tm-ctrl" id="tm-reset">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg>
+          Reset view
+        </button>
+      </div>
+
+    </div>
+  </div>
+  <div class="tm-progress" aria-hidden="true"><i id="tm-progress-bar"></i></div>
+</div>
+
+<!-- ============ DOCUMENT ============ -->
+<section class="section bg-paper-50" id="document">
+  <div class="wrap">
+    <div class="tm-layout">
+
+      <!-- SIDEBAR -->
+      <aside class="tm-side" aria-label="Table of contents">
+        <nav class="tm-toc" id="tm-toc" aria-label="On this page">
+          <div class="tm-toc-head">
+            <span class="tm-toc-title">On this page</span>
+            <span class="tm-toc-pct" id="tm-toc-pct">0%</span>
+          </div>
+          <a href="#agreement"    class="tm-toc-link is-on" data-toc="agreement"><span>01</span>The agreement</a>
+          <a href="#included"     class="tm-toc-link" data-toc="included"><span>02</span>What's included</a>
+          <a href="#excluded"     class="tm-toc-link" data-toc="excluded"><span>03</span>What's not</a>
+          <a href="#payment"      class="tm-toc-link" data-toc="payment"><span>04</span>Price &amp; payment</a>
+          <a href="#preview"      class="tm-toc-link" data-toc="preview"><span>05</span>Preview &amp; approval</a>
+          <a href="#timeline"     class="tm-toc-link" data-toc="timeline"><span>06</span>Timeline &amp; your part</a>
+          <a href="#revisions"    class="tm-toc-link" data-toc="revisions"><span>07</span>Revisions</a>
+          <a href="#extras"       class="tm-toc-link" data-toc="extras"><span>08</span>Optional extras</a>
+          <a href="#care"         class="tm-toc-link" data-toc="care"><span>09</span>The Care Plan</a>
+          <a href="#ownership"    class="tm-toc-link" data-toc="ownership"><span>10</span>Ownership &amp; IP</a>
+          <a href="#content"      class="tm-toc-link" data-toc="content"><span>11</span>Your content</a>
+          <a href="#thirdparty"   class="tm-toc-link" data-toc="thirdparty"><span>12</span>Third-party costs</a>
+          <a href="#support"      class="tm-toc-link" data-toc="support"><span>13</span>Support &amp; warranty</a>
+          <a href="#noguarantee"  class="tm-toc-link" data-toc="noguarantee"><span>14</span>No guarantees</a>
+          <a href="#confidential" class="tm-toc-link" data-toc="confidential"><span>15</span>Confidentiality</a>
+          <a href="#liability"    class="tm-toc-link" data-toc="liability"><span>16</span>Liability</a>
+          <a href="#termination"  class="tm-toc-link" data-toc="termination"><span>17</span>Ending the project</a>
+          <a href="#law"          class="tm-toc-link" data-toc="law"><span>18</span>Governing law</a>
+          <a href="#changes"      class="tm-toc-link" data-toc="changes"><span>19</span>Changes &amp; history</a>
+          <a href="#contact"      class="tm-toc-link" data-toc="contact"><span>20</span>Contact</a>
+        </nav>
+
+        <div class="tm-side-card">
+          <span class="tm-side-card-title">Related</span>
+          <a href="privacy.html" class="tm-side-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+            Privacy policy
+          </a>
+          <a href="pricing.html" class="tm-side-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+            Pricing &amp; quote builder
+          </a>
+          <a href="process.html" class="tm-side-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            The six-step process
+          </a>
+          <a href="faq.html" class="tm-side-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/></svg>
+            All 44 FAQ answers
+          </a>
+        </div>
+      </aside>
+
+      <!-- DOCUMENT -->
+      <div class="tm-doc" id="tm-doc">
+
+        <div class="tm-status" id="tm-status">
+          <div class="tm-status-left">
+            <span class="tm-status-text" id="tm-status-text">Showing all <strong>20</strong> clauses</span>
+            <span class="tm-status-chip" id="tm-read-chip" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              Read on this device
+            </span>
+          </div>
+          <button type="button" class="tm-status-reset" id="tm-status-reset" hidden>Clear search</button>
+        </div>
+
+        <div class="tm-intro reveal">
+          <p>
+            These terms apply to every website project GEAH Systems takes on. They're written to
+            match what the rest of this site promises — there is no contradiction between the
+            sales page and the fine print, and there is no clause here that quietly undoes a
+            headline offer.
+          </p>
+          <p>
+            Where a written quote or project agreement we send you says something different,
+            <strong>that document wins</strong> for that project. These terms fill in everything
+            it doesn't cover. Every clause below opens with a plain-English note so you can scan
+            the whole agreement in two minutes and read the detail only where you want it.
+          </p>
+        </div>
+
+        <!-- 01 -->
+        <section class="tm-section tm-block reveal" id="agreement">
+          <div class="tm-section-head">
+            <span class="tm-num">01</span>
+            <h2 class="tm-h2">The agreement</h2>
+          </div>
+          <div class="tm-plain">
+            <span class="tm-plain-mark" aria-hidden="true">&ldquo;</span>
+            <div class="tm-plain-body">
+              <span class="tm-plain-label">In plain English</span>
+              <p>Nothing binds you financially until you've seen the homepage preview and chosen to proceed. The call and the preview are free.</p>
+            </div>
+          </div>
+          <div class="tm-prose">
+            <p>
+              This is an agreement between <strong>GEAH Systems</strong>, a web design studio
+              operated by its founder Riek ("we", "us", "the studio"), and the person or business
+              commissioning a website ("you", "the client").
+            </p>
+            <p>
+              It takes effect when you approve the homepage preview in writing and pay the first
+              instalment. Before that point nothing here binds you financially — the discovery
+              call and the homepage preview are provided free of charge, and you may decline to
+              proceed without owing anything.
+            </p>
+            <p>
+              We're a remote studio. There is no public office and no receptionist. Email is the
+              contractual notice channel because it creates a dated record for both sides; phone
+              calls are welcome but should be followed up in writing where a decision matters.
+            </p>
+            <div class="tm-callout tm-callout--info">
+              <strong>Order of precedence.</strong> If your written quote or project agreement
+              conflicts with this page, that document governs your project. These terms apply to
+              everything it doesn't address.
+            </div>
+          </div>
+        </section>
+
+        <!-- 02 -->
+        <section class="tm-section tm-block reveal" id="included">
+          <div class="tm-section-head">
+            <span class="tm-num">02</span>
+            <h2 class="tm-h2">What's included for $1,500</h2>
+          </div>
+          <div class="tm-plain">
+            <span class="tm-plain-mark" aria-hidden="true">&ldquo;</span>
+            <div class="tm-plain-body">
+              <span class="tm-plain-label">In plain English</span>
+              <p>Eight custom pages, a dashboard you control, SEO setup, forms, training, and 30 days of support. All of it in the one price — the dashboard is not an upsell.</p>
+            </div>
+          </div>
+          <div class="tm-prose">
+            <p>The flat fee covers the complete build. Everything below is in the price:</p>
+
+            <div class="tm-cards">
+              <div class="tm-card">
+                <span class="tm-card-key">Design &amp; build</span>
+                <ul class="tm-list tm-list--tight">
+                  <li>8 custom pages, designed for your trade</li>
+                  <li>Hand-coded — no page builder, no bloated theme</li>
+                  <li>Mobile, tablet, and desktop layouts</li>
+                  <li>Images sized and compressed by hand</li>
+                </ul>
+              </div>
+              <div class="tm-card">
+                <span class="tm-card-key">Dashboard &amp; control</span>
+                <ul class="tm-list tm-list--tight">
+                  <li>Fully dynamic build backed by a database</li>
+                  <li>Admin dashboard to edit your own content</li>
+                  <li>One-click publishing</li>
+                  <li>Recorded training on your actual site</li>
+                </ul>
+              </div>
+              <div class="tm-card">
+                <span class="tm-card-key">Getting found &amp; getting calls</span>
+                <ul class="tm-list tm-list--tight">
+                  <li>Google Business Profile configuration</li>
+                  <li>Local SEO foundation: titles, meta, schema, sitemap</li>
+                  <li>Quote and contact forms routed to your inbox</li>
+                  <li>Project gallery and reviews</li>
+                </ul>
+              </div>
+              <div class="tm-card">
+                <span class="tm-card-key">Handover &amp; aftercare</span>
+                <ul class="tm-list tm-list--tight">
+                  <li>Domain, hosting, and email configuration</li>
+                  <li>All source files, database, and logins in your name</li>
+                  <li>30 days of post-launch support</li>
+                  <li>Freedom to leave with everything, no exit fee</li>
+                </ul>
+              </div>
+            </div>
+
+            <p>
+              The eight pages are agreed on the discovery call. A typical set is home, about,
+              services overview, service detail, project gallery, reviews, service areas, and
+              contact — but you may swap any of them for what your business actually needs. The
+              count stays at eight and so does the price.
+            </p>
+            <p>
+              Adding services, projects, reviews, or service areas <strong>from the dashboard</strong>
+              is not a new page and costs nothing. Those are content entries rendered by an
+              existing template. That distinction is the practical value of a dynamic build.
+            </p>
+          </div>
+        </section>
+
+        <!-- 03 -->
+        <section class="tm-section tm-block reveal" id="excluded">
+          <div class="tm-section-head">
+            <span class="tm-num">03</span>
+            <h2 class="tm-h2">What's not included</h2>
+          </div>
+          <div class="tm-plain">
+            <span class="tm-plain-mark" aria-hidden="true">&ldquo;</span>
+            <div class="tm-plain-body">
+              <span class="tm-plain-label">In plain English</span>
+              <p>No ranking promises, no ad management, no online store, no photography, no unlimited anything. We'd rather say so now than argue later.</p>
+            </div>
+          </div>
+          <div class="tm-prose">
+            <p>The following are outside the scope of the flat fee:</p>
+            <ul class="tm-list tm-list--x">
+              <li><strong>Search ranking guarantees.</strong> Nobody can promise position one, and we don't.</li>
+              <li><strong>Paid advertising.</strong> Google Ads and Meta campaign management are a different discipline.</li>
+              <li><strong>Photography or videography.</strong> We use your photos or licensed stock; we don't shoot on site.</li>
+              <li><strong>E-commerce.</strong> No carts, checkout, card processing, or inventory systems.</li>
+              <li><strong>Custom booking software.</strong> We embed an existing scheduler; we don't build a booking engine.</li>
+              <li><strong>Ongoing SEO retainers.</strong> Setup is included; monthly link-building and content campaigns are not.</li>
+              <li><strong>Mobile applications.</strong> Responsive websites only.</li>
+              <li><strong>Unlimited pages or unlimited revisions.</strong> Both are defined in clauses 07 and 08.</li>
+              <li><strong>Third-party fees.</strong> Domain, hosting, and paid tools are yours — see clause 12.</li>
+              <li><strong>Content translation or accessibility certification.</strong> We build to good practice, we don't issue formal audit reports.</li>
+            </ul>
+            <p>
+              If you need something on this list, ask anyway. We'll quote it separately where it's
+              adjacent to our work, or refer you to someone who does it properly. Declining work
+              we can't do well is part of the service.
+            </p>
+          </div>
+        </section>
+
+        <!-- 04 -->
+        <section class="tm-section tm-block reveal" id="payment">
+          <div class="tm-section-head">
+            <span class="tm-num">04</span>
+            <h2 class="tm-h2">Price &amp; payment</h2>
+          </div>
+          <div class="tm-plain">
+            <span class="tm-plain-mark" aria-hidden="true">&ldquo;</span>
+            <div class="tm-plain-body">
+              <span class="tm-plain-label">In plain English</span>
+              <p>$0 today. $975 once you approve the preview. $525 when the site goes live. Fixed quote first, no hourly meter, no surprise line items.</p>
+            </div>
+          </div>
+          <div class="tm-prose">
+            <div class="tm-table-wrap">
+              <table class="tm-table">
+                <thead><tr><th>Milestone</th><th>Share</th><th>Standard build</th></tr></thead>
+                <tbody>
+                  <tr><td>Discovery call &amp; homepage preview</td><td>0%</td><td><strong>$0</strong></td></tr>
+                  <tr><td>On your written approval of the preview</td><td>65%</td><td><strong>$975</strong></td></tr>
+                  <tr><td>On launch to your domain</td><td>35%</td><td><strong>$525</strong></td></tr>
+                  <tr class="tm-table-total"><td>Total, one time</td><td>100%</td><td><strong>$1,500</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <ul class="tm-list">
+              <li><strong>Fixed quote first.</strong> You receive the total in writing on the discovery call, before any commitment. The number does not move unless you request work outside the agreed scope.</li>
+              <li><strong>No hourly billing.</strong> We don't run a meter, and we don't bill for phone calls, emails, or thinking time.</li>
+              <li><strong>Scope changes are quoted, not assumed.</strong> Extra work is quoted flat and approved by you in writing before we begin. No surprise line items appear on an invoice.</li>
+              <li><strong>Invoices are due within 7 days.</strong> Payment by bank transfer or card, whichever suits your bookkeeping. Each invoice states the amount, the milestone, and the date.</li>
+              <li><strong>Late payment.</strong> If an invoice is more than 14 days overdue we may pause work and delay launch until it is settled. We will always tell you before pausing, and we will give you a revised launch date.</li>
+              <li><strong>No recurring charge</strong> unless you actively opt into the Care Plan described in clause 09. We do not store a card or charge automatically.</li>
+              <li><strong>Taxes.</strong> Where sales tax, VAT, or an equivalent applies, it is shown separately on the quote and invoice rather than buried in the headline figure.</li>
+            </ul>
+
+            <div class="tm-callout tm-callout--good">
+              <strong>The preview comes before the money.</strong> That ordering is the point of
+              the structure, not a marketing line. You see a real, working homepage on a live
+              staging link before a single dollar changes hands.
+            </div>
+          </div>
+        </section>
+
+        <!-- 05 -->
+        <section class="tm-section tm-block reveal" id="preview">
+          <div class="tm-section-head">
+            <span class="tm-num">05</span>
+            <h2 class="tm-h2">Preview, approval &amp; walking away</h2>
+          </div>
+          <div class="tm-plain">
+            <span class="tm-plain-mark" aria-hidden="true">&ldquo;</span>
+            <div class="tm-plain-body">
+              <span class="tm-plain-label">In plain English</span>
+              <p>Day 2 you get a live homepage link. Revisions before approval are free. If it's still wrong after reasonable revisions, walk away and owe nothing.</p>
+            </div>
+          </div>
+          <div class="tm-prose">
+            <p>
+              On day 2 we send a private staging link showing your homepage — a real working page
+              on the open web, not a static image or a PDF. You review it on your own phone and
+              your own laptop, because that is how your customers will see it.
+            </p>
+            <ul class="tm-list">
+              <li><strong>Revisions before approval are free.</strong> Tell us what's off — layout, colours, tone, structure — and we revise it before any invoice exists.</li>
+              <li><strong>Approval is explicit.</strong> We need a clear written "yes, proceed". Silence is not approval, and we will not treat a lack of reply as consent to bill you.</li>
+              <li><strong>Walking away is genuinely free.</strong> If after reasonable revisions the homepage still isn't what we agreed to build, you may decline and nothing is owed. No deposit, no kill fee, no cancellation charge.</li>
+              <li><strong>No licence granted before approval.</strong> You may review the preview freely, but the design and code remain ours until the payment terms in clause 10 are met.</li>
+            </ul>
+            <div class="tm-callout">
+              <strong>What "reasonable revisions" means.</strong> Adjusting the design toward the
+              brief we agreed on the discovery call. It does not mean unlimited complete
+              redesigns in unrelated directions. If we can't get there together, the honest
+              answer is that we're not the right fit — and you owe nothing for finding that out.
+            </div>
+          </div>
+        </section>
+
+        <!-- 06 -->
+        <section class="tm-section tm-block reveal" id="timeline">
+          <div class="tm-section-head">
+            <span class="tm-num">06</span>
+            <h2 class="tm-h2">Timeline &amp; what we need from you</h2>
+          </div>
+          <div class="tm-plain">
+            <span class="tm-plain-mark" aria-hidden="true">&ldquo;</span>
+            <div class="tm-plain-body">
+              <span class="tm-plain-label">In plain English</span>
+              <p>Ten days, with a launch date agreed on day one. Send content and feedback on time and we hit it. Late content moves the date, not the price.</p>
+            </div>
+          </div>
+          <div class="tm-prose">
+            <p>
+              The standard build is <strong>10 days</strong> from the discovery call to a live
+              site on your domain. You receive the launch date in writing on day one.
+            </p>
+
+            <div class="tm-steps">
+              <div class="tm-step"><span class="tm-step-tag">Day 1</span><div><strong>Discovery call</strong><em>20 minutes. Scope, fixed quote, launch date. Nothing paid.</em></div></div>
+              <div class="tm-step"><span class="tm-step-tag tm-step-tag--free">Day 2</span><div><strong>Homepage preview</strong><em>Live staging link. Revisions free. Still $0 paid.</em></div></div>
+              <div class="tm-step"><span class="tm-step-tag tm-step-tag--pay">Days 2–3</span><div><strong>Approve &amp; pay 65%</strong><em>$975 reserves your slot and starts the full build.</em></div></div>
+              <div class="tm-step"><span class="tm-step-tag">Days 3–6</span><div><strong>Full site build</strong><em>All eight pages, forms, email, hosting connected.</em></div></div>
+              <div class="tm-step"><span class="tm-step-tag">Days 7–8</span><div><strong>Review &amp; revisions</strong><em>One consolidated round across desktop and mobile.</em></div></div>
+              <div class="tm-step"><span class="tm-step-tag tm-step-tag--pay">Days 9–10</span><div><strong>Launch &amp; pay 35%</strong><em>$525. Domain live, training recorded, keys handed over.</em></div></div>
+            </div>
+
+            <p><strong>To hit that date, we need from you:</strong></p>
+            <ul class="tm-list">
+              <li>Logo files, project photos, and any copy you want kept</li>
+              <li>Your service areas, business hours, and contact details</li>
+              <li>Domain or DNS access, if you already own a domain</li>
+              <li>Google Business Profile access, if you want the SEO setup completed</li>
+              <li>Consolidated feedback within <strong>3 business days</strong> of each review request</li>
+              <li>A named person we can contact who is authorised to approve the work</li>
+            </ul>
+
+            <div class="tm-callout tm-callout--warn">
+              <strong>Delays shift the date.</strong> If content or feedback arrives late, the
+              launch moves by the same amount. That is not a penalty — it is how a ten-day
+              schedule works. We will tell you the revised date rather than quietly slipping it.
+            </div>
+
+            <p>
+              Missing photos? We start anyway with licensed stock and swap your real shots in
+              from the dashboard later, before launch or months after it. It does not have to
+              hold up the build.
+            </p>
+          </div>
+        </section>
+
+        <!-- 07 -->
+        <section class="tm-section tm-block reveal" id="revisions">
+          <div class="tm-section-head">
+            <span class="tm-num">07</span>
+            <h2 class="tm-h2">Revisions</h2>
+          </div>
+          <div class="tm-plain">
+            <span class="tm-plain-mark" aria-hidden="true">&ldquo;</span>
+            <div class="tm-plain-body">
+              <span class="tm-plain-label">In plain English</span>
+              <p>Free revisions on the homepage before you pay. One consolidated round on the full site before launch. Extra rounds are $75, quoted first.</p>
+            </div>
+          </div>
+          <div class="tm-prose">
+            <div class="tm-table-wrap">
+              <table class="tm-table">
+                <thead><tr><th>Stage</th><th>Included</th><th>Cost</th></tr></thead>
+                <tbody>
+                  <tr><td>Homepage, before approval</td><td>Reasonable revisions to reach the agreed brief</td><td><strong>Free</strong></td></tr>
+                  <tr><td>Full site, before launch</td><td>One consolidated round</td><td><strong>Included</strong></td></tr>
+                  <tr><td>Additional full rounds</td><td>Per round, quoted before work starts</td><td><strong>$75</strong></td></tr>
+                  <tr><td>Small fixes in the 30-day window</td><td>Unlimited</td><td><strong>Free</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              <strong>Consolidated</strong> means one list, sent once, covering everything you want
+              changed across all eight pages. It is faster for you and it is what keeps the
+              ten-day timeline honest. Eleven separate emails spread over a week is not one round.
+            </p>
+            <p>
+              A revision adjusts what already exists. A new page, a new feature, or a structural
+              change is new scope and is quoted flat before we touch it. We will always tell you
+              which category a request falls into rather than silently billing it.
+            </p>
+          </div>
+        </section>
+
+        <!-- 08 -->
+        <section class="tm-section tm-block reveal" id="extras">
+          <div class="tm-section-head">
+            <span class="tm-num">08</span>
+            <h2 class="tm-h2">Optional extras</h2>
+          </div>
+          <div class="tm-plain">
+            <span class="tm-plain-mark" aria-hidden="true">&ldquo;</span>
+            <div class="tm-plain-body">
+              <span class="tm-plain-label">In plain English</span>
+              <p>All skippable. Decline every one and the price stays $1,500. Each is quoted flat and approved before we start.</p>
+            </div>
+          </div>
+          <div class="tm-prose">
+            <div class="tm-table-wrap">
+              <table class="tm-table">
+                <thead><tr><th>Extra</th><th>Price</th><th>Detail</th></tr></thead>
+                <tbody>
+                  <tr><td>Additional full page</td><td><strong>$150</strong></td><td>Same design quality as the eight included</td></tr>
+                  <tr><td>Additional town page</td><td><strong>$75</strong></td><td>Service-area page for one more town</td></tr>
+                  <tr><td>Additional revision round</td><td><strong>$75</strong></td><td>Beyond the included consolidated round</td></tr>
+                  <tr><td>Rush delivery</td><td><strong>$300</strong></td><td>5 days instead of 10, subject to availability</td></tr>
+                  <tr><td>Copywriting</td><td><strong>$250</strong></td><td>All eight pages from a recorded interview</td></tr>
+                  <tr><td>Logo refresh</td><td><strong>$200</strong></td><td>Vector redraw of your existing mark, all formats</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              Rush delivery requires content on day one and same-day review turnaround. If either
+              is unlikely, we will recommend the standard ten days instead of taking the fee.
+            </p>
+            <p>
+              Extras are added to the total and the 65/35 split recalculates on the same ratio.
+              You can model any combination in the <a href="pricing.html#calculator">quote builder</a>
+              before you speak to us.
+            </p>
+          </div>
+        </section>
+
+        <!-- 09 -->
+        <section class="tm-section tm-block reveal" id="care">
+          <div class="tm-section-head">
+            <span class="tm-num">09</span>
+            <h2 class="tm-h2">The optional Care Plan</h2>
+          </div>
+          <div class="tm-plain">
+            <span class="tm-plain-mark" aria-hidden="true">&ldquo;</span>
+            <div class="tm-plain-body">
+              <span class="tm-plain-label">In plain English</span>
+              <p>$49 a month, entirely optional. Cancel with one email. Cancelling never disables your site or reclaims your files.</p>
+            </div>
+          </div>
+          <div class="tm-prose">
+            <p>
+              <strong>$49 per month, entirely optional.</strong> Declining it changes nothing about
+              the build, the price, the timeline, or your ownership.
+            </p>
+            <p><strong>What it covers:</strong></p>
+            <ul class="tm-list">
+              <li>Managed hosting with SSL</li>
+              <li>Daily backups, restorable on request</li>
+              <li>Uptime monitoring with alerting</li>
+              <li>Security and dependency updates</li>
+              <li>Small content edits performed for you</li>
+              <li>Priority email access</li>
+            </ul>
+            <p><strong>How it ends:</strong></p>
+            <ul class="tm-list tm-list--dot">
+              <li><strong>Month to month.</strong> No minimum term and no contract length.</li>
+              <li><strong>Cancel any time</strong> with one email. No notice period, no exit fee, no retention call.</li>
+              <li><strong>On cancellation</strong> we hand over hosting credentials and a current backup so you can move anywhere.</li>
+              <li><strong>Not a licence.</strong> Cancelling never disables your site, locks your dashboard, or reclaims your files.</li>
+            </ul>
+            <p>
+              "Small edits" means text swaps, photo changes, price updates, and similar. New pages,
+              new features, or structural work are quoted separately under clause 08. We may
+              change the Care Plan price with 30 days' written notice; you can cancel before the
+              change takes effect.
+            </p>
+          </div>
+        </section>
+
+        <!-- 10 -->
+        <section class="tm-section tm-block reveal" id="ownership">
+          <div class="tm-section-head">
+            <span class="tm-num">10</span>
+            <h2 class="tm-h2">Ownership &amp; intellectual property</h2>
+          </div>
+          <div class="tm-plain">
+            <span class="tm-plain-mark" aria-hidden="true">&ldquo;</span>
+            <div class="tm-plain-body">
+              <span class="tm-plain-label">In plain English</span>
+              <p>Pay the final $525 and everything is yours — code, database, content, domain, logins. No licence, no lease, no clause that takes it back.</p>
+            </div>
+          </div>
+          <div class="tm-prose">
+            <div class="tm-callout tm-callout--good">
+              <strong>On payment of the final instalment, everything transfers to you.</strong>
+              Source files, database, content, design, dashboard access, and the domain. No
+              licence, no lease, no reversion clause, no ongoing dependency on us.
+            </div>
+
+            <p><strong>Specifically, you receive and own:</strong></p>
+            <ul class="tm-list">
+              <li>Full source code, unminified and readable</li>
+              <li>Database export containing all of your content</li>
+              <li>Owner-level dashboard login, not a restricted editor account</li>
+              <li>Hosting control panel registered in your name</li>
+              <li>Domain registrar login — registered to you from the start</li>
+              <li>Email account credentials for your domain</li>
+              <li>Owner access to Google Business Profile and Search Console</li>
+              <li>Original image assets at full resolution</li>
+              <li>The recorded training video</li>
+            </ul>
+
+            <p><strong>What we retain:</strong></p>
+            <ul class="tm-list tm-list--dot">
+              <li>Ownership of pre-existing tools, libraries, and code we brought to the project, licensed to you perpetually, freely, and irrevocably for use on your site</li>
+              <li>The right to state that we built your site and to show screenshots of it in our portfolio, unless you ask us not to in writing</li>
+              <li>Our own know-how, methods, and general techniques</li>
+            </ul>
+
+            <p>
+              <strong>Before final payment</strong> we retain ownership of the build. You have a
+              licence to review it on the staging link for the purpose of approval. Ownership
+              transfers on completion of payment. That is the standard, fair arrangement: we
+              don't hand over the asset before it's paid for, and you don't pay for an asset you
+              haven't seen.
+            </p>
+            <p>
+              <strong>Leaving is always allowed.</strong> Take everything, host it anywhere, hire
+              someone else. No exit fee, no data held hostage, no permission needed, and no
+              requirement to tell us why.
+            </p>
+          </div>
+        </section>
+
+        <!-- 11 -->
+        <section class="tm-section tm-block reveal" id="content">
+          <div class="tm-section-head">
+            <span class="tm-num">11</span>
+            <h2 class="tm-h2">Your content &amp; your warranties</h2>
+          </div>
+          <div class="tm-plain">
+            <span class="tm-plain-mark" aria-hidden="true">&ldquo;</span>
+            <div class="tm-plain-body">
+              <span class="tm-plain-label">In plain English</span>
+              <p>You own your content and you vouch for it. Send us photos you have the right to use, and claims about licences and insurance that are true.</p>
+            </div>
+          </div>
+          <div class="tm-prose">
+            <p>You own your content, and you are responsible for it. By supplying it you confirm that:</p>
+            <ul class="tm-list">
+              <li>You own the photos, logo, and copy you supply, or hold permission to use them</li>
+              <li>Your claims about licensing, insurance, certifications, and guarantees are accurate</li>
+              <li>Your reviews and testimonials are genuine and used with the reviewer's permission</li>
+              <li>Nothing you supply infringes another party's rights or breaks applicable law</li>
+            </ul>
+            <p>
+              We may decline to publish anything unlawful, misleading, or infringing, and we will
+              tell you why. Where we supply licensed stock imagery we will identify the licence
+              and any attribution requirement so you can keep it compliant after handover.
+            </p>
+            <p>
+              You agree to cover us for losses arising from content you supplied that turns out to
+              infringe third-party rights or breach the law. That is a standard allocation of
+              responsibility for material we did not create and cannot independently verify.
+            </p>
+          </div>
+        </section>
+
+        <!-- 12 -->
+        <section class="tm-section tm-block reveal" id="thirdparty">
+          <div class="tm-section-head">
+            <span class="tm-num">12</span>
+            <h2 class="tm-h2">Third-party services &amp; costs</h2>
+          </div>
+          <div class="tm-plain">
+            <span class="tm-plain-mark" aria-hidden="true">&ldquo;</span>
+            <div class="tm-plain-body">
+              <span class="tm-plain-label">In plain English</span>
+              <p>Domain and hosting are yours, paid to the provider, never marked up by us. We set them up and hand you the accounts.</p>
+            </div>
+          </div>
+          <div class="tm-prose">
+            <div class="tm-table-wrap">
+              <table class="tm-table">
+                <thead><tr><th>Item</th><th>Typical cost</th><th>Paid to</th></tr></thead>
+                <tbody>
+                  <tr><td>Domain registration</td><td>$12–$20 / year</td><td>The registrar, in your name</td></tr>
+                  <tr><td>Hosting, self-managed</td><td>A few dollars / month</td><td>Your hosting provider</td></tr>
+                  <tr><td>Hosting, Care Plan</td><td>Included in $49/mo</td><td>Us, only if you opt in</td></tr>
+                  <tr><td>Business email</td><td>Varies by provider</td><td>Your email provider</td></tr>
+                  <tr><td>Paid tools you request</td><td>Varies</td><td>The tool vendor</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              We configure these on your behalf and hand over the accounts at launch. We are not
+              responsible for a third party's outages, price changes, policy changes, or
+              discontinuation — but we will help you migrate if something like that happens, and
+              we will tell you promptly when we learn of it.
+            </p>
+            <p>
+              Where a third-party service is essential to a feature you requested, we will flag
+              the dependency and its ongoing cost on the discovery call rather than letting it
+              surface as a surprise renewal.
+            </p>
+          </div>
+        </section>
+
+        <!-- 13 -->
+        <section class="tm-section tm-block reveal" id="support">
+          <div class="tm-section-head">
+            <span class="tm-num">13</span>
+            <h2 class="tm-h2">Support &amp; warranty</h2>
+          </div>
+          <div class="tm-plain">
+            <span class="tm-plain-mark" aria-hidden="true">&ldquo;</span>
+            <div class="tm-plain-body">
+              <span class="tm-plain-label">In plain English</span>
+              <p>30 days of free fixes and questions after launch. And if something we built never worked properly, we fix it whenever you find it. That doesn't expire.</p>
+            </div>
+          </div>
+          <div class="tm-prose">
+            <p><strong>For 30 days after launch, at no charge:</strong></p>
+            <ul class="tm-list">
+              <li>Anything not working as agreed gets fixed</li>
+              <li>Small text and photo corrections</li>
+              <li>Dashboard questions and walkthroughs</li>
+              <li>Email deliverability checks on your forms</li>
+              <li>Analytics and Search Console orientation if you want to read them yourself</li>
+            </ul>
+            <p>
+              <strong>Our bugs stay our bugs.</strong> If something we built never worked
+              correctly, we fix it regardless of how much time has passed. That is not a billable
+              item and it does not expire at day 31.
+            </p>
+            <p><strong>Not covered by the warranty:</strong></p>
+            <ul class="tm-list tm-list--x">
+              <li>Changes made by you or a third party after handover</li>
+              <li>Third-party outages, API changes, or discontinued services</li>
+              <li>New features or scope beyond the agreed build</li>
+              <li>Issues caused by hosting you moved to without telling us</li>
+              <li>Content you added that breaks a layout constraint we documented in training</li>
+            </ul>
+            <p>
+              After the 30 days, questions and quick answers are usually still free because they
+              take two minutes. Real work is quoted flat before we start. Care Plan members have
+              small edits included as described in clause 09.
+            </p>
+          </div>
+        </section>
+
+        <!-- 14 -->
+        <section class="tm-section tm-block reveal" id="noguarantee">
+          <div class="tm-section-head">
+            <span class="tm-num">14</span>
+            <h2 class="tm-h2">What we don't guarantee</h2>
+          </div>
+          <div class="tm-plain">
+            <span class="tm-plain-mark" aria-hidden="true">&ldquo;</span>
+            <div class="tm-plain-body">
+              <span class="tm-plain-label">In plain English</span>
+              <p>We guarantee the work. We don't guarantee Google's algorithm, your market, or your revenue. Anyone who does is selling something they can't deliver.</p>
+            </div>
+          </div>
+          <div class="tm-prose">
+            <p>We are confident in the work. We are not going to promise things nobody controls:</p>
+            <ul class="tm-list tm-list--x">
+              <li><strong>Search rankings.</strong> They depend on competition, proximity, review history, and algorithms we don't own.</li>
+              <li><strong>Traffic or lead volume.</strong> A good site converts better; it cannot create demand that isn't there.</li>
+              <li><strong>Revenue or return on investment.</strong> Your pricing, service quality, and market matter more than the website.</li>
+              <li><strong>Uninterrupted availability.</strong> Hosts have outages. We monitor and respond; we cannot prevent them.</li>
+              <li><strong>Browser behaviour forever.</strong> We build to current standards; browsers change.</li>
+            </ul>
+            <div class="tm-callout tm-callout--warn">
+              If another studio promises you position one on Google for a fixed fee, they are
+              selling something they cannot deliver. We would rather lose the job than make that
+              claim, and we will say the same thing on the call.
+            </div>
+            <p>
+              Except where the law says otherwise, the site is delivered on an "as is" basis once
+              accepted, and we disclaim implied warranties of merchantability and fitness for a
+              particular purpose to the extent permitted by applicable law. Nothing in this clause
+              limits any statutory consumer rights you may have.
+            </p>
+          </div>
+        </section>
+
+        <!-- 15 -->
+        <section class="tm-section tm-block reveal" id="confidential">
+          <div class="tm-section-head">
+            <span class="tm-num">15</span>
+            <h2 class="tm-h2">Confidentiality</h2>
+          </div>
+          <div class="tm-plain">
+            <span class="tm-plain-mark" aria-hidden="true">&ldquo;</span>
+            <div class="tm-plain-body">
+              <span class="tm-plain-label">In plain English</span>
+              <p>Your pricing, margins, and customer lists stay private. We don't reuse your copy or photos. We don't promise territory exclusivity, and we won't pretend to.</p>
+            </div>
+          </div>
+          <div class="tm-prose">
+            <p>
+              We keep your pricing, margins, customer lists, supplier terms, and anything else you
+              tell us in confidence private. We do not share it with other clients, including
+              competitors.
+            </p>
+            <ul class="tm-list">
+              <li>Your copy and imagery are never reused on another client's site</li>
+              <li>Two clients in the same trade never receive the same design</li>
+              <li>Credentials are stored in a password manager and removed from our working store after handover</li>
+              <li>Access is limited to the accounts a task actually requires</li>
+            </ul>
+            <p>
+              <strong>No territory exclusivity.</strong> We do not promise to refuse work from your
+              competitors, and we will not pretend to. What we do promise is that your site is
+              built from your business alone. If a genuine conflict arises we will discuss it
+              openly with you rather than quietly taking the work.
+            </p>
+            <p>
+              We may show your finished site in our portfolio and name you as a client. Tell us in
+              writing if you would rather we didn't, and we won't. This obligation survives the end
+              of the project.
+            </p>
+          </div>
+        </section>
+
+        <!-- 16 -->
+        <section class="tm-section tm-block reveal" id="liability">
+          <div class="tm-section-head">
+            <span class="tm-num">16</span>
+            <h2 class="tm-h2">Limitation of liability</h2>
+          </div>
+          <div class="tm-plain">
+            <span class="tm-plain-mark" aria-hidden="true">&ldquo;</span>
+            <div class="tm-plain-body">
+              <span class="tm-plain-label">In plain English</span>
+              <p>If we mess up badly, the most you can recover is what you paid us. We think that's a fair balance on a $1,500 project. Nothing here removes rights the law gives you.</p>
+            </div>
+          </div>
+          <div class="tm-prose">
+            <p>
+              To the maximum extent permitted by law, our total liability arising from a project is
+              limited to <strong>the amount you paid us for that project in the twelve months
+              before the claim</strong>.
+            </p>
+            <p>
+              Neither side is liable for indirect, incidental, special, or consequential losses —
+              including lost profits, lost revenue, lost data, or lost business opportunity.
+            </p>
+            <p>
+              <strong>Nothing here excludes liability that cannot lawfully be excluded</strong>,
+              including for fraud, fraudulent misrepresentation, wilful misconduct, death or
+              personal injury caused by negligence, or any statutory consumer rights you hold. If
+              you are a consumer, your statutory rights are unaffected by this clause.
+            </p>
+            <p>
+              We are not liable for losses caused by your content, your changes after handover,
+              third-party services, or events outside our reasonable control. Each party is
+              responsible for its own compliance with laws applicable to its business.
+            </p>
+          </div>
+        </section>
+
+        <!-- 17 -->
+        <section class="tm-section tm-block reveal" id="termination">
+          <div class="tm-section-head">
+            <span class="tm-num">17</span>
+            <h2 class="tm-h2">Ending the project</h2>
+          </div>
+          <div class="tm-plain">
+            <span class="tm-plain-mark" aria-hidden="true">&ldquo;</span>
+            <div class="tm-plain-body">
+              <span class="tm-plain-label">In plain English</span>
+              <p>Before approval: owe nothing. After approval: the 65% covers work done. After launch: the full $1,500 and you own everything. Care Plan: cancel any time.</p>
+            </div>
+          </div>
+          <div class="tm-prose">
+            <div class="tm-table-wrap">
+              <table class="tm-table">
+                <thead><tr><th>When</th><th>What you owe</th><th>What you get</th></tr></thead>
+                <tbody>
+                  <tr><td>Before approving the preview</td><td><strong>$0</strong></td><td>Nothing owed either way — walk away free</td></tr>
+                  <tr><td>After approval, before launch</td><td>The 65% already paid</td><td>Work completed to that point, on request</td></tr>
+                  <tr><td>After launch</td><td>The full <strong>$1,500</strong></td><td>Everything, per clause 10</td></tr>
+                  <tr><td>Care Plan, any time</td><td>Nothing further</td><td>Hosting credentials and a current backup</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              <strong>Either side may end it</strong> with written notice. The 65% instalment covers
+              design and development work already performed and is non-refundable once that work
+              is done. The 35% is only owed if the site launches on your domain.
+            </p>
+            <p>
+              <strong>We may end it</strong> if invoices remain unpaid past the period in clause 04,
+              if you ask us to publish something unlawful, or if the working relationship becomes
+              abusive. In that case we hand over what has been paid for and tell you clearly why.
+            </p>
+            <p>
+              <strong>Force majeure.</strong> Neither side is liable for delays caused by events
+              genuinely outside reasonable control — illness, infrastructure failure, natural
+              events, or similar. We will tell you promptly and agree a revised date rather than
+              leaving you guessing.
+            </p>
+            <p>
+              Clauses relating to ownership, confidentiality, liability, and governing law survive
+              the end of the project.
+            </p>
+          </div>
+        </section>
+
+        <!-- 18 -->
+        <section class="tm-section tm-block reveal" id="law">
+          <div class="tm-section-head">
+            <span class="tm-num">18</span>
+            <h2 class="tm-h2">Governing law &amp; disputes</h2>
+          </div>
+          <div class="tm-plain">
+            <span class="tm-plain-mark" aria-hidden="true">&ldquo;</span>
+            <div class="tm-plain-body">
+              <span class="tm-plain-label">In plain English</span>
+              <p>Colorado law. If something goes wrong: tell us, talk it through for 30 days, and only then involve anyone else. Most problems are a misunderstanding.</p>
+            </div>
+          </div>
+          <div class="tm-prose">
+            <p>
+              These terms are governed by the laws of the <strong>State of Georgia, United
+              States</strong>, without regard to conflict-of-law rules.
+            </p>
+            <p><strong>If something goes wrong, the order is:</strong></p>
+            <ol class="tm-ol">
+              <li><strong>Tell us.</strong> Email or call. Most problems are a misunderstanding and get fixed the same day.</li>
+              <li><strong>Good-faith discussion.</strong> If it isn't resolved within 30 days, both sides make a genuine attempt to settle it directly before escalating.</li>
+              <li><strong>Formal resolution.</strong> Only then does it proceed to the state or federal courts located in Denver County, Colorado, or to a mediator both sides agree on.</li>
+            </ol>
+            <p>
+              <strong>Severability.</strong> If a court finds one clause unenforceable, the remainder
+              still stands and the unenforceable part is read down to the minimum extent needed.
+            </p>
+            <p>
+              <strong>Entire agreement.</strong> These terms together with your written quote are the
+              whole agreement and replace any earlier discussion, proposal, or assumption.
+            </p>
+            <p>
+              <strong>No waiver.</strong> If we don't enforce a clause on one occasion, that doesn't
+              waive it for the future. <strong>Assignment.</strong> You may not transfer the project
+              to another party without our written consent; we may not transfer it without telling you.
+            </p>
+            <p>
+              Nothing in this clause prevents either side from seeking urgent injunctive relief
+              where it is genuinely needed, or you from exercising statutory consumer remedies
+              available in your own jurisdiction.
+            </p>
+          </div>
+        </section>
+
+        <!-- 19 -->
+        <section class="tm-section tm-block reveal" id="changes">
+          <div class="tm-section-head">
+            <span class="tm-num">19</span>
+            <h2 class="tm-h2">Changes &amp; version history</h2>
+          </div>
+          <div class="tm-plain">
+            <span class="tm-plain-mark" aria-hidden="true">&ldquo;</span>
+            <div class="tm-plain-body">
+              <span class="tm-plain-label">In plain English</span>
+              <p>We may update this page, but the version in force when you approved your preview governs your project. We don't move the goalposts mid-build.</p>
+            </div>
+          </div>
+          <div class="tm-prose">
+            <p>
+              We may update these terms. When we do, the effective date and version number at the
+              top of this page change, and the change is recorded below. Material changes — anything
+              that reduces your protections or increases what you owe — are flagged clearly, and
+              active clients are emailed before the change takes effect.
+            </p>
+            <p>
+              <strong>The terms in force when you approved your homepage preview govern your
+              project.</strong> A later revision of this page does not retroactively alter an
+              agreed build.
+            </p>
+
+            <div class="tm-table-wrap">
+              <table class="tm-table">
+                <thead><tr><th>Version</th><th>Date</th><th>What changed</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td><strong>1.0</strong></td>
+                    <td>1 Jan 2027</td>
+                    <td>First published version. Eight-page standard build, $1,500 flat, 65% on preview approval and 35% at launch, full ownership transfer on final payment.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="tm-callout tm-callout--info">
+              <strong>Reading this on a different date?</strong> The version and effective date in
+              the hero are authoritative. If you approved a preview under an earlier version and
+              want a copy of it, email us and we'll send the exact text that applied.
+            </div>
+          </div>
+        </section>
+
+        <!-- 20 -->
+        <section class="tm-section tm-block reveal" id="contact">
+          <div class="tm-section-head">
+            <span class="tm-num">20</span>
+            <h2 class="tm-h2">Questions about these terms</h2>
+          </div>
+          <div class="tm-plain">
+            <span class="tm-plain-mark" aria-hidden="true">&ldquo;</span>
+            <div class="tm-plain-body">
+              <span class="tm-plain-label">In plain English</span>
+              <p>Ask before you commit, not after. If a clause bothers you, say so — we'd rather discuss it than have you sign something you're uneasy about.</p>
+            </div>
+          </div>
+          <div class="tm-prose">
+            <p>
+              One person handles this, and it's the same person who designs and builds your site.
+              No legal department, no ticket queue, no inbox nobody reads.
+            </p>
+
+            <div class="tm-contact-grid">
+              <a href="mailto:contact@geahsystems.com?subject=Question%20about%20the%20terms" class="tm-contact-card">
+                <span class="tm-contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg></span>
+                <span class="tm-contact-key">General &amp; contractual</span>
+                <span class="tm-contact-val">contact@geahsystems.com</span>
+                <span class="tm-contact-note">Reply within one business day, in writing. This is the contractual notice address.</span>
+              </a>
+              <a href="mailto:riek@geahsystems.com?subject=Terms%20question%20for%20Riek" class="tm-contact-card">
+                <span class="tm-contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+                <span class="tm-contact-key">Founder direct</span>
+                <span class="tm-contact-val">riek@geahsystems.com</span>
+                <span class="tm-contact-note">The person who wrote these terms and who will build your site.</span>
+              </a>
+              <a href="tel:+15551234567" class="tm-contact-card">
+                <span class="tm-contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+                <span class="tm-contact-key">Talk it through</span>
+                <span class="tm-contact-val">(555) 123-4567</span>
+                <span class="tm-contact-note">Mon–Fri, 8am–6pm Mountain. Follow up by email so there's a record.</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- EMPTY STATE -->
+        <div class="tm-empty" id="tm-empty" hidden>
+          <span class="tm-empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8.5 11h5"/></svg>
+          </span>
+          <h3 class="tm-empty-title">No clause mentions “<span id="tm-empty-q"></span>”</h3>
+          <p class="tm-empty-text">
+            That's usually a good question rather than a gap. Ask us directly and we'll answer it
+            properly — and add it here if it belongs in the terms.
+          </p>
+          <div class="tm-empty-actions">
+            <a href="mailto:contact@geahsystems.com" class="btn btn-primary" id="tm-empty-mail">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
+              Ask about this
+            </a>
+            <button type="button" class="btn btn-outline" id="tm-empty-reset">Show all clauses</button>
+          </div>
+        </div>
+
+        <!-- ACKNOWLEDGEMENT -->
+        <div class="tm-ack reveal" id="tm-ack">
+          <div class="tm-ack-head">
+            <span class="tm-ack-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></svg>
+            </span>
+            <div>
+              <h3 class="tm-ack-title">Mark these terms as read</h3>
+              <p class="tm-ack-note">
+                A reading record for your own reference, <strong>stored only on this device</strong>.
+                It is not a signature and it does not create a contract. Your project becomes
+                binding when you approve the homepage preview in writing and pay the first
+                instalment, as set out in clause 01.
+              </p>
+            </div>
+          </div>
+
+          <div class="tm-ack-form" id="tm-ack-form">
+            <label class="tm-ack-check" id="tm-ack-label">
+              <input type="checkbox" id="tm-ack-check" />
+              <span class="tm-ack-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              </span>
+              <span class="tm-ack-check-text">
+                I've read these terms and I understand the payment schedule and ownership transfer.
+                <small>Version 1.0 · effective 1 January 2027 · nothing is charged by ticking this box.</small>
+              </span>
+            </label>
+
+            <div class="tm-ack-row">
+              <div class="tm-ack-field">
+                <label class="tm-ack-label" for="tm-ack-name">Your name <span style="font-weight:600;text-transform:none;letter-spacing:.03em;color:var(--s400)">optional</span></label>
+                <input class="tm-ack-input" type="text" id="tm-ack-name" autocomplete="name" placeholder="e.g. Mike Torres" />
+              </div>
+              <button type="button" class="btn btn-primary tm-ack-btn" id="tm-ack-save" disabled>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                Record that I've read it
+              </button>
+            </div>
+          </div>
+
+          <div class="tm-ack-receipt" id="tm-ack-receipt" hidden>
+            <span class="tm-stamp" aria-hidden="true">Read<span>✓</span>v1.0</span>
+            <div class="tm-ack-receipt-body">
+              <p class="tm-ack-receipt-title">Reading record saved on this device</p>
+              <p class="tm-ack-receipt-meta" id="tm-ack-meta"></p>
+            </div>
+            <button type="button" class="tm-ack-clear" id="tm-ack-clear">Clear record</button>
+          </div>
+        </div>
+
+        <!-- ENDNOTE -->
+        <div class="tm-endnote reveal">
+          <span class="tm-endnote-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+          </span>
+          <div>
+            <p>
+              <strong>These terms are a plain-English commercial agreement, not legal advice.</strong>
+              Have a qualified lawyer in your jurisdiction review them before you rely on them.
+              How we handle personal data is covered separately in the
+              <a href="privacy.html">privacy policy</a>.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="section relative bg-ink-900 text-white overflow-hidden" id="cta">
+  <div class="cta-bg-image" aria-hidden="true"></div>
+  <div class="section-bg" style="z-index:2;" aria-hidden="true"></div>
+  <div class="wrap relative z-10 text-center">
+    <span class="eyebrow eyebrow--light justify-center">Terms read. Nothing hidden.</span>
+    <h2 class="tm-h2 text-white mb-3">Ready to see your <span class="serif-grad">homepage preview</span>?</h2>
+    <p class="lede mx-auto mb-0 text-slate2-300">
+      Book a 20-minute call. Fixed quote, fixed launch date, and a straight yes or no on fit.
+      Nothing due until you approve the preview.
+    </p>
+
+    <div class="flex flex-wrap gap-3 justify-center mt-8">
+      <a href="contact.html" class="btn btn-primary btn-lg">Start a project
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="privacy.html" class="btn btn-dark-outline btn-lg">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+        Read the privacy policy
+      </a>
+    </div>
+    <p class="mt-6 text-[11.5px] text-slate2-400 mb-0">$0 today · 65% after preview · 35% at launch</p>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ PRE-FOOTER STRIP ============ -->
+<div class="relative bg-ink-850 border-y border-white/[.06] overflow-hidden">
+  <div class="wrap py-7">
+    <div class="flex items-center justify-center gap-x-8 gap-y-3 flex-wrap font-mono text-[11px] font-semibold uppercase tracking-[.14em] text-slate2-300">
+      <span class="inline-flex items-center gap-2"><span class="w-[5px] h-[5px] rounded-full bg-gold-400"></span>$1,500 flat</span>
+      <span class="inline-flex items-center gap-2"><span class="w-[5px] h-[5px] rounded-full bg-ember-500"></span>8 custom pages</span>
+      <span class="inline-flex items-center gap-2"><span class="w-[5px] h-[5px] rounded-full bg-leaf-400"></span>Preview before you pay</span>
+      <span class="inline-flex items-center gap-2"><span class="w-[5px] h-[5px] rounded-full bg-ocean-400"></span>You own everything</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============ FOOTER ============ -->
+<footer class="bg-ink-950 text-slate2-300 pt-16 pb-7">
+  <div class="wrap">
+
+    <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.7fr_1fr_1fr_1fr_1.25fr] pb-12 border-b border-white/[.07]">
+
+      <div class="min-w-0">
+           <a href="index.html" class="inline-flex items-center gap-[11px] group" aria-label="GEAH Systems — home">
+  <img
+    src="images/geahgg.png"
+    alt="GEAH Systems Logo"
+    class="w-[37px] h-[37px] shrink-0 object-contain transition-transform duration-300 group-hover:scale-105"
+  />
+
+  <span class="flex flex-col leading-none">
+    <span class="text-[15px] font-extrabold tracking-[-.02em] text-white">GEAH Systems</span>
+    <span class="mt-1 font-mono text-[9px] font-semibold uppercase tracking-[.18em] text-gold-400">Websites for the trades</span>
+  </span>
+</a>
+        <p class="mt-5 text-[13px] leading-[1.65] text-slate2-400 max-w-[36ch]">Custom, dynamic websites for home-service businesses, with an admin dashboard so you're never stuck waiting on a developer.</p>
+
+        <div class="mt-6 pt-5 border-t border-white/[.06]">
+          <p class="font-mono text-[10.5px] uppercase tracking-[.14em] text-slate2-500 mb-2">Studio</p>
+          <p class="text-[13px] leading-[1.55] text-slate2-300">
+            Built by <strong class="text-white font-semibold">Riek</strong> · Independent Web Developer<br>
+            <span class="text-slate2-500">One person. Every project. Direct line.</span>
+          </p>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="font-mono text-[10px] font-bold uppercase tracking-[.14em] text-white mb-4">Pages</h4>
+        <ul class="flex flex-col gap-2.5 list-none p-0 m-0 text-[13px]">
+          <li><a href="index.html" class="text-slate2-400 hover:text-gold-300 transition-colors">Home</a></li>
+          <li><a href="about.html" class="text-slate2-400 hover:text-gold-300 transition-colors">About</a></li>
+          <li><a href="services.html" class="text-slate2-400 hover:text-gold-300 transition-colors">Services</a></li>
+          <li><a href="pricing.html" class="text-slate2-400 hover:text-gold-300 transition-colors">Pricing</a></li>
+          <li><a href="industries.html" class="text-slate2-400 hover:text-gold-300 transition-colors">Industries</a></li>
+          <li><a href="process.html" class="text-slate2-400 hover:text-gold-300 transition-colors">Process</a></li>
+          <li><a href="faq.html" class="text-slate2-400 hover:text-gold-300 transition-colors">FAQ</a></li>
+          <li><a href="contact.html" class="text-slate2-400 hover:text-gold-300 transition-colors">Contact</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-mono text-[10px] font-bold uppercase tracking-[.14em] text-white mb-4">Services</h4>
+        <ul class="flex flex-col gap-2.5 list-none p-0 m-0 text-[13px]">
+          <li><a href="services.html#design" class="text-slate2-400 hover:text-gold-300 transition-colors">Custom Design</a></li>
+          <li><a href="services.html#dashboard" class="text-slate2-400 hover:text-gold-300 transition-colors">Admin Dashboard</a></li>
+          <li><a href="services.html#redesign" class="text-slate2-400 hover:text-gold-300 transition-colors">Redesign</a></li>
+          <li><a href="services.html#seo" class="text-slate2-400 hover:text-gold-300 transition-colors">Local SEO</a></li>
+          <li><a href="services.html#forms" class="text-slate2-400 hover:text-gold-300 transition-colors">Quote Forms</a></li>
+          <li><a href="services.html#care" class="text-slate2-400 hover:text-gold-300 transition-colors">Care Plan</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-mono text-[10px] font-bold uppercase tracking-[.14em] text-white mb-4">Industries</h4>
+        <ul class="flex flex-col gap-2.5 list-none p-0 m-0 text-[13px]">
+          <li><a href="industries.html#roofing" class="text-slate2-400 hover:text-gold-300 transition-colors">Roofing</a></li>
+          <li><a href="industries.html#remodeling" class="text-slate2-400 hover:text-gold-300 transition-colors">Remodeling</a></li>
+          <li><a href="industries.html#landscaping" class="text-slate2-400 hover:text-gold-300 transition-colors">Landscaping</a></li>
+          <li><a href="industries.html#hvac" class="text-slate2-400 hover:text-gold-300 transition-colors">HVAC</a></li>
+          <li><a href="industries.html#plumbing" class="text-slate2-400 hover:text-gold-300 transition-colors">Plumbing &amp; Electrical</a></li>
+          <li><a href="industries.html#painting" class="text-slate2-400 hover:text-gold-300 transition-colors">Painting &amp; Drywall</a></li>
+          <li><a href="industries.html#flooring" class="text-slate2-400 hover:text-gold-300 transition-colors">Flooring &amp; Tile</a></li>
+          <li><a href="industries.html#cleaning" class="text-slate2-400 hover:text-gold-300 transition-colors">Cleaning</a></li>
+        </ul>
+      </div>
+
+      <div class="min-w-0">
+        <h4 class="font-mono text-[10px] font-bold uppercase tracking-[.14em] text-white mb-4">Get in touch</h4>
+
+        <ul class="flex flex-col gap-3.5 list-none p-0 m-0">
+          <li>
+            <a href="tel:+15551234567" class="group inline-flex items-center gap-2.5 text-slate2-200 hover:text-gold-300 transition-colors">
+              <span class="w-[30px] h-[30px] shrink-0 grid place-items-center rounded-[8px] bg-white/[.05] border border-white/[.08] group-hover:border-gold-400/40 group-hover:bg-gold-500/[.08] transition-colors">
+                <svg class="w-[13px] h-[13px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </span>
+              <span class="flex flex-col leading-tight min-w-0">
+                <span class="font-mono text-[10px] uppercase tracking-[.1em] text-slate2-500">Call</span>
+                <span class="text-[13px] font-semibold">(555) 123-4567</span>
+              </span>
+            </a>
+          </li>
+
+          <li>
+            <a href="mailto:contact@geahsystems.com" class="group inline-flex items-center gap-2.5 text-slate2-200 hover:text-gold-300 transition-colors">
+              <span class="w-[30px] h-[30px] shrink-0 grid place-items-center rounded-[8px] bg-white/[.05] border border-white/[.08] group-hover:border-gold-400/40 group-hover:bg-gold-500/[.08] transition-colors">
+                <svg class="w-[13px] h-[13px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
+              </span>
+              <span class="flex flex-col leading-tight min-w-0">
+                <span class="font-mono text-[10px] uppercase tracking-[.1em] text-slate2-500">General</span>
+                <span class="text-[13px] font-semibold truncate">contact@geahsystems.com</span>
+              </span>
+            </a>
+          </li>
+
+          <li>
+            <a href="mailto:riek@geahsystems.com" class="group inline-flex items-center gap-2.5 text-slate2-200 hover:text-gold-300 transition-colors">
+              <span class="w-[30px] h-[30px] shrink-0 grid place-items-center rounded-[8px] bg-gradient-to-br from-gold-500/[.18] to-ember-500/[.10] border border-gold-400/25 group-hover:border-gold-400/60 transition-colors">
+                <svg class="w-[13px] h-[13px] text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </span>
+              <span class="flex flex-col leading-tight min-w-0">
+                <span class="font-mono text-[10px] uppercase tracking-[.1em] text-gold-300/80">Founder · Riek</span>
+                <span class="text-[13px] font-semibold truncate">riek@geahsystems.com</span>
+              </span>
+            </a>
+          </li>
+        </ul>
+
+        <a href="contact.html" class="btn btn-primary btn-sm btn-block mt-5">Start a project
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="flex items-center justify-between gap-4 flex-wrap pt-6 text-[12px] text-slate2-400">
+      <span>© <span data-year>2026</span> GEAH Systems · Built for the trades by Riek.</span>
+      <div class="flex items-center gap-5">
+        <a href="privacy.html" class="hover:text-gold-300 transition-colors">Privacy Policy</a>
+        <a href="terms.html" class="text-gold-300 hover:text-gold-200 transition-colors">Terms of Service</a>
+        <a href="#top" class="hover:text-gold-300 transition-colors">Back to top ↑</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="to-top" aria-label="Back to top">
+  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<!-- ============ MOBILE CONTENTS SHEET ============ -->
+<div class="tm-sheet" id="tm-sheet" hidden>
+  <div class="tm-sheet-backdrop" data-tm-sheet-close></div>
+  <div class="tm-sheet-card" role="dialog" aria-modal="true" aria-labelledby="tm-sheet-title">
+    <div class="tm-sheet-head">
+      <span class="tm-sheet-title" id="tm-sheet-title">On this page · 20 clauses</span>
+      <button type="button" class="tm-sheet-x" data-tm-sheet-close aria-label="Close contents">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <nav class="tm-sheet-list" id="tm-sheet-list" aria-label="Jump to a clause"></nav>
+  </div>
+</div>
+
+<script src="script.js" defer></script>
+<script>
+/* ============================================================
+   TERMS — reading engine
+   search · plain-English · density · text size · progress
+   copy-link · download · print · contents sheet · read record
+   ============================================================ */
+(function () {
+  'use strict';
+
+  var $  = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var doc = document.getElementById('tm-doc');
+  if (!doc) return;
+
+  var sections = $$('.tm-section', doc);
+  if (!sections.length) return;
+
+  var PREF_KEY = 'geah-terms-prefs';
+  var READ_KEY = 'geah-terms-read';
+  var VERSION  = '1.0';
+  var EFFECTIVE = '1 January 2027';
+
+  /* ---------- refs ---------- */
+  var tools      = document.getElementById('tm-tools');
+  var qInput     = document.getElementById('tm-q');
+  var qClear     = document.getElementById('tm-clear');
+  var qCount     = document.getElementById('tm-count');
+  var statusText = document.getElementById('tm-status-text');
+  var statusReset= document.getElementById('tm-status-reset');
+  var readChip   = document.getElementById('tm-read-chip');
+  var empty      = document.getElementById('tm-empty');
+  var emptyQ     = document.getElementById('tm-empty-q');
+  var emptyMail  = document.getElementById('tm-empty-mail');
+  var emptyReset = document.getElementById('tm-empty-reset');
+  var plainBtn   = document.getElementById('tm-plain');
+  var plainText  = document.getElementById('tm-plain-text');
+  var densBtn    = document.getElementById('tm-density');
+  var densText   = document.getElementById('tm-density-text');
+  var smallerBtn = document.getElementById('tm-smaller');
+  var biggerBtn  = document.getElementById('tm-bigger');
+  var sizeVal    = document.getElementById('tm-size-val');
+  var dlBtn      = document.getElementById('tm-download');
+  var dlText     = document.getElementById('tm-download-text');
+  var resetBtn   = document.getElementById('tm-reset');
+  var progBar    = document.getElementById('tm-progress-bar');
+  var tocPct     = document.getElementById('tm-toc-pct');
+  var readTime   = document.getElementById('tm-readtime');
+  var tocLinks   = $$('.tm-toc-link');
+  var sheet      = document.getElementById('tm-sheet');
+  var sheetList  = document.getElementById('tm-sheet-list');
+  var sheetOpen  = document.getElementById('tm-toc-open');
+
+  /* ---------- index ---------- */
+  var index = sections.map(function (sec) {
+    var h2    = $('.tm-h2', sec);
+    var prose = $('.tm-prose', sec);
+    var plain = $('.tm-plain', sec);
+    var num   = $('.tm-num', sec);
+    return {
+      sec: sec,
+      id: sec.id,
+      num: num ? num.textContent.trim() : '',
+      h2: h2,
+      title: h2 ? h2.textContent.trim() : '',
+      prose: prose,
+      proseHTML: prose ? prose.innerHTML : '',
+      plain: plain,
+      hay: (sec.textContent || '').toLowerCase().replace(/\s+/g, ' ')
+    };
+  });
+
+  /* ---------- preferences ---------- */
+  var prefs = { plain: true, compact: false, size: 100 };
+  try {
+    var saved = JSON.parse(localStorage.getItem(PREF_KEY) || '{}');
+    if (typeof saved.plain === 'boolean') prefs.plain = saved.plain;
+    if (typeof saved.compact === 'boolean') prefs.compact = saved.compact;
+    if (typeof saved.size === 'number') prefs.size = Math.min(130, Math.max(90, saved.size));
+  } catch (e) {}
+  function savePrefs() { try { localStorage.setItem(PREF_KEY, JSON.stringify(prefs)); } catch (e) {} }
+
+  function applyPrefs() {
+    index.forEach(function (r) { if (r.plain) r.plain.hidden = !prefs.plain; });
+    if (plainBtn) {
+      plainBtn.classList.toggle('is-on', prefs.plain);
+      plainBtn.setAttribute('aria-pressed', String(prefs.plain));
+    }
+    if (plainText) plainText.textContent = prefs.plain ? 'Plain English' : 'Plain off';
+
+    doc.classList.toggle('is-compact', prefs.compact);
+    if (densBtn) {
+      densBtn.classList.toggle('is-on', prefs.compact);
+      densBtn.setAttribute('aria-pressed', String(prefs.compact));
+    }
+    if (densText) densText.textContent = prefs.compact ? 'Compact' : 'Comfortable';
+
+    doc.style.setProperty('--tm-read', String(prefs.size / 100));
+    if (sizeVal) sizeVal.textContent = prefs.size + '%';
+    if (smallerBtn) smallerBtn.disabled = prefs.size <= 90;
+    if (biggerBtn) biggerBtn.disabled = prefs.size >= 130;
+
+    measureOffset();
+  }
+
+  /* ---------- sticky offset ---------- */
+  function measureOffset() {
+    var header = document.getElementById('site-header');
+    var h = header ? header.getBoundingClientRect().height : 66;
+    var t = tools ? tools.getBoundingClientRect().height : 60;
+    document.documentElement.style.setProperty('--tm-offset', Math.round(h + t + 20) + 'px');
+  }
+
+  /* ---------- highlight ---------- */
+  function escapeRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+
+  function clearMarks() {
+    index.forEach(function (r) {
+      if (r.prose) r.prose.innerHTML = r.proseHTML;
+      if (r.h2) r.h2.textContent = r.title;
+    });
+  }
+
+  function markHeading(r, re) {
+    if (!r.h2) return;
+    var out = r.title.replace(re, '\u0001$1\u0002');
+    r.h2.innerHTML = out
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/\u0001/g, '<mark class="tm-mark">').replace(/\u0002/g, '</mark>');
+  }
+
+  function markProse(r, re) {
+    if (!r.prose) return;
+    var walker = document.createTreeWalker(r.prose, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        if (!n.nodeValue || !n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        var p = n.parentNode;
+        while (p && p !== r.prose) {
+          if (p.nodeName === 'MARK' || p.nodeName === 'SCRIPT' || p.nodeName === 'STYLE') return NodeFilter.FILTER_REJECT;
+          p = p.parentNode;
+        }
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var nodes = [], n;
+    while ((n = walker.nextNode())) nodes.push(n);
+    nodes.forEach(function (node) {
+      var text = node.nodeValue;
+      re.lastIndex = 0;
+      if (!re.test(text)) return;
+      re.lastIndex = 0;
+      var frag = document.createDocumentFragment();
+      var last = 0, m;
+      while ((m = re.exec(text)) !== null) {
+        if (m.index > last) frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+        var mk = document.createElement('mark');
+        mk.className = 'tm-mark';
+        mk.textContent = m[0];
+        frag.appendChild(mk);
+        last = m.index + m[0].length;
+        if (m[0].length === 0) re.lastIndex++;
+      }
+      if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+      node.parentNode.replaceChild(frag, node);
+    });
+  }
+
+  /* ---------- search ---------- */
+  var query = '';
+
+  function runSearch() {
+    clearMarks();
+    var q = query.trim();
+    var tokens = q.toLowerCase().split(/\s+/).filter(Boolean);
+    var shown = 0;
+
+    if (!tokens.length) {
+      index.forEach(function (r) { r.sec.hidden = false; });
+      tocLinks.forEach(function (a) { a.classList.remove('is-muted'); });
+      $$('.tm-sheet-link', sheetList).forEach(function (a) { a.classList.remove('is-muted'); });
+      if (qCount) qCount.hidden = true;
+      if (qClear) qClear.hidden = true;
+      if (statusReset) statusReset.hidden = true;
+      if (empty) empty.hidden = true;
+      if (statusText) statusText.innerHTML = 'Showing all <strong>' + index.length + '</strong> clauses';
+      applyPrefs();
+      updateProgress();
+      return;
+    }
+
+    var re = new RegExp('(' + tokens.map(escapeRe).join('|') + ')', 'gi');
+
+    index.forEach(function (r) {
+      var hit = tokens.every(function (t) { return r.hay.indexOf(t) > -1; });
+      r.sec.hidden = !hit;
+      if (hit) { shown++; markHeading(r, re); markProse(r, re); }
+      var toc = tocLinks.filter(function (a) { return a.getAttribute('data-toc') === r.id; })[0];
+      if (toc) toc.classList.toggle('is-muted', !hit);
+      var sl = $$('.tm-sheet-link', sheetList).filter(function (a) { return a.getAttribute('data-sheet') === r.id; })[0];
+      if (sl) sl.classList.toggle('is-muted', !hit);
+    });
+
+    if (qCount) { qCount.hidden = false; qCount.textContent = String(shown); }
+    if (qClear) qClear.hidden = false;
+    if (statusReset) statusReset.hidden = false;
+    if (statusText) {
+      statusText.innerHTML = shown
+        ? 'Showing <strong>' + shown + '</strong> of ' + index.length + ' clauses for &ldquo;' + escapeHtml(q) + '&rdquo;'
+        : 'No clause matches &ldquo;' + escapeHtml(q) + '&rdquo;';
+    }
+    if (empty) {
+      empty.hidden = shown !== 0;
+      if (!shown) {
+        if (emptyQ) emptyQ.textContent = q;
+        if (emptyMail) {
+          emptyMail.setAttribute('href', 'mailto:contact@geahsystems.com?subject=' +
+            encodeURIComponent('Terms question: ' + q) +
+            '&body=' + encodeURIComponent('Hi Riek,\n\nI searched the terms for "' + q + '" and could not find it.\n\nMy question:\n\n\nBusiness name:\nPhone:\n'));
+        }
+      }
+    }
+    applyPrefs();
+    updateProgress();
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function setQuery(v) {
+    query = v;
+    if (qInput && qInput.value !== v) qInput.value = v;
+    runSearch();
+  }
+
+  if (qInput) {
+    qInput.addEventListener('input', function () { setQuery(qInput.value); });
+    qInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { setQuery(''); qInput.blur(); }
+    });
+  }
+  if (qClear) qClear.addEventListener('click', function (e) { e.preventDefault(); setQuery(''); if (qInput) qInput.focus(); });
+  if (statusReset) statusReset.addEventListener('click', function () { setQuery(''); });
+  if (emptyReset) emptyReset.addEventListener('click', function () { setQuery(''); if (qInput) qInput.focus(); });
+
+  /* ---------- controls ---------- */
+  if (plainBtn) plainBtn.addEventListener('click', function () { prefs.plain = !prefs.plain; savePrefs(); applyPrefs(); });
+  if (densBtn) densBtn.addEventListener('click', function () { prefs.compact = !prefs.compact; savePrefs(); applyPrefs(); updateProgress(); });
+  if (smallerBtn) smallerBtn.addEventListener('click', function () {
+    prefs.size = Math.max(90, prefs.size - 10); savePrefs(); applyPrefs(); updateProgress();
+  });
+  if (biggerBtn) biggerBtn.addEventListener('click', function () {
+    prefs.size = Math.min(130, prefs.size + 10); savePrefs(); applyPrefs(); updateProgress();
+  });
+  if (resetBtn) resetBtn.addEventListener('click', function () {
+    prefs = { plain: true, compact: false, size: 100 };
+    savePrefs(); setQuery(''); applyPrefs(); updateProgress();
+    flash(resetBtn, 'Reset');
+  });
+
+  function flash(btn, label) {
+    var span = btn.querySelector('span');
+    if (!span) return;
+    var orig = span.textContent;
+    span.textContent = label;
+    btn.classList.add('is-on');
+    setTimeout(function () { span.textContent = orig; btn.classList.remove('is-on'); }, 1200);
+  }
+
+  /* ---------- print ---------- */
+  $$('[data-tm-print]').forEach(function (b) {
+    b.addEventListener('click', function () { window.print(); });
+  });
+
+  /* ---------- download full text ---------- */
+  function buildText() {
+    var L = [];
+    L.push('GEAH SYSTEMS — TERMS OF SERVICE');
+    L.push('Version ' + VERSION + ' · Effective ' + EFFECTIVE);
+    L.push('geahsystems.com/terms.html');
+    L.push('');
+    L.push('============================================================');
+    L.push('');
+    index.forEach(function (r) {
+      L.push(r.num + '. ' + r.title.toUpperCase());
+      L.push('');
+      if (r.plain) {
+        var pl = $('.tm-plain-body p', r.plain);
+        if (pl) { L.push('In plain English: ' + pl.textContent.trim().replace(/\s+/g, ' ')); L.push(''); }
+      }
+      if (r.prose) {
+        $$('p, li, .tm-callout, .tm-def, .tm-step', r.prose).forEach(function (el) {
+          if (el.closest('li') && el !== el.closest('li')) return;
+          var t = (el.textContent || '').trim().replace(/\s+/g, ' ');
+          if (!t) return;
+          if (el.tagName === 'LI') L.push('  • ' + t);
+          else if (el.classList.contains('tm-callout')) L.push('  NOTE: ' + t);
+          else L.push(t);
+        });
+        $$('.tm-table', r.prose).forEach(function (tb) {
+          L.push('');
+          $$('tr', tb).forEach(function (tr) {
+            var cells = $$('th, td', tr).map(function (c) { return c.textContent.trim().replace(/\s+/g, ' '); });
+            L.push('  | ' + cells.join(' | ') + ' |');
+          });
+        });
+      }
+      L.push('');
+      L.push('------------------------------------------------------------');
+      L.push('');
+    });
+    L.push('CONTACT');
+    L.push('  contact@geahsystems.com  ·  riek@geahsystems.com  ·  (555) 123-4567');
+    L.push('');
+    L.push('These terms are a plain-English commercial agreement, not legal advice.');
+    L.push('Retrieved ' + new Date().toLocaleString());
+    return L.join('\n');
+  }
+
+  if (dlBtn) dlBtn.addEventListener('click', function () {
+    try {
+      var blob = new Blob([buildText()], { type: 'text/plain;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'geah-systems-terms-v' + VERSION + '.txt';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      if (dlText) {
+        var o = dlText.textContent;
+        dlText.textContent = 'Downloaded';
+        dlBtn.classList.add('is-on');
+        setTimeout(function () { dlText.textContent = o; dlBtn.classList.remove('is-on'); }, 2000);
+      }
+    } catch (e) {
+      window.print();
+    }
+  });
+
+  /* ---------- copy link per section ---------- */
+  function copy(text, ok, fail) {
+    function fb() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:-1000px;opacity:0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); ok(); } catch (e) { fail(); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok, fb);
+    } else fb();
+  }
+
+  index.forEach(function (r) {
+    var head = $('.tm-section-head', r.sec);
+    if (!head) return;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'tm-anchor';
+    btn.setAttribute('aria-label', 'Copy link to ' + r.title);
+    btn.innerHTML =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>' +
+      '<path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span>Copy link</span>';
+    var t = null;
+    btn.addEventListener('click', function () {
+      var url = location.origin + location.pathname + '#' + r.id;
+      if (history.replaceState) history.replaceState(null, '', '#' + r.id);
+      var span = btn.querySelector('span');
+      copy(url, function () {
+        btn.classList.add('is-copied'); span.textContent = 'Copied';
+        clearTimeout(t);
+        t = setTimeout(function () { btn.classList.remove('is-copied'); span.textContent = 'Copy link'; }, 2000);
+      }, function () {
+        span.textContent = 'Ctrl+C';
+        clearTimeout(t);
+        t = setTimeout(function () { span.textContent = 'Copy link'; }, 2000);
+      });
+    });
+    head.appendChild(btn);
+  });
+
+  /* ---------- mobile contents sheet ---------- */
+  index.forEach(function (r) {
+    var a = document.createElement('a');
+    a.className = 'tm-sheet-link';
+    a.href = '#' + r.id;
+    a.setAttribute('data-sheet', r.id);
+    var n = document.createElement('span'); n.textContent = r.num;
+    a.appendChild(n);
+    a.appendChild(document.createTextNode(r.title));
+    a.addEventListener('click', function () { closeSheet(); });
+    sheetList.appendChild(a);
+  });
+
+  var sheetLastFocus = null;
+  function openSheet() {
+    if (!sheet) return;
+    sheetLastFocus = document.activeElement;
+    sheet.hidden = false;
+    document.documentElement.style.overflow = 'hidden';
+    var x = $('.tm-sheet-x', sheet);
+    if (x) x.focus({ preventScroll: true });
+  }
+  function closeSheet() {
+    if (!sheet || sheet.hidden) return;
+    sheet.hidden = true;
+    document.documentElement.style.overflow = '';
+    if (sheetLastFocus && sheetLastFocus.focus) sheetLastFocus.focus({ preventScroll: true });
+  }
+  if (sheetOpen) sheetOpen.addEventListener('click', openSheet);
+  if (sheet) {
+    $$('[data-tm-sheet-close]', sheet).forEach(function (el) { el.addEventListener('click', closeSheet); });
+    sheet.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { e.preventDefault(); closeSheet(); return; }
+      if (e.key !== 'Tab') return;
+      var f = $$('button, a[href]', sheet).filter(function (el) { return el.offsetParent !== null; });
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+  }
+
+  /* ---------- scroll spy + progress ---------- */
+  var activeId = index[0].id;
+
+  function setActive(id) {
+    if (id === activeId) return;
+    activeId = id;
+    index.forEach(function (r) { r.sec.classList.toggle('is-current', r.id === id); });
+    tocLinks.forEach(function (a) { a.classList.toggle('is-on', a.getAttribute('data-toc') === id); });
+    $$('.tm-sheet-link', sheetList).forEach(function (a) { a.classList.toggle('is-on', a.getAttribute('data-sheet') === id); });
+    var cur = tocLinks.filter(function (a) { return a.getAttribute('data-toc') === id; })[0];
+    var toc = document.getElementById('tm-toc');
+    if (cur && toc && window.innerWidth >= 1024) {
+      var cr = cur.getBoundingClientRect(), tr = toc.getBoundingClientRect();
+      if (cr.top < tr.top + 8 || cr.bottom > tr.bottom - 8) {
+        toc.scrollTop += (cr.top - tr.top) - toc.clientHeight / 2 + cr.height / 2;
+      }
+    }
+  }
+
+  var totalWords = 0;
+  index.forEach(function (r) {
+    totalWords += ((r.sec.textContent || '').trim().match(/\S+/g) || []).length;
+  });
+  var totalMin = Math.max(1, Math.round(totalWords / 220));
+  if (readTime) readTime.textContent = totalMin + ' min';
+
+  var ticking = false;
+  function updateProgress() {
+    ticking = false;
+    var rect = doc.getBoundingClientRect();
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    var span = rect.height - vh * 0.5;
+    var p = span > 0 ? (vh * 0.4 - rect.top) / span : 1;
+    p = Math.max(0, Math.min(1, p));
+    var pct = Math.round(p * 100);
+    if (progBar) progBar.style.width = pct + '%';
+    if (tocPct) tocPct.textContent = pct + '%';
+
+    /* nearest visible section to the reading line */
+    var line = vh * 0.34;
+    var best = null, bestDist = Infinity;
+    index.forEach(function (r) {
+      if (r.sec.hidden) return;
+      var b = r.sec.getBoundingClientRect();
+      var d = b.top <= line ? (line - b.top) : (b.top - line) + 4000;
+      if (d < bestDist) { bestDist = d; best = r; }
+    });
+    if (best) setActive(best.id);
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(updateProgress); } }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', function () { measureOffset(); onScroll(); }, { passive: true });
+
+  /* ---------- reading record ---------- */
+  var ackForm    = document.getElementById('tm-ack-form');
+  var ackCheck   = document.getElementById('tm-ack-check');
+  var ackLabel   = document.getElementById('tm-ack-label');
+  var ackName    = document.getElementById('tm-ack-name');
+  var ackSave    = document.getElementById('tm-ack-save');
+  var ackReceipt = document.getElementById('tm-ack-receipt');
+  var ackMeta    = document.getElementById('tm-ack-meta');
+  var ackClear   = document.getElementById('tm-ack-clear');
+
+  function renderAck() {
+    var rec = null;
+    try { rec = JSON.parse(localStorage.getItem(READ_KEY) || 'null'); } catch (e) {}
+    if (rec && rec.version) {
+      if (ackForm) ackForm.hidden = true;
+      if (ackReceipt) ackReceipt.hidden = false;
+      if (readChip) readChip.hidden = false;
+      if (ackMeta) {
+        var when = new Date(rec.ts);
+        var stamp = isNaN(when.getTime()) ? rec.ts : when.toLocaleString(undefined, {
+          year: 'numeric', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'
+        });
+        ackMeta.innerHTML = '';
+        var l1 = document.createElement('span');
+        l1.textContent = 'Version ' + rec.version + ' · effective ' + EFFECTIVE;
+        ackMeta.appendChild(l1);
+        ackMeta.appendChild(document.createElement('br'));
+        var l2 = document.createElement('strong');
+        l2.textContent = rec.name ? rec.name : 'Read';
+        ackMeta.appendChild(l2);
+        ackMeta.appendChild(document.createTextNode(' · ' + stamp));
+      }
+    } else {
+      if (ackForm) ackForm.hidden = false;
+      if (ackReceipt) ackReceipt.hidden = true;
+      if (readChip) readChip.hidden = true;
+    }
+  }
+
+  if (ackCheck) {
+    ackCheck.addEventListener('change', function () {
+      if (ackSave) ackSave.disabled = !ackCheck.checked;
+      if (ackLabel) ackLabel.classList.toggle('is-checked', ackCheck.checked);
+    });
+  }
+  if (ackSave) {
+    ackSave.addEventListener('click', function () {
+      if (!ackCheck || !ackCheck.checked) return;
+      var rec = {
+        version: VERSION,
+        ts: new Date().toISOString(),
+        name: ackName ? ackName.value.trim().slice(0, 80) : ''
+      };
+      try { localStorage.setItem(READ_KEY, JSON.stringify(rec)); } catch (e) {}
+      renderAck();
+      if (ackReceipt) ackReceipt.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+    });
+  }
+  if (ackClear) {
+    ackClear.addEventListener('click', function () {
+      try { localStorage.removeItem(READ_KEY); } catch (e) {}
+      if (ackCheck) { ackCheck.checked = false; }
+      if (ackLabel) ackLabel.classList.remove('is-checked');
+      if (ackSave) ackSave.disabled = true;
+      if (ackName) ackName.value = '';
+      renderAck();
+    });
+  }
+
+  /* ---------- keyboard shortcut ---------- */
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
+    var t = e.target, tag = t && t.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (t && t.isContentEditable)) return;
+    e.preventDefault();
+    if (qInput) {
+      qInput.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+      qInput.focus({ preventScroll: true });
+    }
+  });
+
+  /* ---------- deep link ---------- */
+  function jumpToHash() {
+    var id = (location.hash || '').replace('#', '');
+    if (!id) return;
+    var target = document.getElementById(id);
+    if (!target || !target.classList.contains('tm-section')) return;
+    if (target.hidden) setQuery('');
+    setTimeout(function () {
+      target.scrollIntoView({ behavior: 'auto', block: 'start' });
+      setActive(id);
+      updateProgress();
+    }, 140);
+  }
+  window.addEventListener('hashchange', jumpToHash);
+
+  /* ---------- init ---------- */
+  applyPrefs();
+  renderAck();
+  measureOffset();
+  setActive(index[0].id);
+  index[0].sec.classList.add('is-current');
+  updateProgress();
+  jumpToHash();
+  window.addEventListener('load', function () { measureOffset(); updateProgress(); });
+})();
+</script>
+</body>
+</html>

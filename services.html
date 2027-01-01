@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Services — GEAH Systems | Custom Websites for the Trades</title>
+<meta name="description" content="Custom website design, admin dashboard, redesigns, local SEO, quote forms and care plans for home-service businesses. $1,500 flat, live in 10 days." />
+<meta name="theme-color" content="#0B1220" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Services — GEAH Systems" />
+<meta property="og:description" content="Six services, one studio. Custom design, dynamic builds, and a dashboard you control. $1,500 flat." />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5/index.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/jetbrains-mono@5/index.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif@5/400.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif@5/400-italic.css" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ink: { 950:'#070B14', 900:'#0B1220', 850:'#0E1628', 800:'#152036', 700:'#22304E', 600:'#31426B' },
+          gold: { 50:'#FFF4DC', 200:'#FFE3A3', 300:'#FFD37A', 400:'#FFB224', 500:'#F59E0B', 600:'#D97706' },
+          ember: { 400:'#FF7A3D', 500:'#FF5A1F', 600:'#E8480F', 700:'#C2410C' },
+          ocean: { 400:'#4C8DFF', 500:'#2E6BE6' },
+          leaf: { 400:'#2FD483', 500:'#12B76A', 700:'#067647' },
+          paper: { 50:'#FBF8F3', 100:'#F4EFE6', 200:'#EAE2D3' },
+          hair: { DEFAULT:'#E6DECF', strong:'#D8CDB8' },
+          ink2: '#171C28',
+          slate2: { 700:'#3C4254', 500:'#5C6270', 400:'#8A8F9C', 300:'#AEB4C2', 200:'#CBD0DB' }
+        },
+        fontFamily: {
+          sans: ['"Inter Variable"','-apple-system','BlinkMacSystemFont','"Segoe UI"','sans-serif'],
+          mono: ['"JetBrains Mono Variable"','"SF Mono"','Consolas','monospace'],
+          serif: ['"Instrument Serif"','Georgia','serif']
+        },
+        boxShadow: {
+          md2: '0 14px 30px -14px rgba(11,18,32,.18), 0 2px 6px -2px rgba(11,18,32,.06)',
+          lg2: '0 34px 64px -26px rgba(11,18,32,.26), 0 8px 20px -10px rgba(11,18,32,.10)'
+        }
+      }
+    }
+  };
+</script>
+<link rel="stylesheet" href="style.css" />
+<noscript><style>.reveal{ opacity:1 !important; transform:none !important; }</style></noscript>
+</head>
+<body class="font-sans bg-paper-50 text-ink2 leading-relaxed antialiased overflow-x-hidden" data-page="services" id="top">
+
+<!-- ============ TOP BAR ============ -->
+<div class="relative bg-ink-950 text-slate2-300 overflow-hidden">
+  <div class="absolute inset-0 pointer-events-none" style="background:linear-gradient(90deg,transparent,rgba(245,158,11,.12) 50%,transparent)"></div>
+  <div class="wrap relative flex items-center justify-between flex-wrap gap-x-4 gap-y-2.5 py-[9px]">
+    <div class="flex items-center gap-3 flex-wrap">
+      <span class="pulse" aria-hidden="true"></span>
+      <p class="m-0 text-[11.5px] sm:text-[12.5px] leading-normal">
+        Booking Q1 2027 · <strong class="text-gold-300 font-semibold">$1,500 flat</strong> · <strong class="text-gold-300 font-semibold">10 days to launch</strong>
+      </p>
+    </div>
+    <a href="tel:+15551234567" class="topbar-phone">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <span>(555) 123-4567</span>
+    </a>
+  </div>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header sticky top-0 z-50 bg-ink-900/85 backdrop-blur-xl backdrop-saturate-150 border-b border-white/[.07] transition-[box-shadow,background-color] duration-300" id="site-header">
+  <div class="wrap flex items-center justify-between gap-4 h-[66px]">
+    <a href="index.html" class="inline-flex items-center gap-[11px] group" aria-label="GEAH Systems — home">
+  <img
+    src="images/geahgg.png"
+    alt="GEAH Systems Logo"
+    class="w-[37px] h-[37px] shrink-0 object-contain transition-transform duration-300 group-hover:scale-105"
+  />
+
+  <span class="flex flex-col leading-none">
+    <span class="text-[15px] font-extrabold tracking-[-.02em] text-white">GEAH Systems</span>
+    <span class="mt-1 font-mono text-[9px] font-semibold uppercase tracking-[.18em] text-gold-400">Websites for the trades</span>
+  </span>
+</a>
+
+    <nav class="hidden lg:flex items-center gap-0.5" aria-label="Primary">
+      <a href="index.html" class="nav-link px-3 py-2 rounded-lg text-[13px] font-medium text-slate2-300 hover:text-white hover:bg-white/[.06] transition-colors">Home</a>
+      <a href="about.html" class="nav-link px-3 py-2 rounded-lg text-[13px] font-medium text-slate2-300 hover:text-white hover:bg-white/[.06] transition-colors">About</a>
+
+      <div class="nav-item has-dropdown">
+        <a href="services.html" class="nav-link is-active px-3 py-2 rounded-lg text-[13px] font-medium text-slate2-300 hover:text-white hover:bg-white/[.06] transition-colors" aria-haspopup="true" aria-expanded="false">
+          Services
+          <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </a>
+        <div class="dropdown" role="menu">
+          <a href="services.html#design" class="dropdown-link" role="menuitem">
+            <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg></span>
+            <span class="dd-text"><span class="dd-title">Custom Website Design</span><span class="dd-desc">Built from scratch, never a template</span></span>
+          </a>
+          <a href="services.html#dashboard" class="dropdown-link" role="menuitem">
+            <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></span>
+            <span class="dd-text"><span class="dd-title">Admin Dashboard</span><span class="dd-desc">Edit anything, publish in seconds</span></span>
+          </a>
+          <a href="services.html#redesign" class="dropdown-link" role="menuitem">
+            <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg></span>
+            <span class="dd-text"><span class="dd-title">Website Redesign</span><span class="dd-desc">Keep your domain, rebuild what matters</span></span>
+          </a>
+          <a href="services.html#seo" class="dropdown-link" role="menuitem">
+            <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            <span class="dd-text"><span class="dd-title">Local SEO &amp; Google</span><span class="dd-desc">Get found when neighbors search</span></span>
+          </a>
+          <a href="services.html#forms" class="dropdown-link" role="menuitem">
+            <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg></span>
+            <span class="dd-text"><span class="dd-title">Quote Forms &amp; Booking</span><span class="dd-desc">Pre-qualified leads to your inbox</span></span>
+          </a>
+          <a href="services.html#care" class="dropdown-link" role="menuitem">
+            <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <span class="dd-text"><span class="dd-title">Care &amp; Maintenance</span><span class="dd-desc">Hosting, backups, small edits — optional</span></span>
+          </a>
+        </div>
+      </div>
+
+      <a href="pricing.html" class="nav-link px-3 py-2 rounded-lg text-[13px] font-medium text-slate2-300 hover:text-white hover:bg-white/[.06] transition-colors">Pricing</a>
+
+      <div class="nav-item has-dropdown" data-align="right">
+        <a href="industries.html" class="nav-link px-3 py-2 rounded-lg text-[13px] font-medium text-slate2-300 hover:text-white hover:bg-white/[.06] transition-colors" aria-haspopup="true" aria-expanded="false">
+          Industries
+          <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </a>
+        <div class="dropdown" role="menu">
+          <a href="industries.html#roofing" class="dropdown-link" role="menuitem">
+            <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M6 10v10h12V10"/></svg></span>
+            <span class="dd-text"><span class="dd-title">Roofing</span></span>
+          </a>
+          <a href="industries.html#remodeling" class="dropdown-link" role="menuitem">
+            <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 12-8.5 8.5a2.12 2.12 0 1 1-3-3L12 9"/><path d="M17.64 15 22 10.64"/></svg></span>
+            <span class="dd-text"><span class="dd-title">Remodeling &amp; Renovation</span></span>
+          </a>
+          <a href="industries.html#landscaping" class="dropdown-link" role="menuitem">
+            <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/></svg></span>
+            <span class="dd-text"><span class="dd-title">Landscaping &amp; Lawn Care</span></span>
+          </a>
+          <a href="industries.html#hvac" class="dropdown-link" role="menuitem">
+            <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/></svg></span>
+            <span class="dd-text"><span class="dd-title">HVAC</span></span>
+          </a>
+          <a href="industries.html#plumbing" class="dropdown-link" role="menuitem">
+            <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7s6.5 7 6.5 11.3a6.5 6.5 0 0 1-13 0C5.5 9.7 12 2.7 12 2.7z"/></svg></span>
+            <span class="dd-text"><span class="dd-title">Plumbing &amp; Electrical</span></span>
+          </a>
+          <a href="industries.html#painting" class="dropdown-link" role="menuitem">
+            <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="15" height="6" rx="1"/><path d="M18 6h2a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-8a1 1 0 0 0-1 1v2"/></svg></span>
+            <span class="dd-text"><span class="dd-title">Painting &amp; Drywall</span></span>
+          </a>
+          <a href="industries.html#flooring" class="dropdown-link" role="menuitem">
+            <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h18M12 3v18"/></svg></span>
+            <span class="dd-text"><span class="dd-title">Flooring &amp; Tile</span></span>
+          </a>
+          <a href="industries.html#cleaning" class="dropdown-link" role="menuitem">
+            <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8 5.8 1.9-5.8 1.9L12 18.4l-1.9-5.8-5.8-1.9 5.8-1.9L12 3z"/></svg></span>
+            <span class="dd-text"><span class="dd-title">Cleaning &amp; Pressure Washing</span></span>
+          </a>
+        </div>
+      </div>
+
+      <a href="process.html" class="nav-link px-3 py-2 rounded-lg text-[13px] font-medium text-slate2-300 hover:text-white hover:bg-white/[.06] transition-colors">Process</a>
+      <a href="faq.html" class="nav-link px-3 py-2 rounded-lg text-[13px] font-medium text-slate2-300 hover:text-white hover:bg-white/[.06] transition-colors">FAQ</a>
+      <a href="contact.html" class="nav-link px-3 py-2 rounded-lg text-[13px] font-medium text-slate2-300 hover:text-white hover:bg-white/[.06] transition-colors">Contact</a>
+    </nav>
+
+    <div class="flex items-center gap-2.5">
+      <a href="contact.html" class="btn btn-primary btn-sm hidden xl:inline-flex">Start a project
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <button class="mm-toggle lg:hidden inline-flex items-center justify-center p-2.5 rounded-[9px] border border-white/15 bg-white/[.04] text-white cursor-pointer hover:bg-white/10 hover:border-gold-400/50 transition-colors" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <svg class="icon-menu w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="icon-close hidden w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ============ MOBILE MENU ============ -->
+  <div class="lg:hidden border-t border-white/[.08] bg-ink-950 max-h-[calc(100vh-66px)] overflow-y-auto" id="mobile-menu" hidden>
+    <nav class="flex flex-col gap-1.5 px-4 sm:px-6 py-4 pb-6" aria-label="Mobile">
+
+      <p class="mm-label">Browse</p>
+
+      <a href="index.html" class="mm-link">Home</a>
+      <a href="about.html" class="mm-link">About</a>
+
+      <div class="mobile-section">
+        <div class="mobile-section-title" role="button" tabindex="0" aria-expanded="false">
+          <span class="mm-chip" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+          </span>
+          <span>Services</span>
+          <svg class="mm-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="mobile-sub">
+          <div class="mm-sub-inner">
+            <a href="services.html#design">Custom Website Design</a>
+            <a href="services.html#dashboard">Admin Dashboard</a>
+            <a href="services.html#redesign">Website Redesign</a>
+            <a href="services.html#seo">Local SEO &amp; Google Setup</a>
+            <a href="services.html#forms">Quote Forms &amp; Booking</a>
+            <a href="services.html#care">Care &amp; Maintenance</a>
+            <a href="services.html" class="mm-viewall">View all services
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <a href="pricing.html" class="mm-link">Pricing</a>
+
+      <div class="mobile-section">
+        <div class="mobile-section-title" role="button" tabindex="0" aria-expanded="false">
+          <span class="mm-chip" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/></svg>
+          </span>
+          <span>Industries</span>
+          <svg class="mm-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="mobile-sub">
+          <div class="mm-sub-inner">
+            <a href="industries.html#roofing">Roofing</a>
+            <a href="industries.html#remodeling">Remodeling &amp; Renovation</a>
+            <a href="industries.html#landscaping">Landscaping &amp; Lawn Care</a>
+            <a href="industries.html#hvac">HVAC</a>
+            <a href="industries.html#plumbing">Plumbing &amp; Electrical</a>
+            <a href="industries.html#painting">Painting &amp; Drywall</a>
+            <a href="industries.html#flooring">Flooring &amp; Tile</a>
+            <a href="industries.html#cleaning">Cleaning &amp; Pressure Washing</a>
+            <a href="industries.html" class="mm-viewall">View all industries
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <a href="process.html" class="mm-link">Process</a>
+      <a href="faq.html" class="mm-link">FAQ</a>
+      <a href="contact.html" class="mm-link">Contact</a>
+
+      <div class="mm-divider" aria-hidden="true"></div>
+
+      <p class="mm-label">Get in touch</p>
+
+      <a href="tel:+15551234567" class="mm-contact-card">
+        <span class="mm-contact-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </span>
+        <span class="mm-contact-text">
+          <span class="mm-contact-label">Call us</span>
+          <span class="mm-contact-value">(555) 123-4567</span>
+        </span>
+        <svg class="mm-contact-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+
+      <a href="mailto:contact@geahsystems.com" class="mm-contact-card">
+        <span class="mm-contact-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
+        </span>
+        <span class="mm-contact-text">
+          <span class="mm-contact-label">Email us</span>
+          <span class="mm-contact-value">contact@geahsystems.com</span>
+        </span>
+        <svg class="mm-contact-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+
+      <a href="contact.html" class="btn btn-primary btn-block mm-cta">Start a project — $1,500
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+
+      <p class="mm-foot">10-day launch · You own everything · No monthly fees</p>
+    </nav>
+  </div>
+
+  <div class="absolute left-0 right-0 -bottom-0.5 h-0.5 origin-left scale-x-0 bg-gradient-to-r from-gold-400 to-ember-500 pointer-events-none" id="scroll-progress" aria-hidden="true"></div>
+</header>
+
+<main id="main">
+
+<!-- ============ SERVICES HERO ============ -->
+<section class="sv-hero relative overflow-hidden bg-ink-900 text-white">
+  <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+    <div class="hero-grid"></div>
+    <div class="glow glow--amber"></div>
+    <div class="glow glow--blue"></div>
+  </div>
+
+  <div class="wrap relative z-10">
+    <div class="sv-hero-grid">
+
+      <div class="reveal min-w-0">
+        <span class="eyebrow eyebrow--light">Services</span>
+
+        <h1 class="sv-title text-white">
+          Six services. <span class="serif-grad">One studio.</span>
+        </h1>
+
+        <p class="sv-lede">
+          Design, code, and a dashboard you can actually use. Five of these come standard
+          in the $1,500 build. The sixth is optional upkeep you can cancel any time.
+        </p>
+
+        <div class="sv-hero-facts">
+          <span class="sv-fact"><strong>$1,500</strong> flat</span>
+          <span class="sv-fact"><strong>10 days</strong> to launch</span>
+          <span class="sv-fact"><strong>65 / 35</strong> payment split</span>
+        </div>
+
+        <div class="flex flex-wrap gap-3 mt-7">
+          <a href="contact.html" class="btn btn-primary btn-lg">Start a project
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="pricing.html" class="btn btn-dark-outline btn-lg">Full pricing</a>
+        </div>
+      </div>
+
+      <aside class="sv-index reveal d2" aria-label="Jump to a service">
+        <span class="sv-index-label">
+          <span class="pulse-dot" aria-hidden="true"></span>Jump to a service
+        </span>
+
+        <nav class="sv-index-list">
+          <a href="#design" class="sv-index-item">
+            <span class="sv-index-num">01</span>
+            <span class="sv-index-name">Custom Website Design</span>
+            <span class="sv-index-tag">Included</span>
+          </a>
+          <a href="#dashboard" class="sv-index-item">
+            <span class="sv-index-num">02</span>
+            <span class="sv-index-name">Admin Dashboard</span>
+            <span class="sv-index-tag">Included</span>
+          </a>
+          <a href="#redesign" class="sv-index-item">
+            <span class="sv-index-num">03</span>
+            <span class="sv-index-name">Website Redesign</span>
+            <span class="sv-index-tag">Included</span>
+          </a>
+          <a href="#seo" class="sv-index-item">
+            <span class="sv-index-num">04</span>
+            <span class="sv-index-name">Local SEO &amp; Google</span>
+            <span class="sv-index-tag">Included</span>
+          </a>
+          <a href="#forms" class="sv-index-item">
+            <span class="sv-index-num">05</span>
+            <span class="sv-index-name">Quote Forms &amp; Booking</span>
+            <span class="sv-index-tag">Included</span>
+          </a>
+          <a href="#care" class="sv-index-item">
+            <span class="sv-index-num">06</span>
+            <span class="sv-index-name">Care &amp; Maintenance</span>
+            <span class="sv-index-tag sv-index-tag--opt">Optional</span>
+          </a>
+        </nav>
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ STICKY SERVICE SUBNAV ============ -->
+<div class="sv-subnav" id="sv-subnav">
+  <div class="wrap">
+    <div class="sv-subnav-track">
+      <a href="#design"    class="sv-chip" data-sv="design">01 · Design</a>
+      <a href="#dashboard" class="sv-chip" data-sv="dashboard">02 · Dashboard</a>
+      <a href="#redesign"  class="sv-chip" data-sv="redesign">03 · Redesign</a>
+      <a href="#seo"       class="sv-chip" data-sv="seo">04 · Local SEO</a>
+      <a href="#forms"     class="sv-chip" data-sv="forms">05 · Forms</a>
+      <a href="#care"      class="sv-chip" data-sv="care">06 · Care Plan</a>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 01 · CUSTOM DESIGN ============ -->
+<section class="section bg-paper-50 sv-block" id="design">
+  <div class="wrap">
+    <div class="sv-grid">
+
+      <div class="reveal sv-copy">
+        <div class="sv-head">
+          <span class="sv-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+          </span>
+          <span class="sv-kicker">Service 01</span>
+        </div>
+
+        <h2 class="sv-h2">Custom Website Design</h2>
+        <p class="sv-text">
+          Every layout starts from how homeowners actually hire in your trade. Proof of work
+          up front, services written in plain language, and a quote form nobody has to hunt for.
+          No theme marketplace, no drag-and-drop builder, no template that looks like your
+          three closest competitors.
+        </p>
+        <p class="sv-text">
+          You see the design on a private staging link while it's being built, not as a flat
+          mockup you have to imagine in a browser. Two rounds of revisions are built into the
+          timeline so nothing launches before you're happy with it.
+        </p>
+
+        <ul class="tick-list mt-6">
+          <li>Page plan and copy guidance before design starts</li>
+          <li>Mobile-first layouts, tested on real devices</li>
+          <li>Your brand colors, logo, and photography</li>
+          <li>Two revision rounds included</li>
+        </ul>
+
+        <div class="sv-actions">
+          <a href="contact.html" class="btn btn-primary">Start a project
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="process.html" class="card-link">See the timeline
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <aside class="sv-panel reveal d1">
+        <div class="sv-panel-head">
+          <span class="sv-panel-title">What you get</span>
+          <span class="sv-badge">Included</span>
+        </div>
+
+        <ul class="sv-deliver">
+          <li><span>Up to 6 custom pages</span><em>Home, services, about, gallery, reviews, contact</em></li>
+          <li><span>Desktop, tablet &amp; mobile</span><em>Three breakpoints, hand-tuned</em></li>
+          <li><span>Copy guidance</span><em>We help you write it, you approve it</em></li>
+          <li><span>Private staging link</span><em>Watch the build in a real browser</em></li>
+          <li><span>2 revision rounds</span><em>Before launch, at no extra cost</em></li>
+          <li><span>Compressed assets</span><em>Images sized and formatted for speed</em></li>
+        </ul>
+
+        <div class="sv-panel-foot">
+          <span class="sv-meta"><strong>Days 2–4</strong> of the build</span>
+          <span class="sv-meta"><strong>$0</strong> extra</span>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 · ADMIN DASHBOARD (dark, featured) ============ -->
+<section class="section relative bg-ink-900 text-white overflow-hidden sv-block" id="dashboard">
+  <div class="section-bg" aria-hidden="true"></div>
+  <div class="wrap relative z-10">
+    <div class="sv-grid">
+
+      <div class="reveal sv-copy">
+        <div class="sv-head">
+          <span class="sv-icon sv-icon--dark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+          </span>
+          <span class="sv-kicker sv-kicker--dark">Service 02 · Included in every build</span>
+        </div>
+
+        <h2 class="sv-h2 text-white">Fully Dynamic + Admin Dashboard</h2>
+        <p class="sv-text sv-text--dark">
+          Your content lives in a database, not baked into the code. Log in from your phone or
+          laptop, change a price, swap a project photo, run a seasonal promo, hit publish. The
+          live site updates in seconds. No code, no ticket, no waiting on a developer.
+        </p>
+        <p class="sv-text sv-text--dark">
+          This is standard on every $1,500 build, not an upsell. We record a training video
+          walking through your exact site so you're never guessing which field does what.
+        </p>
+
+        <ul class="tick-list tick-list--dark mt-6">
+          <li>Edit every page yourself, no code required</li>
+          <li>Changes go live in seconds</li>
+          <li>Works on phone, tablet, and desktop</li>
+          <li>Recorded training on your actual site</li>
+        </ul>
+
+        <div class="sv-actions">
+          <a href="index.html#live-demo" class="btn btn-primary">Try the live demo
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="contact.html" class="card-link" style="color:var(--gold-300);">Start a project
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <aside class="sv-panel sv-panel--dark reveal d1">
+        <div class="sv-panel-head">
+          <span class="sv-panel-title">Editable from the dashboard</span>
+          <span class="sv-badge">Included</span>
+        </div>
+
+        <ul class="sv-deliver">
+          <li><span>Text &amp; headlines</span><em>Rewrite any word on any page</em></li>
+          <li><span>Photos &amp; galleries</span><em>Drag and drop new project shots</em></li>
+          <li><span>Services &amp; pricing</span><em>Add services, update rates</em></li>
+          <li><span>Reviews</span><em>Feature your latest five-star wins</em></li>
+          <li><span>Hours &amp; contact info</span><em>Phone, hours, service area</em></li>
+          <li><span>Promos &amp; banners</span><em>Run a seasonal offer in one click</em></li>
+        </ul>
+
+        <div class="sv-panel-foot">
+          <span class="sv-meta"><strong>Days 5–8</strong> setup + training</span>
+          <span class="sv-meta"><strong>$0</strong> extra</span>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 · REDESIGN ============ -->
+<section class="section section-soft sv-block" id="redesign">
+  <div class="wrap relative z-10">
+    <div class="sv-grid sv-grid--flip">
+
+      <aside class="sv-panel reveal d1">
+        <div class="sv-panel-head">
+          <span class="sv-panel-title">What you get</span>
+          <span class="sv-badge">Included</span>
+        </div>
+
+        <ul class="sv-deliver">
+          <li><span>Full site audit</span><em>Speed, structure, mobile, and SEO gaps</em></li>
+          <li><span>Content migration</span><em>Copy and photos carried over</em></li>
+          <li><span>Domain kept</span><em>No new URL, no lost recognition</em></li>
+          <li><span>Redirect map</span><em>Old links keep working, rankings hold</em></li>
+          <li><span>Dashboard added</span><em>Edit it yourself from day one</em></li>
+          <li><span>Same flat price</span><em>If it's within 6 pages</em></li>
+        </ul>
+
+        <div class="sv-panel-foot">
+          <span class="sv-meta"><strong>10 days</strong> typical</span>
+          <span class="sv-meta"><strong>$1,500</strong> flat</span>
+        </div>
+      </aside>
+
+      <div class="reveal sv-copy">
+        <div class="sv-head">
+          <span class="sv-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg>
+          </span>
+          <span class="sv-kicker">Service 03</span>
+        </div>
+
+        <h2 class="sv-h2">Website Redesign</h2>
+        <p class="sv-text">
+          Already have a site? We start with an audit, keep what's earning its place, and
+          rebuild what isn't. Your domain stays. Your best content stays. What changes is the
+          structure, the speed, and the fact that you can finally edit it yourself.
+        </p>
+        <p class="sv-text">
+          We map redirects before anything goes live so old links and search rankings don't
+          fall off a cliff on launch day. If your current site is within six pages, it's the
+          same flat $1,500.
+        </p>
+
+        <ul class="tick-list mt-6">
+          <li>Honest audit before we quote anything</li>
+          <li>Content and domain preserved</li>
+          <li>Redirects set so nothing breaks</li>
+          <li>Faster, cleaner rebuild with a dashboard</li>
+        </ul>
+
+        <div class="sv-actions">
+          <a href="contact.html" class="btn btn-primary">Get a free audit
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 · LOCAL SEO ============ -->
+<section class="section bg-paper-50 sv-block" id="seo">
+  <div class="wrap">
+    <div class="sv-grid">
+
+      <div class="reveal sv-copy">
+        <div class="sv-head">
+          <span class="sv-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          </span>
+          <span class="sv-kicker">Service 04</span>
+        </div>
+
+        <h2 class="sv-h2">Local SEO &amp; Google Setup</h2>
+        <p class="sv-text">
+          When someone two streets over searches "roofer near me," Google needs to be able to
+          read your business, trust it, and place it. We set that foundation: a properly
+          configured Google Business Profile, service-area pages, clean titles and meta, and
+          structured data that tells Google exactly what you do and where.
+        </p>
+        <p class="sv-text">
+          This is setup, not a monthly retainer. We hand you the keys to Search Console and
+          your Business Profile so you can keep building on it. No ongoing SEO contract required.
+        </p>
+
+        <ul class="tick-list mt-6">
+          <li>Google Business Profile configured correctly</li>
+          <li>Service-area pages for the towns you cover</li>
+          <li>Titles, meta descriptions, and clean URLs</li>
+          <li>Sitemap, robots, and Search Console submitted</li>
+        </ul>
+
+        <div class="sv-actions">
+          <a href="contact.html" class="btn btn-primary">Start a project
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="faq.html" class="card-link">SEO questions
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <aside class="sv-panel reveal d1">
+        <div class="sv-panel-head">
+          <span class="sv-panel-title">What you get</span>
+          <span class="sv-badge">Included</span>
+        </div>
+
+        <ul class="sv-deliver">
+          <li><span>Google Business setup</span><em>Categories, hours, areas, photos</em></li>
+          <li><span>Service-area pages</span><em>One per town you actually serve</em></li>
+          <li><span>Titles &amp; meta</span><em>Written for clicks, not keyword stuffing</em></li>
+          <li><span>Local business schema</span><em>Structured data Google can read</em></li>
+          <li><span>Sitemap &amp; robots</span><em>Submitted to Search Console</em></li>
+          <li><span>Analytics installed</span><em>See where your traffic comes from</em></li>
+        </ul>
+
+        <div class="sv-panel-foot">
+          <span class="sv-meta"><strong>Days 9–10</strong> at launch</span>
+          <span class="sv-meta"><strong>$0</strong> extra</span>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 · QUOTE FORMS ============ -->
+<section class="section section-soft sv-block" id="forms">
+  <div class="wrap relative z-10">
+    <div class="sv-grid sv-grid--flip">
+
+      <aside class="sv-panel reveal d1">
+        <div class="sv-panel-head">
+          <span class="sv-panel-title">What you get</span>
+          <span class="sv-badge">Included</span>
+        </div>
+
+        <ul class="sv-deliver">
+          <li><span>Custom quote form</span><em>Fields matched to your trade</em></li>
+          <li><span>Job-detail questions</span><em>Type, address, timeline, budget range</em></li>
+          <li><span>Spam protection</span><em>Honeypot and rate limiting built in</em></li>
+          <li><span>Inbox routing</span><em>Straight to the email you actually read</em></li>
+          <li><span>Auto-confirm to the customer</span><em>So they know you got it</em></li>
+          <li><span>Optional booking embed</span><em>Calendly or similar, if you use one</em></li>
+        </ul>
+
+        <div class="sv-panel-foot">
+          <span class="sv-meta"><strong>Days 5–8</strong> wired + tested</span>
+          <span class="sv-meta"><strong>$0</strong> extra</span>
+        </div>
+      </aside>
+
+      <div class="reveal sv-copy">
+        <div class="sv-head">
+          <span class="sv-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
+          </span>
+          <span class="sv-kicker">Service 05</span>
+        </div>
+
+        <h2 class="sv-h2">Quote Forms &amp; Booking</h2>
+        <p class="sv-text">
+          A form that just asks for a name and email makes you do all the work. Ours asks the
+          questions you'd ask on the phone anyway: what's the job, where is it, when do you
+          need it, what's the budget range. You open the email and already know whether it's
+          worth a call.
+        </p>
+        <p class="sv-text">
+          Every submission lands in your inbox with the details formatted so you can read it
+          in ten seconds from a truck cab. Spam protection is built in, and the customer gets
+          an automatic confirmation so they're not wondering if it went through.
+        </p>
+
+        <ul class="tick-list mt-6">
+          <li>Job details captured up front</li>
+          <li>Spam protection without annoying captchas</li>
+          <li>Formatted emails, readable on mobile</li>
+          <li>Click-to-call buttons on every page</li>
+        </ul>
+
+        <div class="sv-actions">
+          <a href="contact.html" class="btn btn-primary">Start a project
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 · CARE PLAN ============ -->
+<section class="section bg-paper-50 sv-block" id="care">
+  <div class="wrap">
+    <div class="sv-grid">
+
+      <div class="reveal sv-copy">
+        <div class="sv-head">
+          <span class="sv-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+          </span>
+          <span class="sv-kicker">Service 06 · Optional</span>
+        </div>
+
+        <h2 class="sv-h2">Care &amp; Maintenance</h2>
+        <p class="sv-text">
+          You can run the site yourself forever at no cost. But if you'd rather not think about
+          hosting, backups, and updates, there's an optional Care Plan. Month to month, cancel
+          whenever, and the site stays yours either way.
+        </p>
+        <p class="sv-text">
+          This is the only thing on this page that isn't part of the flat $1,500. We'll quote it
+          on the discovery call based on what your site actually needs, and you can say no
+          without it changing anything else.
+        </p>
+
+        <ul class="tick-list mt-6">
+          <li>Hosting and daily backups handled</li>
+          <li>Uptime monitoring with alerts</li>
+          <li>Security and dependency updates</li>
+          <li>Small content edits done for you</li>
+          <li>Cancel anytime, no exit fee</li>
+        </ul>
+
+        <div class="sv-actions">
+          <a href="contact.html" class="btn btn-primary">Ask about care plans
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="pricing.html" class="card-link">See pricing
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <aside class="sv-panel sv-panel--opt reveal d1">
+        <div class="sv-panel-head">
+          <span class="sv-panel-title">What's covered</span>
+          <span class="sv-badge sv-badge--opt">Optional</span>
+        </div>
+
+        <ul class="sv-deliver">
+          <li><span>Managed hosting</span><em>Fast, secure, SSL included</em></li>
+          <li><span>Daily backups</span><em>Restorable if anything goes wrong</em></li>
+          <li><span>Uptime monitoring</span><em>We know before your customers do</em></li>
+          <li><span>Security updates</span><em>Patched without you thinking about it</em></li>
+          <li><span>Small edits</span><em>Text swaps, new photos, price changes</em></li>
+          <li><span>Priority email</span><em>Straight to Riek, not a queue</em></li>
+        </ul>
+
+        <div class="sv-panel-foot">
+          <span class="sv-meta"><strong>Month to month</strong></span>
+          <span class="sv-meta"><strong>Cancel</strong> anytime</span>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ EVERYTHING INCLUDED ============ -->
+<section class="section relative bg-ink-900 text-white overflow-hidden" id="included">
+  <div class="section-bg" aria-hidden="true"></div>
+  <div class="wrap relative z-10">
+
+    <div class="reveal max-w-[680px] mb-[48px]">
+      <span class="eyebrow eyebrow--light">The flat build</span>
+      <h2 class="sv-h2 text-white">Everything in the <span class="serif-grad">$1,500</span>.</h2>
+      <p class="lede mb-0 text-slate2-300">Services 01 through 05, plus training and support. One price, quoted before we start.</p>
+    </div>
+
+    <div class="sv-included">
+      <div class="sv-inc reveal"><span class="sv-inc-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>Custom design, up to 8 pages</span></div>
+      <div class="sv-inc reveal d1"><span class="sv-inc-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>Fully dynamic build</span></div>
+      <div class="sv-inc reveal d2"><span class="sv-inc-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>Admin dashboard + training</span></div>
+      <div class="sv-inc reveal d3"><span class="sv-inc-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>Mobile-first and fast</span></div>
+      <div class="sv-inc reveal"><span class="sv-inc-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>Quote forms to your inbox</span></div>
+      <div class="sv-inc reveal d1"><span class="sv-inc-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>Project gallery &amp; reviews</span></div>
+      <div class="sv-inc reveal d2"><span class="sv-inc-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>Google &amp; SEO setup</span></div>
+      <div class="sv-inc reveal d3"><span class="sv-inc-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>30 days post-launch support</span></div>
+    </div>
+
+    <!-- PAYMENT SPLIT -->
+    <div class="sv-pay reveal" id="payment">
+      <div class="sv-pay-head">
+        <div>
+          <span class="sv-pay-kicker">How payment works</span>
+          <h3 class="sv-pay-title">65% to start. 35% when it's live.</h3>
+          <p class="sv-pay-note">
+            You see the full build on a staging link before the balance is due.
+            No hourly meter, no scope-creep invoices.
+          </p>
+        </div>
+        <span class="sv-pay-total">$1,500<small>total</small></span>
+      </div>
+
+      <div class="sv-pay-bar" role="img" aria-label="Payment split: 65 percent to start, 35 percent at launch">
+        <span class="sv-pay-bar-a" style="width:65%"><em>65%</em></span>
+        <span class="sv-pay-bar-b" style="width:35%"><em>35%</em></span>
+      </div>
+
+      <div class="sv-pay-cards">
+        <div class="sv-pay-card">
+          <span class="sv-pay-step">Step 1 · Deposit</span>
+          <span class="sv-pay-amount">$975</span>
+          <span class="sv-pay-desc">65% to book your slot and start the build. Discovery call, design, and development begin.</span>
+        </div>
+        <div class="sv-pay-card">
+          <span class="sv-pay-step">Step 2 · At launch</span>
+          <span class="sv-pay-amount">$525</span>
+          <span class="sv-pay-desc">The remaining 35% once you've reviewed the staging site and it goes live on your domain.</span>
+        </div>
+      </div>
+
+      <div class="sv-pay-foot">
+        <span class="sv-pay-pill">You own everything</span>
+        <span class="sv-pay-pill">No monthly fees required</span>
+        <span class="sv-pay-pill">Fixed quote before we start</span>
+        <a href="contact.html" class="btn btn-primary btn-sm">Claim a build slot
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ SERVICE FAQ ============ -->
+<section class="section section-soft" id="service-faq">
+  <div class="wrap relative z-10">
+    <div class="grid gap-11 lg:grid-cols-[.85fr_1.15fr] lg:gap-16">
+
+      <div class="reveal">
+        <span class="eyebrow">Service questions</span>
+        <h2 class="sv-h2">Before you book.</h2>
+        <p class="lede mb-0">The things owners ask about the services themselves. Full list on the FAQ page.</p>
+
+        <div class="mt-8 p-6 rounded-2xl border border-hair bg-white">
+          <h3 class="text-base font-extrabold mb-2">Not sure which you need?</h3>
+          <p class="text-[13px] leading-[1.6] text-slate2-500 mb-4">Tell us about your business on a 20-minute call. We'll tell you what's worth doing and what isn't.</p>
+          <a href="contact.html" class="btn btn-primary btn-block">Book a call
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item open reveal border-b border-hair">
+          <button class="faq-q w-full flex items-center justify-between gap-4 py-5 text-left cursor-pointer bg-transparent border-0" aria-expanded="true" aria-controls="sv-faq-1">
+            <span class="text-[15px] font-bold tracking-[-.02em] text-ink2">Are all six services really included for $1,500?</span>
+            <span class="plus" aria-hidden="true"></span>
+          </button>
+          <div class="faq-a" id="sv-faq-1" role="region">
+            <div class="faq-a-inner"><div class="pb-5 text-[13.5px] leading-[1.7] text-slate2-500">
+              Services 01 through 05 are included: custom design, the admin dashboard, redesign work, local SEO setup, and quote forms. Service 06, the Care Plan, is optional monthly upkeep you can decline without affecting the build price.
+            </div></div>
+          </div>
+        </div>
+
+        <div class="faq-item reveal border-b border-hair">
+          <button class="faq-q w-full flex items-center justify-between gap-4 py-5 text-left cursor-pointer bg-transparent border-0" aria-expanded="false" aria-controls="sv-faq-2">
+            <span class="text-[15px] font-bold tracking-[-.02em] text-ink2">How does the 65 / 35 payment split work?</span>
+            <span class="plus" aria-hidden="true"></span>
+          </button>
+          <div class="faq-a" id="sv-faq-2" role="region">
+            <div class="faq-a-inner"><div class="pb-5 text-[13.5px] leading-[1.7] text-slate2-500">
+              $975 (65%) books your slot and starts the build. The remaining $525 (35%) is due at launch, after you've reviewed the complete site on a private staging link. You see everything before the balance is paid.
+            </div></div>
+          </div>
+        </div>
+
+        <div class="faq-item reveal border-b border-hair">
+          <button class="faq-q w-full flex items-center justify-between gap-4 py-5 text-left cursor-pointer bg-transparent border-0" aria-expanded="false" aria-controls="sv-faq-3">
+            <span class="text-[15px] font-bold tracking-[-.02em] text-ink2">What if I need more than 8 pages?</span>
+            <span class="plus" aria-hidden="true"></span>
+          </button>
+          <div class="faq-a" id="sv-faq-3" role="region">
+            <div class="faq-a-inner"><div class="pb-5 text-[13.5px] leading-[1.7] text-slate2-500">
+              Extra pages are quoted per page before we start, still flat, still no hourly meter. And because the site is dynamic, you can often add service entries yourself from the dashboard without needing a new page at all.
+            </div></div>
+          </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button class="faq-q w-full flex items-center justify-between gap-4 py-5 text-left cursor-pointer bg-transparent border-0" aria-expanded="false" aria-controls="sv-faq-4">
+            <span class="text-[15px] font-bold tracking-[-.02em] text-ink2">Do I have to take the Care Plan?</span>
+            <span class="plus" aria-hidden="true"></span>
+          </button>
+          <div class="faq-a" id="sv-faq-4" role="region">
+            <div class="faq-a-inner"><div class="pb-5 text-[13.5px] leading-[1.7] text-slate2-500">
+              No. The build is one-time and you own everything, so you can host and run it yourself at no cost. The Care Plan exists for owners who'd rather not think about hosting, backups, and updates. Month to month, cancel anytime.
+            </div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="section relative bg-ink-900 text-white overflow-hidden" id="contact">
+  <div class="cta-bg-image" aria-hidden="true"></div>
+  <div class="section-bg" style="z-index:2;" aria-hidden="true"></div>
+  <div class="wrap relative z-10 text-center">
+    <span class="eyebrow eyebrow--light justify-center">Ready when you are</span>
+    <h2 class="sv-h2 text-white mb-3">Let's build the site your <span class="serif-grad">business deserves</span>.</h2>
+    <p class="lede mx-auto mb-0 text-slate2-300">
+      Custom, dynamic, live in 10 days. $1,500 flat, 65% to start and 35% at launch.
+    </p>
+
+    <div class="flex flex-wrap gap-3 justify-center mt-8">
+      <a href="contact.html" class="btn btn-primary btn-lg">Start a project
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="tel:+15551234567" class="btn btn-dark-outline btn-lg">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Call (555) 123-4567
+      </a>
+    </div>
+    <p class="mt-6 text-[11.5px] text-slate2-400 mb-0">You own everything · No monthly fees required · 30-day support</p>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ PRE-FOOTER STRIP ============ -->
+<div class="relative bg-ink-850 border-y border-white/[.06] overflow-hidden">
+  <div class="wrap py-7">
+    <div class="flex items-center justify-center gap-x-8 gap-y-3 flex-wrap font-mono text-[11px] font-semibold uppercase tracking-[.14em] text-slate2-300">
+      <span class="inline-flex items-center gap-2"><span class="w-[5px] h-[5px] rounded-full bg-gold-400"></span>$1,500 flat</span>
+      <span class="inline-flex items-center gap-2"><span class="w-[5px] h-[5px] rounded-full bg-ember-500"></span>10-day launch</span>
+      <span class="inline-flex items-center gap-2"><span class="w-[5px] h-[5px] rounded-full bg-leaf-400"></span>You own everything</span>
+      <span class="inline-flex items-center gap-2"><span class="w-[5px] h-[5px] rounded-full bg-ocean-400"></span>65 / 35 split</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============ FOOTER ============ -->
+<footer class="bg-ink-950 text-slate2-300 pt-16 pb-7">
+  <div class="wrap">
+
+    <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.7fr_1fr_1fr_1fr_1.25fr] pb-12 border-b border-white/[.07]">
+
+      <div class="min-w-0">
+        <a href="index.html" class="inline-flex items-center gap-[11px] group" aria-label="GEAH Systems — home">
+  <img
+    src="images/geahgg.png"
+    alt="GEAH Systems Logo"
+    class="w-[37px] h-[37px] shrink-0 object-contain transition-transform duration-300 group-hover:scale-105"
+  />
+
+  <span class="flex flex-col leading-none">
+    <span class="text-[15px] font-extrabold tracking-[-.02em] text-white">GEAH Systems</span>
+    <span class="mt-1 font-mono text-[9px] font-semibold uppercase tracking-[.18em] text-gold-400">Websites for the trades</span>
+  </span>
+</a>
+        <p class="mt-5 text-[13px] leading-[1.65] text-slate2-400 max-w-[36ch]">Custom, dynamic websites for home-service businesses, with an admin dashboard so you're never stuck waiting on a developer.</p>
+
+        <div class="mt-6 pt-5 border-t border-white/[.06]">
+          <p class="font-mono text-[10.5px] uppercase tracking-[.14em] text-slate2-500 mb-2">Studio</p>
+          <p class="text-[13px] leading-[1.55] text-slate2-300">
+            Built by <strong class="text-white font-semibold">Riek</strong> · Independent Web Developer<br>
+            <span class="text-slate2-500">One person. Every project. Direct line.</span>
+          </p>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="font-mono text-[10px] font-bold uppercase tracking-[.14em] text-white mb-4">Pages</h4>
+        <ul class="flex flex-col gap-2.5 list-none p-0 m-0 text-[13px]">
+          <li><a href="index.html" class="text-slate2-400 hover:text-gold-300 transition-colors">Home</a></li>
+          <li><a href="about.html" class="text-slate2-400 hover:text-gold-300 transition-colors">About</a></li>
+          <li><a href="services.html" class="text-slate2-400 hover:text-gold-300 transition-colors">Services</a></li>
+          <li><a href="pricing.html" class="text-slate2-400 hover:text-gold-300 transition-colors">Pricing</a></li>
+          <li><a href="industries.html" class="text-slate2-400 hover:text-gold-300 transition-colors">Industries</a></li>
+          <li><a href="process.html" class="text-slate2-400 hover:text-gold-300 transition-colors">Process</a></li>
+          <li><a href="faq.html" class="text-slate2-400 hover:text-gold-300 transition-colors">FAQ</a></li>
+          <li><a href="contact.html" class="text-slate2-400 hover:text-gold-300 transition-colors">Contact</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-mono text-[10px] font-bold uppercase tracking-[.14em] text-white mb-4">Services</h4>
+        <ul class="flex flex-col gap-2.5 list-none p-0 m-0 text-[13px]">
+          <li><a href="services.html#design" class="text-slate2-400 hover:text-gold-300 transition-colors">Custom Design</a></li>
+          <li><a href="services.html#dashboard" class="text-slate2-400 hover:text-gold-300 transition-colors">Admin Dashboard</a></li>
+          <li><a href="services.html#redesign" class="text-slate2-400 hover:text-gold-300 transition-colors">Redesign</a></li>
+          <li><a href="services.html#seo" class="text-slate2-400 hover:text-gold-300 transition-colors">Local SEO</a></li>
+          <li><a href="services.html#forms" class="text-slate2-400 hover:text-gold-300 transition-colors">Quote Forms</a></li>
+          <li><a href="services.html#care" class="text-slate2-400 hover:text-gold-300 transition-colors">Care Plan</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-mono text-[10px] font-bold uppercase tracking-[.14em] text-white mb-4">Industries</h4>
+        <ul class="flex flex-col gap-2.5 list-none p-0 m-0 text-[13px]">
+          <li><a href="industries.html#roofing" class="text-slate2-400 hover:text-gold-300 transition-colors">Roofing</a></li>
+          <li><a href="industries.html#remodeling" class="text-slate2-400 hover:text-gold-300 transition-colors">Remodeling</a></li>
+          <li><a href="industries.html#landscaping" class="text-slate2-400 hover:text-gold-300 transition-colors">Landscaping</a></li>
+          <li><a href="industries.html#hvac" class="text-slate2-400 hover:text-gold-300 transition-colors">HVAC</a></li>
+          <li><a href="industries.html#plumbing" class="text-slate2-400 hover:text-gold-300 transition-colors">Plumbing &amp; Electrical</a></li>
+          <li><a href="industries.html#painting" class="text-slate2-400 hover:text-gold-300 transition-colors">Painting &amp; Flooring</a></li>
+          <li><a href="industries.html#cleaning" class="text-slate2-400 hover:text-gold-300 transition-colors">Cleaning</a></li>
+        </ul>
+      </div>
+
+      <div class="min-w-0">
+        <h4 class="font-mono text-[10px] font-bold uppercase tracking-[.14em] text-white mb-4">Get in touch</h4>
+
+        <ul class="flex flex-col gap-3.5 list-none p-0 m-0">
+          <li>
+            <a href="tel:+15551234567" class="group inline-flex items-center gap-2.5 text-slate2-200 hover:text-gold-300 transition-colors">
+              <span class="w-[30px] h-[30px] shrink-0 grid place-items-center rounded-[8px] bg-white/[.05] border border-white/[.08] group-hover:border-gold-400/40 group-hover:bg-gold-500/[.08] transition-colors">
+                <svg class="w-[13px] h-[13px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </span>
+              <span class="flex flex-col leading-tight min-w-0">
+                <span class="font-mono text-[10px] uppercase tracking-[.1em] text-slate2-500">Call</span>
+                <span class="text-[13px] font-semibold">(555) 123-4567</span>
+              </span>
+            </a>
+          </li>
+
+          <li>
+            <a href="mailto:contact@geahsystems.com" class="group inline-flex items-center gap-2.5 text-slate2-200 hover:text-gold-300 transition-colors">
+              <span class="w-[30px] h-[30px] shrink-0 grid place-items-center rounded-[8px] bg-white/[.05] border border-white/[.08] group-hover:border-gold-400/40 group-hover:bg-gold-500/[.08] transition-colors">
+                <svg class="w-[13px] h-[13px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
+              </span>
+              <span class="flex flex-col leading-tight min-w-0">
+                <span class="font-mono text-[10px] uppercase tracking-[.1em] text-slate2-500">General</span>
+                <span class="text-[13px] font-semibold truncate">contact@geahsystems.com</span>
+              </span>
+            </a>
+          </li>
+
+          <li>
+            <a href="mailto:riek@geahsystems.com" class="group inline-flex items-center gap-2.5 text-slate2-200 hover:text-gold-300 transition-colors">
+              <span class="w-[30px] h-[30px] shrink-0 grid place-items-center rounded-[8px] bg-gradient-to-br from-gold-500/[.18] to-ember-500/[.10] border border-gold-400/25 group-hover:border-gold-400/60 transition-colors">
+                <svg class="w-[13px] h-[13px] text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </span>
+              <span class="flex flex-col leading-tight min-w-0">
+                <span class="font-mono text-[10px] uppercase tracking-[.1em] text-gold-300/80">Founder · Riek</span>
+                <span class="text-[13px] font-semibold truncate">riek@geahsystems.com</span>
+              </span>
+            </a>
+          </li>
+        </ul>
+
+        <a href="contact.html" class="btn btn-primary btn-sm btn-block mt-5">Start a project
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="flex items-center justify-between gap-4 flex-wrap pt-6 text-[12px] text-slate2-400">
+      <span>© <span data-year>2026</span> GEAH Systems · Built for the trades by Riek.</span>
+      <div class="flex items-center gap-5">
+        <a href="privacy.html" class="text-gold-300 hover:text-gold-200 transition-colors">Privacy Policy</a>
+        <a href="terms.html" class="hover:text-gold-300 transition-colors">Terms of Service</a>
+        <a href="#top" class="hover:text-gold-300 transition-colors">Back to top ↑</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="to-top" aria-label="Back to top">
+  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script src="script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,2240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Contact — GEAH Systems | Call, Email, or Send a 3-Step Quote</title>
+<meta name="description" content="Call (555) 123-4567, email contact@geahsystems.com, or send a two-minute quote request. Remote founder, direct line, replies within one business day. $0 to ask." />
+<meta name="theme-color" content="#0B1220" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Contact — GEAH Systems" />
+<meta property="og:description" content="One person answers. Call, email, or send the three-step quote. Nothing you send commits you to anything." />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5/index.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/jetbrains-mono@5/index.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif@5/400.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif@5/400-italic.css" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ink: { 950:'#070B14', 900:'#0B1220', 850:'#0E1628', 800:'#152036', 700:'#22304E', 600:'#31426B' },
+          gold: { 50:'#FFF4DC', 200:'#FFE3A3', 300:'#FFD37A', 400:'#FFB224', 500:'#F59E0B', 600:'#D97706' },
+          ember: { 400:'#FF7A3D', 500:'#FF5A1F', 600:'#E8480F', 700:'#C2410C' },
+          ocean: { 400:'#4C8DFF', 500:'#2E6BE6' },
+          leaf: { 400:'#2FD483', 500:'#12B76A', 700:'#067647' },
+          paper: { 50:'#FBF8F3', 100:'#F4EFE6', 200:'#EAE2D3' },
+          hair: { DEFAULT:'#E6DECF', strong:'#D8CDB8' },
+          ink2: '#171C28',
+          slate2: { 700:'#3C4254', 500:'#5C6270', 400:'#8A8F9C', 300:'#AEB4C2', 200:'#CBD0DB' }
+        },
+        fontFamily: {
+          sans: ['"Inter Variable"','-apple-system','BlinkMacSystemFont','"Segoe UI"','sans-serif'],
+          mono: ['"JetBrains Mono Variable"','"SF Mono"','Consolas','monospace'],
+          serif: ['"Instrument Serif"','Georgia','serif']
+        },
+        boxShadow: {
+          md2: '0 14px 30px -14px rgba(11,18,32,.18), 0 2px 6px -2px rgba(11,18,32,.06)',
+          lg2: '0 34px 64px -26px rgba(11,18,32,.26), 0 8px 20px -10px rgba(11,18,32,.10)'
+        }
+      }
+    }
+  };
+</script>
+<link rel="stylesheet" href="style.css" />
+<noscript><style>
+  .reveal{opacity:1!important;transform:none!important}
+  .ct-quote-grid{display:none!important}
+</style></noscript>
+
+<!-- ============================================================
+     CONTACT PAGE EXTRAS — modal, spinner, send states
+     Self-contained. No style.css edits required.
+     ============================================================ -->
+<style>
+  /* Scroll lock while the thank-you modal is open */
+  html.ct-scroll-lock{ overflow:hidden; }
+
+  /* ---------- Sending state on the submit button ---------- */
+  .ct-submit .ct-spinner{
+    display:none;
+    width:16px; height:16px; flex-shrink:0;
+    border-radius:50%;
+    border:2.5px solid rgba(34,21,3,.25);
+    border-top-color:#221503;
+    animation:ctSpin .7s linear infinite;
+  }
+  .ct-submit.is-sending .ct-spinner{ display:inline-block; }
+  .ct-submit.is-sending .ct-send-icon{ display:none; }
+  .ct-submit.is-sending{ opacity:.85; cursor:wait; transform:none !important; }
+  @keyframes ctSpin{ to{ transform:rotate(360deg); } }
+
+  /* ---------- Send error banner ---------- */
+  .ct-send-err{
+    margin-top:16px; padding:16px 18px;
+    border-radius:13px;
+    border:1px solid rgba(194,65,12,.35);
+    background:rgba(232,72,15,.06);
+  }
+  .ct-send-err[hidden]{ display:none; }
+  .ct-send-err-title{
+    display:flex; align-items:center; gap:9px;
+    font-size:13.5px; font-weight:800; color:var(--ember-700);
+    margin:0 0 6px;
+  }
+  .ct-send-err-title svg{ width:16px; height:16px; flex-shrink:0; }
+  .ct-send-err-text{ margin:0 0 12px; font-size:12.5px; line-height:1.6; color:var(--s700); }
+  .ct-send-err-actions{ display:flex; flex-wrap:wrap; gap:9px; }
+  .ct-send-err-actions .btn{ padding:10px 16px; font-size:13px; }
+
+  /* ---------- Thank-you modal ---------- */
+  .ct-modal{
+    position:fixed; inset:0; z-index:3000;
+    display:grid; place-items:center;
+    padding:20px;
+  }
+  .ct-modal[hidden]{ display:none; }
+  .ct-modal-backdrop{
+    position:absolute; inset:0;
+    background:rgba(7,11,20,.72);
+    backdrop-filter:blur(6px);
+    -webkit-backdrop-filter:blur(6px);
+    animation:ctModalFade .3s var(--ease);
+  }
+  .ct-modal-card{
+    position:relative; z-index:1;
+    width:100%; max-width:440px;
+    padding:34px 30px 26px;
+    border-radius:22px;
+    border:1px solid rgba(18,183,106,.4);
+    background:linear-gradient(170deg,#FFFFFF 0%,#F4FBF7 100%);
+    box-shadow:0 44px 90px -30px rgba(0,0,0,.6), 0 0 0 6px rgba(18,183,106,.08);
+    text-align:center;
+    overflow:hidden;
+    animation:ctModalPop .45s var(--ease);
+  }
+  .ct-modal-card--email{
+    border-color:rgba(255,178,36,.45);
+    background:linear-gradient(170deg,#FFFFFF 0%,#FFF9EE 100%);
+    box-shadow:0 44px 90px -30px rgba(0,0,0,.6), 0 0 0 6px rgba(245,158,11,.09);
+  }
+  @keyframes ctModalFade{ from{ opacity:0; } to{ opacity:1; } }
+  @keyframes ctModalPop{
+    from{ opacity:0; transform:translateY(22px) scale(.94); }
+    to{ opacity:1; transform:none; }
+  }
+  .ct-modal-x{
+    position:absolute; top:12px; right:12px;
+    display:grid; place-items:center;
+    width:34px; height:34px;
+    border-radius:10px; cursor:pointer;
+    border:1px solid var(--hair);
+    background:#fff; color:var(--s500);
+    transition:border-color .2s var(--ease), color .2s var(--ease), background .2s var(--ease);
+  }
+  .ct-modal-x svg{ width:14px; height:14px; }
+  .ct-modal-x:hover{ border-color:var(--ember-600); color:var(--ember-600); background:var(--gold-50); }
+  .ct-modal-icon{
+    display:grid; place-items:center;
+    width:70px; height:70px; margin:0 auto 18px;
+    border-radius:50%;
+    background:linear-gradient(135deg,var(--leaf-500),#0EA05C);
+    color:#fff;
+    box-shadow:0 16px 36px -10px rgba(18,183,106,.55), 0 0 0 8px rgba(18,183,106,.1);
+    animation:ctIconPop .55s var(--ease);
+  }
+  .ct-modal-card--email .ct-modal-icon{
+    background:linear-gradient(135deg,var(--gold-400),var(--ember-500));
+    color:#221503;
+    box-shadow:0 16px 36px -10px rgba(245,158,11,.55), 0 0 0 8px rgba(245,158,11,.1);
+  }
+  .ct-modal-icon svg{ width:30px; height:30px; }
+  @keyframes ctIconPop{
+    0%{ transform:scale(.3); opacity:0; }
+    60%{ transform:scale(1.12); }
+    100%{ transform:scale(1); opacity:1; }
+  }
+  .ct-modal-title{
+    font-size:clamp(1.35rem,3.4vw,1.7rem);
+    font-weight:900; letter-spacing:-.03em; line-height:1.15;
+    color:var(--ink2); margin:0 0 10px;
+  }
+  .ct-modal-text{
+    margin:0 auto 18px; max-width:36ch;
+    font-size:13.5px; line-height:1.65; color:var(--s700);
+  }
+  .ct-modal-text strong{ color:var(--ink2); }
+  .ct-modal-ref{
+    display:flex; justify-content:center; gap:8px; flex-wrap:wrap;
+    margin-bottom:20px;
+  }
+  .ct-modal-chip{
+    display:inline-flex; flex-direction:column; gap:2px;
+    padding:9px 15px; border-radius:11px;
+    border:1px solid var(--hair); background:#fff;
+    min-width:0;
+  }
+  .ct-modal-chip em{
+    font-style:normal;
+    font-family:var(--font-mono); font-size:8px; font-weight:700;
+    text-transform:uppercase; letter-spacing:.12em; color:var(--s400);
+  }
+  .ct-modal-chip strong{
+    font-size:13px; font-weight:800; color:var(--ink2);
+    max-width:150px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  }
+  .ct-modal-chip--free strong{ color:var(--leaf-700); }
+  .ct-modal-done{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    width:100%; padding:13px 20px;
+    border-radius:11px; cursor:pointer;
+    border:1.5px solid transparent;
+    background:linear-gradient(135deg,var(--gold-400),var(--ember-500));
+    color:#221503; font-size:14px; font-weight:700;
+    box-shadow:0 10px 26px -8px rgba(245,158,11,.5), inset 0 1px 0 rgba(255,255,255,.35);
+    transition:transform .18s var(--ease), filter .18s var(--ease);
+  }
+  .ct-modal-done:hover{ transform:translateY(-2px); filter:brightness(1.06); }
+  .ct-modal-note{
+    margin:12px 0 0;
+    font-family:var(--font-mono); font-size:9.5px; letter-spacing:.06em;
+    color:var(--s400);
+  }
+  .ct-modal-timer{
+    position:absolute; left:0; right:0; bottom:0; height:4px;
+    background:rgba(18,183,106,.12);
+  }
+  .ct-modal-card--email .ct-modal-timer{ background:rgba(245,158,11,.14); }
+  .ct-modal-timer i{
+    display:block; height:100%; width:100%;
+    transform-origin:left;
+    background:linear-gradient(90deg,var(--leaf-500),#0EA05C);
+    animation:ctTimer 7s linear forwards;
+  }
+  .ct-modal-card--email .ct-modal-timer i{
+    background:linear-gradient(90deg,var(--gold-400),var(--ember-500));
+  }
+  @keyframes ctTimer{ from{ transform:scaleX(1); } to{ transform:scaleX(0); } }
+
+  @media(max-width:479px){
+    .ct-modal{ padding:14px; }
+    .ct-modal-card{ padding:28px 20px 22px; border-radius:18px; }
+    .ct-modal-icon{ width:58px; height:58px; margin-bottom:14px; }
+    .ct-modal-icon svg{ width:25px; height:25px; }
+    .ct-modal-ref{ flex-direction:column; align-items:stretch; }
+    .ct-modal-chip strong{ max-width:none; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .ct-modal-backdrop, .ct-modal-card, .ct-modal-icon{ animation:none !important; }
+    .ct-modal-timer i{ animation:none !important; transform:scaleX(0); }
+    .ct-submit .ct-spinner{ animation-duration:1.4s; }
+  }
+</style>
+</head>
+<body class="font-sans bg-paper-50 text-ink2 leading-relaxed antialiased overflow-x-hidden" data-page="contact" id="top">
+
+<!-- ============ TOP BAR ============ -->
+<div class="relative bg-ink-950 text-slate2-300 overflow-hidden">
+  <div class="absolute inset-0 pointer-events-none" style="background:linear-gradient(90deg,transparent,rgba(245,158,11,.12) 50%,transparent)"></div>
+  <div class="wrap relative flex items-center justify-between flex-wrap gap-x-4 gap-y-2.5 py-[9px]">
+    <div class="flex items-center gap-3 flex-wrap">
+      <span class="pulse" aria-hidden="true"></span>
+      <p class="m-0 text-[11.5px] sm:text-[12.5px] leading-normal">
+        Booking Q1 2027 · <strong class="text-gold-300 font-semibold">$1,500 flat</strong> · <strong class="text-gold-300 font-semibold">Preview before you pay</strong>
+      </p>
+    </div>
+    <a href="tel:+15551234567" class="topbar-phone">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <span>(555) 123-4567</span>
+    </a>
+  </div>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header sticky top-0 z-50 bg-ink-900/85 backdrop-blur-xl backdrop-saturate-150 border-b border-white/[.07] transition-[box-shadow,background-color] duration-300" id="site-header">
+  <div class="wrap flex items-center justify-between gap-4 h-[66px]">
+    <a href="index.html" class="inline-flex items-center gap-[11px] group" aria-label="GEAH Systems — home">
+  <img
+    src="images/geahgg.png"
+    alt="GEAH Systems Logo"
+    class="w-[37px] h-[37px] shrink-0 object-contain transition-transform duration-300 group-hover:scale-105"
+  />
+
+  <span class="flex flex-col leading-none">
+    <span class="text-[15px] font-extrabold tracking-[-.02em] text-white">GEAH Systems</span>
+    <span class="mt-1 font-mono text-[9px] font-semibold uppercase tracking-[.18em] text-gold-400">Websites for the trades</span>
+  </span>
+</a>
+
+    <nav class="hidden lg:flex items-center gap-0.5" aria-label="Primary">
+      <a href="index.html" class="nav-link px-3 py-2 rounded-lg text-[13px] font-medium text-slate2-300 hover:text-white hover:bg-white/[.06] transition-colors">Home</a>
+      <a href="about.html" class="nav-link px-3 py-2 rounded-lg text-[13px] font-medium text-slate2-300 hover:text-white hover:bg-white/[.06] transition-colors">About</a>
+
+      <div class="nav-item has-dropdown">
+        <a href="services.html" class="nav-link px-3 py-2 rounded-lg text-[13px] font-medium text-slate2-300 hover:text-white hover:bg-white/[.06] transition-colors" aria-haspopup="true" aria-expanded="false">
+          Services
+          <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </a>
+        <div class="dropdown" role="menu">
+          <a href="services.html#design" class="dropdown-link" role="menuitem">
+            <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg></span>
+            <span class="dd-text"><span class="dd-title">Custom Website Design</span><span class="dd-desc">Built from scratch, never a template</span></span>
+          </a>
+          <a href="services.html#dashboard" class="dropdown-link" role="menuitem">
+            <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></span>
+            <span class="dd-text"><span class="dd-title">Admin Dashboard</span><span class="dd-desc">Edit anything, publish in seconds</span></span>
+          </a>
+          <a href="services.html#redesign" class="dropdown-link" role="menuitem">
+            <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg></span>
+            <span class="dd-text"><span class="dd-title">Website Redesign</span><span class="dd-desc">Keep your domain, rebuild what matters</span></span>
+          </a>
+          <a href="services.html#seo" class="dropdown-link" role="menuitem">
+            <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            <span class="dd-text"><span class="dd-title">Local SEO &amp; Google</span><span class="dd-desc">Get found when neighbors search</span></span>
+          </a>
+          <a href="services.html#forms" class="dropdown-link" role="menuitem">
+            <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg></span>
+            <span class="dd-text"><span class="dd-title">Quote Forms &amp; Booking</span><span class="dd-desc">Pre-qualified leads to your inbox</span></span>
+          </a>
+          <a href="services.html#care" class="dropdown-link" role="menuitem">
+            <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <span class="dd-text"><span class="dd-title">Care &amp; Maintenance</span><span class="dd-desc">Hosting, backups, small edits — optional</span></span>
+          </a>
+        </div>
+      </div>
+
+      <a href="pricing.html" class="nav-link px-3 py-2 rounded-lg text-[13px] font-medium text-slate2-300 hover:text-white hover:bg-white/[.06] transition-colors">Pricing</a>
+
+      <div class="nav-item has-dropdown" data-align="right">
+        <a href="industries.html" class="nav-link px-3 py-2 rounded-lg text-[13px] font-medium text-slate2-300 hover:text-white hover:bg-white/[.06] transition-colors" aria-haspopup="true" aria-expanded="false">
+          Industries
+          <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </a>
+        <div class="dropdown" role="menu">
+          <a href="industries.html#roofing" class="dropdown-link" role="menuitem">
+            <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M6 10v10h12V10"/></svg></span>
+            <span class="dd-text"><span class="dd-title">Roofing</span></span>
+          </a>
+          <a href="industries.html#remodeling" class="dropdown-link" role="menuitem">
+            <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 12-8.5 8.5a2.12 2.12 0 1 1-3-3L12 9"/><path d="M17.64 15 22 10.64"/></svg></span>
+            <span class="dd-text"><span class="dd-title">Remodeling &amp; Renovation</span></span>
+          </a>
+          <a href="industries.html#landscaping" class="dropdown-link" role="menuitem">
+            <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/></svg></span>
+            <span class="dd-text"><span class="dd-title">Landscaping &amp; Lawn Care</span></span>
+          </a>
+          <a href="industries.html#hvac" class="dropdown-link" role="menuitem">
+            <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/></svg></span>
+            <span class="dd-text"><span class="dd-title">HVAC</span></span>
+          </a>
+          <a href="industries.html#plumbing" class="dropdown-link" role="menuitem">
+            <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7s6.5 7 6.5 11.3a6.5 6.5 0 0 1-13 0C5.5 9.7 12 2.7 12 2.7z"/></svg></span>
+            <span class="dd-text"><span class="dd-title">Plumbing &amp; Electrical</span></span>
+          </a>
+          <a href="industries.html#painting" class="dropdown-link" role="menuitem">
+            <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="15" height="6" rx="1"/><path d="M18 6h2a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-8a1 1 0 0 0-1 1v2"/></svg></span>
+            <span class="dd-text"><span class="dd-title">Painting &amp; Drywall</span></span>
+          </a>
+          <a href="industries.html#flooring" class="dropdown-link" role="menuitem">
+            <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h18M12 3v18"/></svg></span>
+            <span class="dd-text"><span class="dd-title">Flooring &amp; Tile</span></span>
+          </a>
+          <a href="industries.html#cleaning" class="dropdown-link" role="menuitem">
+            <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8 5.8 1.9-5.8 1.9L12 18.4l-1.9-5.8-5.8-1.9 5.8-1.9L12 3z"/></svg></span>
+            <span class="dd-text"><span class="dd-title">Cleaning &amp; Pressure Washing</span></span>
+          </a>
+        </div>
+      </div>
+
+      <a href="process.html" class="nav-link px-3 py-2 rounded-lg text-[13px] font-medium text-slate2-300 hover:text-white hover:bg-white/[.06] transition-colors">Process</a>
+      <a href="faq.html" class="nav-link px-3 py-2 rounded-lg text-[13px] font-medium text-slate2-300 hover:text-white hover:bg-white/[.06] transition-colors">FAQ</a>
+      <a href="contact.html" class="nav-link is-active px-3 py-2 rounded-lg text-[13px] font-medium text-slate2-300 hover:text-white hover:bg-white/[.06] transition-colors">Contact</a>
+    </nav>
+
+    <div class="flex items-center gap-2.5">
+      <a href="#quote" class="btn btn-primary btn-sm hidden xl:inline-flex">Start a project
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <button class="mm-toggle lg:hidden inline-flex items-center justify-center p-2.5 rounded-[9px] border border-white/15 bg-white/[.04] text-white cursor-pointer hover:bg-white/10 hover:border-gold-400/50 transition-colors" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <svg class="icon-menu w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="icon-close hidden w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ============ MOBILE MENU ============ -->
+  <div class="lg:hidden border-t border-white/[.08] bg-ink-950 max-h-[calc(100vh-66px)] overflow-y-auto" id="mobile-menu" hidden>
+    <nav class="flex flex-col gap-1.5 px-4 sm:px-6 py-4 pb-6" aria-label="Mobile">
+      <p class="mm-label">Browse</p>
+      <a href="index.html" class="mm-link">Home</a>
+      <a href="about.html" class="mm-link">About</a>
+
+      <div class="mobile-section">
+        <div class="mobile-section-title" role="button" tabindex="0" aria-expanded="false">
+          <span class="mm-chip" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+          </span>
+          <span>Services</span>
+          <svg class="mm-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="mobile-sub">
+          <div class="mm-sub-inner">
+            <a href="services.html#design">Custom Website Design</a>
+            <a href="services.html#dashboard">Admin Dashboard</a>
+            <a href="services.html#redesign">Website Redesign</a>
+            <a href="services.html#seo">Local SEO &amp; Google Setup</a>
+            <a href="services.html#forms">Quote Forms &amp; Booking</a>
+            <a href="services.html#care">Care &amp; Maintenance</a>
+            <a href="services.html" class="mm-viewall">View all services
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <a href="pricing.html" class="mm-link">Pricing</a>
+
+      <div class="mobile-section">
+        <div class="mobile-section-title" role="button" tabindex="0" aria-expanded="false">
+          <span class="mm-chip" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/></svg>
+          </span>
+          <span>Industries</span>
+          <svg class="mm-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="mobile-sub">
+          <div class="mm-sub-inner">
+            <a href="industries.html#roofing">Roofing</a>
+            <a href="industries.html#remodeling">Remodeling &amp; Renovation</a>
+            <a href="industries.html#landscaping">Landscaping &amp; Lawn Care</a>
+            <a href="industries.html#hvac">HVAC</a>
+            <a href="industries.html#plumbing">Plumbing &amp; Electrical</a>
+            <a href="industries.html#painting">Painting &amp; Drywall</a>
+            <a href="industries.html#flooring">Flooring &amp; Tile</a>
+            <a href="industries.html#cleaning">Cleaning &amp; Pressure Washing</a>
+            <a href="industries.html" class="mm-viewall">View all industries
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <a href="process.html" class="mm-link">Process</a>
+      <a href="faq.html" class="mm-link">FAQ</a>
+      <a href="contact.html" class="mm-link is-active">Contact</a>
+
+      <div class="mm-divider" aria-hidden="true"></div>
+      <p class="mm-label">Get in touch</p>
+
+      <a href="tel:+15551234567" class="mm-contact-card">
+        <span class="mm-contact-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </span>
+        <span class="mm-contact-text">
+          <span class="mm-contact-label">Call us</span>
+          <span class="mm-contact-value">(555) 123-4567</span>
+        </span>
+        <svg class="mm-contact-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+
+      <a href="mailto:contact@geahsystems.com" class="mm-contact-card">
+        <span class="mm-contact-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
+        </span>
+        <span class="mm-contact-text">
+          <span class="mm-contact-label">Email us</span>
+          <span class="mm-contact-value">contact@geahsystems.com</span>
+        </span>
+        <svg class="mm-contact-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+
+      <a href="#quote" class="btn btn-primary btn-block mm-cta">Start a project — $1,500
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+
+      <p class="mm-foot">8 pages · 10-day launch · Preview before you pay</p>
+    </nav>
+  </div>
+
+  <div class="absolute left-0 right-0 -bottom-0.5 h-0.5 origin-left scale-x-0 bg-gradient-to-r from-gold-400 to-ember-500 pointer-events-none" id="scroll-progress" aria-hidden="true"></div>
+</header>
+
+<main id="main">
+
+<!-- ============ CONTACT HERO ============ -->
+<section class="ct-hero relative overflow-hidden bg-ink-900 text-white">
+  <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+    <div class="hero-grid"></div>
+    <div class="glow glow--amber"></div>
+    <div class="glow glow--blue"></div>
+  </div>
+
+  <div class="wrap relative z-10">
+    <div class="ct-hero-grid">
+
+      <div class="reveal min-w-0">
+        <span class="eyebrow eyebrow--light">Contact</span>
+
+        <h1 class="ct-title text-white">
+          Tell us what you need. We'll tell you <span class="serif-grad">straight</span>.
+        </h1>
+
+        <p class="ct-lede">
+          Three ways to reach us, one person answering. Call, email, or send the three-step
+          quote below. It takes two minutes, and nothing you send commits you to anything.
+        </p>
+
+        <div class="ct-hero-facts">
+          <span class="ct-fact"><strong>20-min</strong> free call</span>
+          <span class="ct-fact"><strong>&lt; 1 day</strong> reply time</span>
+          <span class="ct-fact"><strong>$0</strong> to ask</span>
+          <span class="ct-fact"><strong>Remote</strong> founder</span>
+        </div>
+
+        <div class="flex flex-wrap gap-3 mt-8">
+          <a href="#quote" class="btn btn-primary btn-lg">Start my quote
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+          </a>
+          <a href="tel:+15551234567" class="btn btn-dark-outline btn-lg">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            Call (555) 123-4567
+          </a>
+        </div>
+
+        <p class="ct-hero-fine">No office. No receptionist. No ticket queue. Just Riek and a direct line.</p>
+      </div>
+
+      <!-- DIRECT LINES -->
+      <aside class="ct-lines reveal d2" id="lines" aria-label="Direct contact lines">
+        <span class="ct-lines-label">
+          <span class="pulse-dot" aria-hidden="true"></span>Direct lines
+        </span>
+
+        <a href="tel:+15551234567" class="ct-line-row">
+          <span class="ct-line-icon ct-line-icon--call" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </span>
+          <span class="ct-line-body">
+            <span class="ct-line-key">Call or text</span>
+            <span class="ct-line-val">(555) 123-4567</span>
+            <span class="ct-line-note">Mon–Fri, 8am–6pm. On another call? Leave a message, we ring back same day.</span>
+          </span>
+          <svg class="ct-line-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+
+        <a href="mailto:contact@geahsystems.com" class="ct-line-row">
+          <span class="ct-line-icon ct-line-icon--mail" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
+          </span>
+          <span class="ct-line-body">
+            <span class="ct-line-key">General email</span>
+            <span class="ct-line-val">contact@geahsystems.com</span>
+            <span class="ct-line-note">Quotes, questions, project details. Replies within one business day.</span>
+          </span>
+          <svg class="ct-line-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+
+        <a href="mailto:riek@geahsystems.com" class="ct-line-row ct-line-row--founder">
+          <span class="ct-line-icon ct-line-icon--founder" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </span>
+          <span class="ct-line-body">
+            <span class="ct-line-key">Founder direct · Riek</span>
+            <span class="ct-line-val">riek@geahsystems.com</span>
+            <span class="ct-line-note">Skip the shared inbox. The person who builds your site reads this one.</span>
+          </span>
+          <svg class="ct-line-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+
+        <div class="ct-lines-foot">
+          <span class="ct-remote-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            Remote studio · working with trades nationwide
+          </span>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ STICKY SUBNAV ============ -->
+<div class="sv-subnav" id="ct-subnav">
+  <div class="wrap">
+    <div class="sv-subnav-track">
+      <a href="#quote" class="sv-chip" data-ct="quote">Quote form</a>
+      <a href="#lines" class="sv-chip" data-ct="lines">Direct lines</a>
+      <a href="#next" class="sv-chip" data-ct="next">What happens next</a>
+      <a href="#contact-faq" class="sv-chip" data-ct="contact-faq">Quick answers</a>
+    </div>
+  </div>
+</div>
+
+<!-- ============ QUOTE FORM ============ -->
+<section class="section bg-paper-50 ct-block" id="quote">
+  <div class="wrap">
+
+    <div class="reveal max-w-[720px] mb-[40px]">
+      <span class="eyebrow">Quote request</span>
+      <h2 class="ct-h2">Three steps. Two minutes. <span class="ct-accent">$0 to send.</span></h2>
+      <p class="lede mb-0">
+        Your details, what you want built, then a review page where you can edit anything
+        before it goes out. The estimate updates live as you tick things.
+      </p>
+    </div>
+
+    <noscript>
+      <div class="ct-noscript">
+        <h3>The quote form needs JavaScript.</h3>
+        <p>No problem — reach us directly instead:</p>
+        <p><a href="tel:+15551234567">Call (555) 123-4567</a> · <a href="mailto:contact@geahsystems.com">contact@geahsystems.com</a></p>
+      </div>
+    </noscript>
+
+    <div class="ct-quote-grid">
+
+      <!-- FORM COLUMN -->
+      <div class="ct-form-col" id="ct-form-col">
+
+        <!-- Progress -->
+        <ol class="ct-progress reveal" id="ct-progress" aria-label="Quote form progress">
+          <li>
+            <button type="button" class="ct-pstep is-current" data-goto="1" aria-current="step">
+              <span class="ct-pstep-dot"><span class="ct-pstep-num">1</span><svg class="ct-pstep-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+              <span class="ct-pstep-label">Your details</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="ct-pstep" data-goto="2">
+              <span class="ct-pstep-dot"><span class="ct-pstep-num">2</span><svg class="ct-pstep-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+              <span class="ct-pstep-label">Your project</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="ct-pstep" data-goto="3">
+              <span class="ct-pstep-dot"><span class="ct-pstep-num">3</span><svg class="ct-pstep-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+              <span class="ct-pstep-label">Review &amp; send</span>
+            </button>
+          </li>
+        </ol>
+
+        <p class="sr-only" id="ct-live" aria-live="polite"></p>
+
+        <!-- ============================================================
+             NETLIFY FORM
+             - name + data-netlify let Netlify detect the form at deploy
+             - hidden form-name input is required for AJAX submissions
+             - bot-field is the Netlify honeypot (humans never fill it)
+             - all named inputs below are registered by Netlify's parser
+             ============================================================ -->
+        <form id="ct-form" class="ct-form reveal d1"
+              name="quote-request"
+              method="POST"
+              action="/"
+              data-netlify="true"
+              data-netlify-honeypot="bot-field"
+              accept-charset="UTF-8"
+              novalidate>
+
+          <!-- Required by Netlify for AJAX posts -->
+          <input type="hidden" name="form-name" value="quote-request" />
+
+          <!-- Netlify honeypot — keep empty, hidden off-screen -->
+          <div class="ct-hp" aria-hidden="true">
+            <label for="ct-hp">Leave this field empty</label>
+            <input type="text" id="ct-hp" name="bot-field" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <!-- Computed fields, synced by JS, registered by Netlify at deploy -->
+          <input type="hidden" name="subject" id="ct-h-subject" value="New quote request — GEAH Systems" />
+          <input type="hidden" name="extra-pages" id="ct-h-pages" value="0" />
+          <input type="hidden" name="town-pages" id="ct-h-towns" value="0" />
+          <input type="hidden" name="pages-total" id="ct-h-pages-total" value="8" />
+          <input type="hidden" name="estimate-total" id="ct-h-total" value="$1,500" />
+          <input type="hidden" name="due-after-preview" id="ct-h-a" value="$975" />
+          <input type="hidden" name="due-at-launch" id="ct-h-b" value="$525" />
+          <textarea name="message" id="ct-h-message" class="ct-hp" tabindex="-1" aria-hidden="true" readonly></textarea>
+
+          <!-- Draft bar -->
+          <div class="ct-draftbar">
+            <span class="ct-draft-pill" id="ct-draft-pill" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span id="ct-draft-text">Draft saved</span>
+            </span>
+            <button type="button" class="ct-draft-clear" id="ct-draft-clear">Clear draft</button>
+          </div>
+
+          <!-- ===== STEP 1 ===== -->
+          <section class="ct-panel is-active" id="ct-panel-1" data-step="1" aria-labelledby="ct-h-1">
+            <h3 class="ct-panel-title" id="ct-h-1" tabindex="-1">Your details</h3>
+            <p class="ct-panel-sub">Who we're talking to. Nothing here is shared, sold, or added to a list.</p>
+
+            <div class="ct-fields">
+              <div class="ct-field">
+                <label class="ct-label" for="ct-name">Full name <em>*</em></label>
+                <input class="ct-input" type="text" id="ct-name" name="name" autocomplete="name" placeholder="e.g. Mike Torres" aria-describedby="err-name" />
+                <p class="ct-err" id="err-name" hidden></p>
+              </div>
+
+              <div class="ct-field">
+                <label class="ct-label" for="ct-business">Business name <em>*</em></label>
+                <input class="ct-input" type="text" id="ct-business" name="business" autocomplete="organization" placeholder="e.g. Torres Roofing Co." aria-describedby="err-business" />
+                <p class="ct-err" id="err-business" hidden></p>
+              </div>
+
+              <div class="ct-field">
+                <label class="ct-label" for="ct-email">Email <em>*</em></label>
+                <input class="ct-input" type="email" id="ct-email" name="email" autocomplete="email" inputmode="email" placeholder="you@yourbusiness.com" aria-describedby="err-email" />
+                <p class="ct-err" id="err-email" hidden></p>
+              </div>
+
+              <div class="ct-field">
+                <label class="ct-label" for="ct-phone">Phone <em>*</em></label>
+                <input class="ct-input" type="tel" id="ct-phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="(555) 000-0000" aria-describedby="err-phone" />
+                <p class="ct-err" id="err-phone" hidden></p>
+              </div>
+
+              <div class="ct-field">
+                <label class="ct-label" for="ct-trade">Your trade <em>*</em></label>
+                <select class="ct-input ct-select" id="ct-trade" name="trade" aria-describedby="err-trade">
+                  <option value="" selected>Select your trade…</option>
+                  <option value="Roofing">Roofing</option>
+                  <option value="Remodeling & Renovation">Remodeling &amp; Renovation</option>
+                  <option value="Landscaping & Lawn Care">Landscaping &amp; Lawn Care</option>
+                  <option value="HVAC">HVAC</option>
+                  <option value="Plumbing & Electrical">Plumbing &amp; Electrical</option>
+                  <option value="Painting & Drywall">Painting &amp; Drywall</option>
+                  <option value="Flooring & Tile">Flooring &amp; Tile</option>
+                  <option value="Cleaning & Pressure Washing">Cleaning &amp; Pressure Washing</option>
+                  <option value="other">Other home service</option>
+                </select>
+                <p class="ct-err" id="err-trade" hidden></p>
+              </div>
+
+              <div class="ct-field" id="ct-other-wrap" hidden>
+                <label class="ct-label" for="ct-other">Tell us your trade <em>*</em></label>
+                <input class="ct-input" type="text" id="ct-other" name="other-trade" placeholder="e.g. Gutters, fencing, garage doors…" aria-describedby="err-other" />
+                <p class="ct-err" id="err-other" hidden></p>
+              </div>
+
+              <div class="ct-field ct-field--full">
+                <label class="ct-label" for="ct-website">Current website <span class="ct-opt">optional</span></label>
+                <input class="ct-input" type="text" id="ct-website" name="website" inputmode="url" autocomplete="url" placeholder="yourbusiness.com — or leave blank if you don't have one" aria-describedby="err-website" />
+                <p class="ct-err" id="err-website" hidden></p>
+              </div>
+            </div>
+
+            <div class="ct-nav">
+              <span class="ct-nav-note">Step 1 of 3 · about you</span>
+              <button type="submit" class="btn btn-primary ct-next">
+                <span class="ct-btn-label">Next: your project</span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </section>
+
+          <!-- ===== STEP 2 ===== -->
+          <section class="ct-panel" id="ct-panel-2" data-step="2" hidden aria-labelledby="ct-h-2">
+            <h3 class="ct-panel-title" id="ct-h-2" tabindex="-1">Your project</h3>
+            <p class="ct-panel-sub">Tick what you want. The estimate on the right updates as you go.</p>
+
+            <!-- Project type -->
+            <fieldset class="ct-group">
+              <legend class="ct-group-title">What kind of build?</legend>
+              <div class="ct-radios">
+                <label class="ct-radio">
+                  <input type="radio" name="ct-project" value="New website" class="sr-only" checked />
+                  <span class="ct-radio-dot" aria-hidden="true"></span>
+                  <span class="ct-radio-body">
+                    <span class="ct-radio-name">Brand-new website</span>
+                    <span class="ct-radio-desc">8 custom pages from scratch, $1,500 flat.</span>
+                  </span>
+                </label>
+                <label class="ct-radio">
+                  <input type="radio" name="ct-project" value="Redesign existing site" class="sr-only" />
+                  <span class="ct-radio-dot" aria-hidden="true"></span>
+                  <span class="ct-radio-body">
+                    <span class="ct-radio-name">Redesign my existing site</span>
+                    <span class="ct-radio-desc">Keep the domain, rebuild what's not working. Same price within 8 pages.</span>
+                  </span>
+                </label>
+                <label class="ct-radio">
+                  <input type="radio" name="ct-project" value="Not sure yet" class="sr-only" />
+                  <span class="ct-radio-dot" aria-hidden="true"></span>
+                  <span class="ct-radio-body">
+                    <span class="ct-radio-name">Not sure yet</span>
+                    <span class="ct-radio-desc">We'll figure it out together on the call.</span>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- Goals -->
+            <fieldset class="ct-group">
+              <legend class="ct-group-title">What should the site do? <span class="ct-opt">tick any</span></legend>
+              <div class="ct-goals">
+                <label class="ct-goal"><input type="checkbox" name="ct-goals" value="More phone calls" class="sr-only" /><span>More phone calls</span></label>
+                <label class="ct-goal"><input type="checkbox" name="ct-goals" value="Show up on Google" class="sr-only" /><span>Show up on Google</span></label>
+                <label class="ct-goal"><input type="checkbox" name="ct-goals" value="Show off my projects" class="sr-only" /><span>Show off my projects</span></label>
+                <label class="ct-goal"><input type="checkbox" name="ct-goals" value="Edit it myself" class="sr-only" /><span>Edit it myself</span></label>
+                <label class="ct-goal"><input type="checkbox" name="ct-goals" value="Look more professional" class="sr-only" /><span>Look more professional</span></label>
+                <label class="ct-goal"><input type="checkbox" name="ct-goals" value="Book jobs online" class="sr-only" /><span>Book jobs online</span></label>
+              </div>
+            </fieldset>
+
+            <!-- Add-ons -->
+            <fieldset class="ct-group">
+              <legend class="ct-group-title">Optional add-ons <span class="ct-opt">all skippable</span></legend>
+              <div class="ct-addons">
+                <label class="ct-addon">
+                  <input type="checkbox" id="ct-rush" name="rush-delivery" value="Yes" class="sr-only" />
+                  <span class="ct-addon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                  <span class="ct-addon-body">
+                    <span class="ct-addon-top"><span class="ct-addon-name">Rush delivery</span><span class="ct-addon-price">+$300</span></span>
+                    <span class="ct-addon-desc">Live in 5 days instead of 10, when a slot is open.</span>
+                  </span>
+                </label>
+                <label class="ct-addon">
+                  <input type="checkbox" id="ct-copy" name="copywriting" value="Yes" class="sr-only" />
+                  <span class="ct-addon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                  <span class="ct-addon-body">
+                    <span class="ct-addon-top"><span class="ct-addon-name">Copywriting</span><span class="ct-addon-price">+$250</span></span>
+                    <span class="ct-addon-desc">All 8 pages written from a recorded interview with you.</span>
+                  </span>
+                </label>
+                <label class="ct-addon">
+                  <input type="checkbox" id="ct-logo" name="logo-refresh" value="Yes" class="sr-only" />
+                  <span class="ct-addon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                  <span class="ct-addon-body">
+                    <span class="ct-addon-top"><span class="ct-addon-name">Logo refresh</span><span class="ct-addon-price">+$200</span></span>
+                    <span class="ct-addon-desc">Clean vector redraw of your existing mark, every format.</span>
+                  </span>
+                </label>
+                <label class="ct-addon ct-addon--mo">
+                  <input type="checkbox" id="ct-care" name="care-plan" value="Yes" class="sr-only" />
+                  <span class="ct-addon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                  <span class="ct-addon-body">
+                    <span class="ct-addon-top"><span class="ct-addon-name">Care Plan</span><span class="ct-addon-price">$49/mo</span></span>
+                    <span class="ct-addon-desc">Hosting, backups, monitoring, small edits. Cancel anytime.</span>
+                  </span>
+                </label>
+              </div>
+
+              <div class="ct-steppers">
+                <div class="ct-stepper-row">
+                  <div class="ct-stepper-info">
+                    <span class="ct-stepper-name">Extra pages beyond 8</span>
+                    <span class="ct-stepper-rate">+$150 each</span>
+                  </div>
+                  <div class="ct-stepper" role="group" aria-label="Extra pages">
+                    <button type="button" class="ct-step-btn" data-kind="pages" data-dir="-1" aria-label="Remove one extra page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+                    <output class="ct-step-val" id="ct-pages-out" aria-live="polite">0</output>
+                    <button type="button" class="ct-step-btn" data-kind="pages" data-dir="1" aria-label="Add one extra page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+                  </div>
+                </div>
+                <div class="ct-stepper-row">
+                  <div class="ct-stepper-info">
+                    <span class="ct-stepper-name">Extra town pages</span>
+                    <span class="ct-stepper-rate">+$75 each</span>
+                  </div>
+                  <div class="ct-stepper" role="group" aria-label="Extra town pages">
+                    <button type="button" class="ct-step-btn" data-kind="towns" data-dir="-1" aria-label="Remove one town page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+                    <output class="ct-step-val" id="ct-towns-out" aria-live="polite">0</output>
+                    <button type="button" class="ct-step-btn" data-kind="towns" data-dir="1" aria-label="Add one town page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+                  </div>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Timeline + contact prefs -->
+            <fieldset class="ct-group">
+              <legend class="ct-group-title">Timing &amp; how we reach you</legend>
+              <div class="ct-fields">
+                <div class="ct-field">
+                  <label class="ct-label" for="ct-timeline">When do you want to start?</label>
+                  <select class="ct-input ct-select" id="ct-timeline" name="start-timeline">
+                    <option value="As soon as possible" selected>As soon as possible</option>
+                    <option value="Within a month">Within a month</option>
+                    <option value="1–3 months">1–3 months</option>
+                    <option value="Just exploring">Just exploring for now</option>
+                  </select>
+                </div>
+                <div class="ct-field">
+                  <label class="ct-label" for="ct-time">Best time to call <span class="ct-opt">optional</span></label>
+                  <select class="ct-input ct-select" id="ct-time" name="best-time">
+                    <option value="Any time" selected>Any time</option>
+                    <option value="Morning">Morning</option>
+                    <option value="Afternoon">Afternoon</option>
+                    <option value="Evening">Evening</option>
+                  </select>
+                </div>
+                <div class="ct-field ct-field--full">
+                  <span class="ct-label" id="ct-pref-label">Preferred contact</span>
+                  <div class="ct-seg" role="radiogroup" aria-labelledby="ct-pref-label">
+                    <label class="ct-seg-opt"><input type="radio" name="ct-pref" value="Email" class="sr-only" /><span>Email</span></label>
+                    <label class="ct-seg-opt"><input type="radio" name="ct-pref" value="Phone call" class="sr-only" /><span>Phone call</span></label>
+                    <label class="ct-seg-opt"><input type="radio" name="ct-pref" value="Either" class="sr-only" checked /><span>Either</span></label>
+                  </div>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Notes -->
+            <fieldset class="ct-group">
+              <legend class="ct-group-title">Anything else we should know? <span class="ct-opt">optional</span></legend>
+              <div class="ct-field ct-field--full">
+                <label class="sr-only" for="ct-notes">Additional details</label>
+                <textarea class="ct-input ct-textarea" id="ct-notes" name="notes" maxlength="1200" placeholder="Tell us about your business, what's wrong with your current site, jobs you want more of, anything at all…"></textarea>
+                <span class="ct-count"><span id="ct-notes-count">0</span> / 1200</span>
+              </div>
+            </fieldset>
+
+            <p class="ct-inline-est" aria-hidden="true">Current estimate: <strong id="ct-inline-total">$1,500</strong> · $0 due today</p>
+
+            <div class="ct-nav">
+              <button type="button" class="btn btn-outline ct-back">
+                <svg class="icon ct-icon-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                Back
+              </button>
+              <button type="submit" class="btn btn-primary ct-next">
+                <span class="ct-btn-label">Next: review</span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </section>
+
+          <!-- ===== STEP 3 ===== -->
+          <section class="ct-panel" id="ct-panel-3" data-step="3" hidden aria-labelledby="ct-h-3">
+            <h3 class="ct-panel-title" id="ct-h-3" tabindex="-1">Review &amp; send</h3>
+            <p class="ct-panel-sub">Check everything. Hit edit on any card to change it, then come straight back here.</p>
+
+            <div class="ct-rev-card">
+              <div class="ct-rev-head">
+                <span class="ct-rev-title">Your details</span>
+                <button type="button" class="ct-edit" data-edit="1">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+                  Edit
+                </button>
+              </div>
+              <dl class="ct-rev-list" id="ct-rev-contact"></dl>
+            </div>
+
+            <div class="ct-rev-card">
+              <div class="ct-rev-head">
+                <span class="ct-rev-title">Your project</span>
+                <button type="button" class="ct-edit" data-edit="2">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+                  Edit
+                </button>
+              </div>
+              <dl class="ct-rev-list" id="ct-rev-project"></dl>
+              <div class="ct-rev-notes" id="ct-rev-notes" hidden></div>
+            </div>
+
+            <div class="ct-rev-card ct-rev-card--est">
+              <div class="ct-rev-head">
+                <span class="ct-rev-title">Estimate</span>
+                <span class="ct-rev-badge">Fixed before we start</span>
+              </div>
+              <dl class="ct-rev-list" id="ct-rev-est"></dl>
+              <p class="ct-rev-fine">Estimate only. Final quote confirmed in writing on the discovery call, before any work starts. $0 due today.</p>
+            </div>
+
+            <div class="ct-send">
+              <button type="submit" class="btn btn-primary btn-lg ct-submit" id="ct-submit-btn">
+                <span class="ct-spinner" aria-hidden="true"></span>
+                <svg class="icon ct-send-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                <span id="ct-send-label">Send my quote request</span>
+              </button>
+              <button type="button" class="ct-copy-btn" id="ct-copy-review">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>Copy instead</span>
+              </button>
+            </div>
+            <p class="ct-send-note">
+              Sends straight to our inbox. No payment, no account, no spam. One reply from Riek.
+            </p>
+
+            <!-- Send failure fallback -->
+            <div class="ct-send-err" id="ct-send-err" hidden>
+              <p class="ct-send-err-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+                Couldn't send it automatically
+              </p>
+              <p class="ct-send-err-text">
+                Your connection may have dropped, or the form service isn't reachable from here.
+                Nothing was lost — try again, or send it by email with one tap.
+              </p>
+              <div class="ct-send-err-actions">
+                <button type="button" class="btn btn-primary" id="ct-err-retry">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg>
+                  Try again
+                </button>
+                <a href="mailto:contact@geahsystems.com" class="btn btn-outline" id="ct-err-mail">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
+                  Send by email instead
+                </a>
+              </div>
+            </div>
+
+            <div class="ct-nav ct-nav--back-only">
+              <button type="button" class="btn btn-outline ct-back">
+                <svg class="icon ct-icon-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                Back to project
+              </button>
+            </div>
+          </section>
+        </form>
+
+        <!-- ===== SUCCESS ===== -->
+        <div class="ct-success" id="ct-success" hidden>
+          <span class="ct-success-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          </span>
+          <h3 class="ct-success-title" id="ct-succ-title" tabindex="-1">We've got it. Thanks!</h3>
+          <p class="ct-success-text" id="ct-succ-text">
+            Your quote request landed in our inbox. We'll reply to
+            <strong id="ct-succ-email">you</strong> within one business day — usually the same day.
+          </p>
+
+          <div class="ct-success-ref">
+            <span class="ct-success-ref-row"><em>Business</em><strong id="ct-succ-business">—</strong></span>
+            <span class="ct-success-ref-row"><em>Estimate</em><strong id="ct-succ-total">$1,500</strong></span>
+            <span class="ct-success-ref-row"><em>Due today</em><strong class="ct-success-free">$0</strong></span>
+          </div>
+
+          <div class="ct-success-next">
+            <span class="ct-success-next-title">What happens next</span>
+            <ol>
+              <li><strong>We read it</strong> — a real person, not an autoresponder.</li>
+              <li><strong>We reply</strong> within one business day, usually same day.</li>
+              <li><strong>20-minute call</strong> to scope it and lock a launch date.</li>
+              <li><strong>Day 2: homepage preview.</strong> Still $0 until you approve.</li>
+            </ol>
+          </div>
+
+          <div class="ct-success-actions">
+            <a href="#" class="btn btn-primary" id="ct-open-again" hidden>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
+              Open the email again
+            </a>
+            <button type="button" class="ct-copy-btn" id="ct-copy-again">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Copy the request</span>
+            </button>
+            <a href="tel:+15551234567" class="btn btn-outline">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              Call us instead
+            </a>
+          </div>
+
+          <p class="ct-success-fallback" id="ct-succ-fallback">
+            Want a copy for your records? Use the copy button above, or email
+            <a href="mailto:contact@geahsystems.com">contact@geahsystems.com</a> any time.
+          </p>
+
+          <button type="button" class="ct-restart" id="ct-restart">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg>
+            Start a new request
+          </button>
+        </div>
+
+      </div>
+
+      <!-- ESTIMATE SIDEBAR -->
+      <aside class="ct-est reveal d2" aria-label="Live estimate">
+        <div class="ct-est-card">
+          <span class="ct-est-label">
+            <span class="pulse-dot" aria-hidden="true"></span>Live estimate
+          </span>
+          <div class="ct-est-total-row">
+            <span class="ct-est-total" id="ct-est-total" aria-live="polite">$1,500</span>
+            <span class="ct-est-unit">one-time</span>
+          </div>
+          <span class="ct-est-pages" id="ct-est-pages">8 pages included</span>
+
+          <ul class="ct-est-lines" id="ct-est-lines"></ul>
+
+          <div class="ct-est-care" id="ct-est-care-row" hidden>
+            <span> Care Plan</span><strong>+$49/mo</strong>
+          </div>
+
+          <div class="ct-est-split">
+            <span class="ct-est-split-title">When you pay</span>
+            <div class="ct-est-bar" role="img" aria-label="65 percent after preview approval, 35 percent at launch">
+              <span class="ct-est-bar-a"><em>65%</em></span>
+              <span class="ct-est-bar-b"><em>35%</em></span>
+            </div>
+            <div class="ct-est-split-row"><span>After you approve the preview</span><strong id="ct-est-a">$975</strong></div>
+            <div class="ct-est-split-row"><span>At launch on your domain</span><strong id="ct-est-b">$525</strong></div>
+            <p class="ct-est-free">$0 due today. You see the homepage before any invoice.</p>
+          </div>
+
+          <ul class="ct-est-inc">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Admin dashboard + training</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Quote forms to your inbox</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Google &amp; local SEO setup</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>30 days post-launch support</li>
+          </ul>
+
+          <div class="ct-est-talk">
+            <span class="ct-est-talk-title">Prefer to talk?</span>
+            <a href="tel:+15551234567" class="ct-est-talk-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              (555) 123-4567
+            </a>
+            <a href="mailto:riek@geahsystems.com" class="ct-est-talk-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
+              riek@geahsystems.com
+            </a>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHAT HAPPENS NEXT ============ -->
+<section class="section relative bg-ink-900 text-white overflow-hidden ct-block" id="next">
+  <div class="section-bg" aria-hidden="true"></div>
+  <div class="wrap relative z-10">
+
+    <div class="reveal max-w-[720px] mb-[44px]">
+      <span class="eyebrow eyebrow--light">After you hit send</span>
+      <h2 class="ct-h2 text-white">What happens next.</h2>
+      <p class="lede mb-0 text-slate2-300">No silence, no sales sequence. Four things, in order.</p>
+    </div>
+
+    <div class="ct-next-grid">
+      <article class="ct-next-card reveal">
+        <span class="ct-next-num">01</span>
+        <h3 class="ct-next-title">We reply</h3>
+        <p class="ct-next-text">Within one business day, usually the same day. A real answer from Riek, not an autoresponder.</p>
+        <span class="ct-next-meta">&lt; 1 business day</span>
+      </article>
+      <article class="ct-next-card reveal d1">
+        <span class="ct-next-num">02</span>
+        <h3 class="ct-next-title">20-minute call</h3>
+        <p class="ct-next-text">We look at what you have, scope the eight pages, and give you a fixed quote and launch date. Straight yes or no on fit.</p>
+        <span class="ct-next-meta">Free · no deck</span>
+      </article>
+      <article class="ct-next-card reveal d2">
+        <span class="ct-next-num">03</span>
+        <h3 class="ct-next-title">Homepage preview</h3>
+        <p class="ct-next-text">Day 2. A live staging link on your phone and laptop. Request changes. Still nothing paid.</p>
+        <span class="ct-next-meta ct-next-meta--free">$0 at this point</span>
+      </article>
+      <article class="ct-next-card reveal d3">
+        <span class="ct-next-num">04</span>
+        <h3 class="ct-next-title">You decide</h3>
+        <p class="ct-next-text">Approve it and 65% kicks off the full build. Not right after revisions? Walk away, nothing owed.</p>
+        <span class="ct-next-meta">65% then 35% at launch</span>
+      </article>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ QUICK ANSWERS ============ -->
+<section class="section section-soft ct-block" id="contact-faq">
+  <div class="wrap relative z-10">
+    <div class="grid gap-11 lg:grid-cols-[.85fr_1.15fr] lg:gap-16">
+
+      <div class="reveal">
+        <span class="eyebrow">Quick answers</span>
+        <h2 class="ct-h2">Before you send.</h2>
+        <p class="lede mb-0">The four things people ask right before hitting the button. The full list lives on the FAQ page.</p>
+
+        <div class="mt-8 p-6 rounded-2xl border border-hair bg-white">
+          <h3 class="text-base font-extrabold mb-2">Rather just ask?</h3>
+          <p class="text-[13px] leading-[1.6] text-slate2-500 mb-4">Skip the form entirely. Call or email and ask the one thing you're wondering about.</p>
+          <a href="tel:+15551234567" class="btn btn-primary btn-block">Call (555) 123-4567
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </a>
+          <a class="inline-flex items-center gap-2 mt-3 text-xs font-semibold text-slate2-500 hover:text-ember-600 transition-colors" href="faq.html">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/></svg>
+            Read all 44 answers
+          </a>
+        </div>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item open reveal border-b border-hair">
+          <button class="faq-q w-full flex items-center justify-between gap-4 py-5 text-left cursor-pointer bg-transparent border-0" aria-expanded="true" aria-controls="cf-1">
+            <span class="text-[15px] font-bold tracking-[-.02em] text-ink2">Is the call really free?</span>
+            <span class="plus" aria-hidden="true"></span>
+          </button>
+          <div class="faq-a" id="cf-1" role="region">
+            <div class="faq-a-inner"><div class="pb-5 text-[13.5px] leading-[1.7] text-slate2-500">
+              Yes. Twenty minutes, no card, no obligation. You leave with a fixed quote, a launch date, and a straight answer on whether we're a fit — even if the answer is "we're not, try these people."
+            </div></div>
+          </div>
+        </div>
+
+        <div class="faq-item reveal border-b border-hair">
+          <button class="faq-q w-full flex items-center justify-between gap-4 py-5 text-left cursor-pointer bg-transparent border-0" aria-expanded="false" aria-controls="cf-2">
+            <span class="text-[15px] font-bold tracking-[-.02em] text-ink2">Do I pay anything when I send this form?</span>
+            <span class="plus" aria-hidden="true"></span>
+          </button>
+          <div class="faq-a" id="cf-2" role="region">
+            <div class="faq-a-inner"><div class="pb-5 text-[13.5px] leading-[1.7] text-slate2-500">
+              No. The form is a conversation starter, not an order. Nothing is charged until you've seen the homepage preview and approved it — then 65% ($975 on the standard build) kicks off the work, and 35% comes at launch.
+            </div></div>
+          </div>
+        </div>
+
+        <div class="faq-item reveal border-b border-hair">
+          <button class="faq-q w-full flex items-center justify-between gap-4 py-5 text-left cursor-pointer bg-transparent border-0" aria-expanded="false" aria-controls="cf-3">
+            <span class="text-[15px] font-bold tracking-[-.02em] text-ink2">What if I'm not a home-service business?</span>
+            <span class="plus" aria-hidden="true"></span>
+          </button>
+          <div class="faq-a" id="cf-3" role="region">
+            <div class="faq-a-inner"><div class="pb-5 text-[13.5px] leading-[1.7] text-slate2-500">
+              Send it anyway and we'll tell you honestly. If you're adjacent to the trades we can probably help. If you need a restaurant site, an online store, or a web app, we'll say so and point you to someone better rather than take the job.
+            </div></div>
+          </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button class="faq-q w-full flex items-center justify-between gap-4 py-5 text-left cursor-pointer bg-transparent border-0" aria-expanded="false" aria-controls="cf-4">
+            <span class="text-[15px] font-bold tracking-[-.02em] text-ink2">Can I just call instead of filling this in?</span>
+            <span class="plus" aria-hidden="true"></span>
+          </button>
+          <div class="faq-a" id="cf-4" role="region">
+            <div class="faq-a-inner"><div class="pb-5 text-[13.5px] leading-[1.7] text-slate2-500">
+              Absolutely. The form just saves us both the first ten minutes of questions. Call (555) 123-4567 or email contact@geahsystems.com and we'll cover the same ground on the phone. Same reply time, same person.
+            </div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="section relative bg-ink-900 text-white overflow-hidden" id="contact-cta">
+  <div class="cta-bg-image" aria-hidden="true"></div>
+  <div class="section-bg" style="z-index:2;" aria-hidden="true"></div>
+  <div class="wrap relative z-10 text-center">
+    <span class="eyebrow eyebrow--light justify-center">Prefer to skip the form?</span>
+    <h2 class="ct-h2 text-white mb-3">One call. <span class="serif-grad">Straight answers.</span></h2>
+    <p class="lede mx-auto mb-0 text-slate2-300">
+      Twenty minutes with the person who'll actually build your site.
+      No office, no gatekeeper, no pressure.
+    </p>
+
+    <div class="flex flex-wrap gap-3 justify-center mt-8">
+      <a href="tel:+15551234567" class="btn btn-primary btn-lg">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Call (555) 123-4567
+      </a>
+      <a href="mailto:contact@geahsystems.com" class="btn btn-dark-outline btn-lg">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
+        contact@geahsystems.com
+      </a>
+    </div>
+    <p class="mt-6 text-[11.5px] text-slate2-400 mb-0">Remote founder · Replies within one business day · $0 to ask</p>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ PRE-FOOTER STRIP ============ -->
+<div class="relative bg-ink-850 border-y border-white/[.06] overflow-hidden">
+  <div class="wrap py-7">
+    <div class="flex items-center justify-center gap-x-8 gap-y-3 flex-wrap font-mono text-[11px] font-semibold uppercase tracking-[.14em] text-slate2-300">
+      <span class="inline-flex items-center gap-2"><span class="w-[5px] h-[5px] rounded-full bg-gold-400"></span>$1,500 flat</span>
+      <span class="inline-flex items-center gap-2"><span class="w-[5px] h-[5px] rounded-full bg-ember-500"></span>8 custom pages</span>
+      <span class="inline-flex items-center gap-2"><span class="w-[5px] h-[5px] rounded-full bg-leaf-400"></span>Preview before you pay</span>
+      <span class="inline-flex items-center gap-2"><span class="w-[5px] h-[5px] rounded-full bg-ocean-400"></span>You own everything</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============ FOOTER ============ -->
+<footer class="bg-ink-950 text-slate2-300 pt-16 pb-7">
+  <div class="wrap">
+
+    <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.7fr_1fr_1fr_1fr_1.25fr] pb-12 border-b border-white/[.07]">
+
+      <div class="min-w-0">
+        <a href="index.html" class="inline-flex items-center gap-[11px] group" aria-label="GEAH Systems — home">
+  <img
+    src="images/geahgg.png"
+    alt="GEAH Systems Logo"
+    class="w-[37px] h-[37px] shrink-0 object-contain transition-transform duration-300 group-hover:scale-105"
+  />
+
+  <span class="flex flex-col leading-none">
+    <span class="text-[15px] font-extrabold tracking-[-.02em] text-white">GEAH Systems</span>
+    <span class="mt-1 font-mono text-[9px] font-semibold uppercase tracking-[.18em] text-gold-400">Websites for the trades</span>
+  </span>
+</a>
+        <p class="mt-5 text-[13px] leading-[1.65] text-slate2-400 max-w-[36ch]">Custom, dynamic websites for home-service businesses, with an admin dashboard so you're never stuck waiting on a developer.</p>
+
+        <div class="mt-6 pt-5 border-t border-white/[.06]">
+          <p class="font-mono text-[10.5px] uppercase tracking-[.14em] text-slate2-500 mb-2">Studio</p>
+          <p class="text-[13px] leading-[1.55] text-slate2-300">
+            Built by <strong class="text-white font-semibold">Riek</strong> · Independent Web Developer<br>
+            <span class="text-slate2-500">One person. Every project. Direct line.</span>
+          </p>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="font-mono text-[10px] font-bold uppercase tracking-[.14em] text-white mb-4">Pages</h4>
+        <ul class="flex flex-col gap-2.5 list-none p-0 m-0 text-[13px]">
+          <li><a href="index.html" class="text-slate2-400 hover:text-gold-300 transition-colors">Home</a></li>
+          <li><a href="about.html" class="text-slate2-400 hover:text-gold-300 transition-colors">About</a></li>
+          <li><a href="services.html" class="text-slate2-400 hover:text-gold-300 transition-colors">Services</a></li>
+          <li><a href="pricing.html" class="text-slate2-400 hover:text-gold-300 transition-colors">Pricing</a></li>
+          <li><a href="industries.html" class="text-slate2-400 hover:text-gold-300 transition-colors">Industries</a></li>
+          <li><a href="process.html" class="text-slate2-400 hover:text-gold-300 transition-colors">Process</a></li>
+          <li><a href="faq.html" class="text-slate2-400 hover:text-gold-300 transition-colors">FAQ</a></li>
+          <li><a href="contact.html" class="text-slate2-400 hover:text-gold-300 transition-colors">Contact</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-mono text-[10px] font-bold uppercase tracking-[.14em] text-white mb-4">Services</h4>
+        <ul class="flex flex-col gap-2.5 list-none p-0 m-0 text-[13px]">
+          <li><a href="services.html#design" class="text-slate2-400 hover:text-gold-300 transition-colors">Custom Design</a></li>
+          <li><a href="services.html#dashboard" class="text-slate2-400 hover:text-gold-300 transition-colors">Admin Dashboard</a></li>
+          <li><a href="services.html#redesign" class="text-slate2-400 hover:text-gold-300 transition-colors">Redesign</a></li>
+          <li><a href="services.html#seo" class="text-slate2-400 hover:text-gold-300 transition-colors">Local SEO</a></li>
+          <li><a href="services.html#forms" class="text-slate2-400 hover:text-gold-300 transition-colors">Quote Forms</a></li>
+          <li><a href="services.html#care" class="text-slate2-400 hover:text-gold-300 transition-colors">Care Plan</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-mono text-[10px] font-bold uppercase tracking-[.14em] text-white mb-4">Industries</h4>
+        <ul class="flex flex-col gap-2.5 list-none p-0 m-0 text-[13px]">
+          <li><a href="industries.html#roofing" class="text-slate2-400 hover:text-gold-300 transition-colors">Roofing</a></li>
+          <li><a href="industries.html#remodeling" class="text-slate2-400 hover:text-gold-300 transition-colors">Remodeling</a></li>
+          <li><a href="industries.html#landscaping" class="text-slate2-400 hover:text-gold-300 transition-colors">Landscaping</a></li>
+          <li><a href="industries.html#hvac" class="text-slate2-400 hover:text-gold-300 transition-colors">HVAC</a></li>
+          <li><a href="industries.html#plumbing" class="text-slate2-400 hover:text-gold-300 transition-colors">Plumbing &amp; Electrical</a></li>
+          <li><a href="industries.html#painting" class="text-slate2-400 hover:text-gold-300 transition-colors">Painting &amp; Drywall</a></li>
+          <li><a href="industries.html#flooring" class="text-slate2-400 hover:text-gold-300 transition-colors">Flooring &amp; Tile</a></li>
+          <li><a href="industries.html#cleaning" class="text-slate2-400 hover:text-gold-300 transition-colors">Cleaning</a></li>
+        </ul>
+      </div>
+
+      <div class="min-w-0">
+        <h4 class="font-mono text-[10px] font-bold uppercase tracking-[.14em] text-white mb-4">Get in touch</h4>
+
+        <ul class="flex flex-col gap-3.5 list-none p-0 m-0">
+          <li>
+            <a href="tel:+15551234567" class="group inline-flex items-center gap-2.5 text-slate2-200 hover:text-gold-300 transition-colors">
+              <span class="w-[30px] h-[30px] shrink-0 grid place-items-center rounded-[8px] bg-white/[.05] border border-white/[.08] group-hover:border-gold-400/40 group-hover:bg-gold-500/[.08] transition-colors">
+                <svg class="w-[13px] h-[13px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </span>
+              <span class="flex flex-col leading-tight min-w-0">
+                <span class="font-mono text-[10px] uppercase tracking-[.1em] text-slate2-500">Call</span>
+                <span class="text-[13px] font-semibold">(555) 123-4567</span>
+              </span>
+            </a>
+          </li>
+
+          <li>
+            <a href="mailto:contact@geahsystems.com" class="group inline-flex items-center gap-2.5 text-slate2-200 hover:text-gold-300 transition-colors">
+              <span class="w-[30px] h-[30px] shrink-0 grid place-items-center rounded-[8px] bg-white/[.05] border border-white/[.08] group-hover:border-gold-400/40 group-hover:bg-gold-500/[.08] transition-colors">
+                <svg class="w-[13px] h-[13px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
+              </span>
+              <span class="flex flex-col leading-tight min-w-0">
+                <span class="font-mono text-[10px] uppercase tracking-[.1em] text-slate2-500">General</span>
+                <span class="text-[13px] font-semibold truncate">contact@geahsystems.com</span>
+              </span>
+            </a>
+          </li>
+
+          <li>
+            <a href="mailto:riek@geahsystems.com" class="group inline-flex items-center gap-2.5 text-slate2-200 hover:text-gold-300 transition-colors">
+              <span class="w-[30px] h-[30px] shrink-0 grid place-items-center rounded-[8px] bg-gradient-to-br from-gold-500/[.18] to-ember-500/[.10] border border-gold-400/25 group-hover:border-gold-400/60 transition-colors">
+                <svg class="w-[13px] h-[13px] text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </span>
+              <span class="flex flex-col leading-tight min-w-0">
+                <span class="font-mono text-[10px] uppercase tracking-[.1em] text-gold-300/80">Founder · Riek</span>
+                <span class="text-[13px] font-semibold truncate">riek@geahsystems.com</span>
+              </span>
+            </a>
+          </li>
+        </ul>
+
+        <a href="#quote" class="btn btn-primary btn-sm btn-block mt-5">Start a project
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="flex items-center justify-between gap-4 flex-wrap pt-6 text-[12px] text-slate2-400">
+      <span>© <span data-year>2026</span> GEAH Systems · Built for the trades by Riek.</span>
+      <div class="flex items-center gap-5">
+        <a href="privacy.html" class="text-gold-300 hover:text-gold-200 transition-colors">Privacy Policy</a>
+        <a href="terms.html" class="hover:text-gold-300 transition-colors">Terms of Service</a>
+        <a href="#top" class="hover:text-gold-300 transition-colors">Back to top ↑</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="to-top" aria-label="Back to top">
+  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<!-- ============ THANK-YOU MODAL (auto-closes after 7s) ============ -->
+<div class="ct-modal" id="ct-modal" hidden>
+  <div class="ct-modal-backdrop" data-ct-close></div>
+  <div class="ct-modal-card" id="ct-modal-card" role="dialog" aria-modal="true" aria-labelledby="ct-modal-title" aria-describedby="ct-modal-text">
+    <button type="button" class="ct-modal-x" data-ct-close aria-label="Close this message">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <span class="ct-modal-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+    </span>
+    <h3 class="ct-modal-title" id="ct-modal-title">Thanks!</h3>
+    <p class="ct-modal-text" id="ct-modal-text">Your quote request is in.</p>
+    <div class="ct-modal-ref">
+      <span class="ct-modal-chip"><em>Business</em><strong id="ct-modal-business">—</strong></span>
+      <span class="ct-modal-chip"><em>Estimate</em><strong id="ct-modal-total">$1,500</strong></span>
+      <span class="ct-modal-chip ct-modal-chip--free"><em>Due today</em><strong>$0</strong></span>
+    </div>
+    <button type="button" class="ct-modal-done" data-ct-close>
+      Got it
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+    </button>
+    <p class="ct-modal-note">This message closes automatically in a few seconds.</p>
+    <div class="ct-modal-timer" aria-hidden="true"><i id="ct-modal-bar"></i></div>
+  </div>
+</div>
+
+<script src="script.js" defer></script>
+<script>
+/* ============================================================
+   CONTACT PAGE — 3-step quote form + Netlify submission
+   ============================================================ */
+(function () {
+  'use strict';
+
+  var $  = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var form = document.getElementById('ct-form');
+  if (!form) return;
+
+  /* Netlify AJAX endpoint: POST to any path on the site.
+     "/" is the documented, always-available target. */
+  var NETLIFY_ENDPOINT = '/';
+  var FORM_NAME = 'quote-request';
+
+  /* ---------- Refs ---------- */
+  var panels   = $$('.ct-panel', form);
+  var psteps   = $$('.ct-pstep');
+  var live     = document.getElementById('ct-live');
+  var progress = document.getElementById('ct-progress');
+  var success  = document.getElementById('ct-success');
+
+  var F = {
+    name:     document.getElementById('ct-name'),
+    business: document.getElementById('ct-business'),
+    email:    document.getElementById('ct-email'),
+    phone:    document.getElementById('ct-phone'),
+    trade:    document.getElementById('ct-trade'),
+    otherWrap:document.getElementById('ct-other-wrap'),
+    other:    document.getElementById('ct-other'),
+    website:  document.getElementById('ct-website'),
+    timeline: document.getElementById('ct-timeline'),
+    time:     document.getElementById('ct-time'),
+    notes:    document.getElementById('ct-notes'),
+    rush:     document.getElementById('ct-rush'),
+    copy:     document.getElementById('ct-copy'),
+    logo:     document.getElementById('ct-logo'),
+    care:     document.getElementById('ct-care'),
+    hp:       document.getElementById('ct-hp')
+  };
+
+  var H = {
+    subject: document.getElementById('ct-h-subject'),
+    pages:   document.getElementById('ct-h-pages'),
+    towns:   document.getElementById('ct-h-towns'),
+    pagesTotal: document.getElementById('ct-h-pages-total'),
+    total:   document.getElementById('ct-h-total'),
+    a:       document.getElementById('ct-h-a'),
+    b:       document.getElementById('ct-h-b'),
+    message: document.getElementById('ct-h-message')
+  };
+
+  var estTotal = document.getElementById('ct-est-total');
+  var estPages = document.getElementById('ct-est-pages');
+  var estLines = document.getElementById('ct-est-lines');
+  var estA     = document.getElementById('ct-est-a');
+  var estB     = document.getElementById('ct-est-b');
+  var estCare  = document.getElementById('ct-est-care-row');
+  var inlineTotal = document.getElementById('ct-inline-total');
+  var notesCount  = document.getElementById('ct-notes-count');
+  var pagesOut = document.getElementById('ct-pages-out');
+  var townsOut = document.getElementById('ct-towns-out');
+  var draftPill = document.getElementById('ct-draft-pill');
+  var draftText = document.getElementById('ct-draft-text');
+  var draftClear= document.getElementById('ct-draft-clear');
+
+  var revContact = document.getElementById('ct-rev-contact');
+  var revProject = document.getElementById('ct-rev-project');
+  var revNotes   = document.getElementById('ct-rev-notes');
+  var revEst     = document.getElementById('ct-rev-est');
+
+  var submitBtn  = document.getElementById('ct-submit-btn');
+  var sendLabel  = document.getElementById('ct-send-label');
+  var sendErr    = document.getElementById('ct-send-err');
+  var errRetry   = document.getElementById('ct-err-retry');
+  var errMail    = document.getElementById('ct-err-mail');
+
+  var succTitle    = document.getElementById('ct-succ-title');
+  var succText     = document.getElementById('ct-succ-text');
+  var succEmail    = document.getElementById('ct-succ-email');
+  var succBusiness = document.getElementById('ct-succ-business');
+  var succTotal    = document.getElementById('ct-succ-total');
+  var succFallback = document.getElementById('ct-succ-fallback');
+  var openAgain    = document.getElementById('ct-open-again');
+  var restartBtn   = document.getElementById('ct-restart');
+
+  /* Modal refs */
+  var modal      = document.getElementById('ct-modal');
+  var modalCard  = document.getElementById('ct-modal-card');
+  var modalTitle = document.getElementById('ct-modal-title');
+  var modalText  = document.getElementById('ct-modal-text');
+  var modalBiz   = document.getElementById('ct-modal-business');
+  var modalTotal = document.getElementById('ct-modal-total');
+  var modalBar   = document.getElementById('ct-modal-bar');
+
+  /* ---------- State ---------- */
+  var PRICE = { base:1500, page:150, town:75, rush:300, copy:250, logo:200, care:49 };
+  var MAX   = { pages:12, towns:10 };
+  var counts = { pages:0, towns:0 };
+  var step = 1;
+  var sending = false;
+  var returnToReview = false;
+  var lastBody = '', lastMailto = '';
+  var DKEY = 'geah-contact-draft';
+  var STEP_NAMES = ['Your details', 'Your project', 'Review & send'];
+  var MODAL_MS = 7000;
+
+  var money = function (n) { return '$' + n.toLocaleString('en-US'); };
+  var trim  = function (el) { return el && el.value ? el.value.trim() : ''; };
+
+  /* ---------- Collect ---------- */
+  function radioVal(name) {
+    var el = form.querySelector('input[name="' + name + '"]:checked');
+    return el ? el.value : '';
+  }
+  function collect() {
+    var goals = $$('input[name="ct-goals"]:checked', form).map(function (g) { return g.value; });
+    var trade = trim(F.trade);
+    if (trade === 'other') trade = trim(F.other) || 'Other home service';
+    return {
+      name: trim(F.name), business: trim(F.business),
+      email: trim(F.email), phone: trim(F.phone),
+      trade: trade, website: trim(F.website),
+      project: radioVal('ct-project') || 'New website',
+      goals: goals,
+      timeline: trim(F.timeline) || 'As soon as possible',
+      pref: radioVal('ct-pref') || 'Either',
+      time: trim(F.time) || 'Any time',
+      rush: F.rush.checked, copy: F.copy.checked, logo: F.logo.checked, care: F.care.checked,
+      pages: counts.pages, towns: counts.towns,
+      notes: trim(F.notes)
+    };
+  }
+  function estimate(d) {
+    var total = PRICE.base
+      + d.pages * PRICE.page + d.towns * PRICE.town
+      + (d.rush ? PRICE.rush : 0) + (d.copy ? PRICE.copy : 0) + (d.logo ? PRICE.logo : 0);
+    var a = Math.round(total * 0.65);
+    return { total: total, a: a, b: total - a, pages: 8 + d.pages + d.towns };
+  }
+
+  /* ---------- Estimate render ---------- */
+  function lineItem(name, qty, amt) {
+    var li = document.createElement('li');
+    var left = document.createElement('span');
+    left.className = 'ct-est-line-name';
+    left.textContent = name;
+    if (qty) { var em = document.createElement('em'); em.textContent = qty; left.appendChild(em); }
+    var right = document.createElement('strong');
+    right.textContent = money(amt);
+    li.appendChild(left); li.appendChild(right);
+    return li;
+  }
+  function syncHidden(d, e) {
+    if (H.subject) H.subject.value = 'Quote request · ' + d.business.replace(/[\r\n]+/g, ' ') + ' · ' + money(e.total);
+    if (H.pages) H.pages.value = String(d.pages);
+    if (H.towns) H.towns.value = String(d.towns);
+    if (H.pagesTotal) H.pagesTotal.value = String(e.pages);
+    if (H.total) H.total.value = money(e.total);
+    if (H.a) H.a.value = money(e.a);
+    if (H.b) H.b.value = money(e.b);
+    if (H.message) H.message.value = buildBody(d, e);
+  }
+  function renderEstimate() {
+    var d = collect(), e = estimate(d);
+    if (estTotal) estTotal.textContent = money(e.total);
+    if (inlineTotal) inlineTotal.textContent = money(e.total);
+    if (estPages) estPages.textContent = e.pages + ' pages included';
+    if (estA) estA.textContent = money(e.a);
+    if (estB) estB.textContent = money(e.b);
+    if (estCare) estCare.hidden = !d.care;
+    if (pagesOut) pagesOut.textContent = String(counts.pages);
+    if (townsOut) townsOut.textContent = String(counts.towns);
+
+    $$('.ct-step-btn', form).forEach(function (b) {
+      var k = b.getAttribute('data-kind'), dir = parseInt(b.getAttribute('data-dir'), 10);
+      var next = counts[k] + dir;
+      b.disabled = next < 0 || next > MAX[k];
+    });
+
+    if (estLines) {
+      estLines.innerHTML = '';
+      estLines.appendChild(lineItem('Base build · 8 pages', '', PRICE.base));
+      if (d.pages) estLines.appendChild(lineItem('Extra pages', '× ' + d.pages, d.pages * PRICE.page));
+      if (d.towns) estLines.appendChild(lineItem('Town pages', '× ' + d.towns, d.towns * PRICE.town));
+      if (d.rush) estLines.appendChild(lineItem('Rush delivery', '', PRICE.rush));
+      if (d.copy) estLines.appendChild(lineItem('Copywriting', '', PRICE.copy));
+      if (d.logo) estLines.appendChild(lineItem('Logo refresh', '', PRICE.logo));
+    }
+    syncHidden(d, e);
+    if (step === 3) buildReview(d, e);
+    return { d: d, e: e };
+  }
+
+  /* ---------- Review render (textContent only — safe) ---------- */
+  function revRow(dl, k, v) {
+    var row = document.createElement('div'); row.className = 'ct-rev-row';
+    var dt = document.createElement('dt'); dt.textContent = k;
+    var dd = document.createElement('dd'); dd.textContent = v || '—';
+    row.appendChild(dt); row.appendChild(dd); dl.appendChild(row);
+  }
+  function buildReview(d, e) {
+    if (!revContact) return;
+    revContact.innerHTML = '';
+    revRow(revContact, 'Name', d.name);
+    revRow(revContact, 'Business', d.business);
+    revRow(revContact, 'Email', d.email);
+    revRow(revContact, 'Phone', d.phone);
+    revRow(revContact, 'Trade', d.trade);
+    revRow(revContact, 'Website', d.website || 'None yet');
+
+    revProject.innerHTML = '';
+    revRow(revProject, 'Build type', d.project);
+    revRow(revProject, 'Goals', d.goals.length ? d.goals.join(', ') : 'Not specified');
+    revRow(revProject, 'Start', d.timeline);
+    var extras = [];
+    if (d.pages) extras.push(d.pages + ' extra page' + (d.pages > 1 ? 's' : '') + ' (' + money(d.pages * PRICE.page) + ')');
+    if (d.towns) extras.push(d.towns + ' town page' + (d.towns > 1 ? 's' : '') + ' (' + money(d.towns * PRICE.town) + ')');
+    if (d.rush) extras.push('Rush delivery (' + money(PRICE.rush) + ')');
+    if (d.copy) extras.push('Copywriting (' + money(PRICE.copy) + ')');
+    if (d.logo) extras.push('Logo refresh (' + money(PRICE.logo) + ')');
+    revRow(revProject, 'Add-ons', extras.length ? extras.join(' · ') : 'None — standard build');
+    revRow(revProject, 'Care Plan', d.care ? 'Yes, $49/mo (cancel anytime)' : 'No');
+    revRow(revProject, 'Reach me by', d.pref + (d.pref !== 'Email' ? ' · best time: ' + d.time : ''));
+
+    if (d.notes) { revNotes.hidden = false; revNotes.textContent = d.notes; }
+    else { revNotes.hidden = true; revNotes.textContent = ''; }
+
+    revEst.innerHTML = '';
+    revRow(revEst, 'Total (one-time)', money(e.total));
+    revRow(revEst, 'Pages', String(e.pages));
+    revRow(revEst, 'After preview approval · 65%', money(e.a));
+    revRow(revEst, 'At launch · 35%', money(e.b));
+    revRow(revEst, 'Due today', '$0');
+    if (d.care) revRow(revEst, 'Care Plan', '$49/month, optional');
+  }
+
+  /* ---------- Validation ---------- */
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  function setErr(input, errId, msg) {
+    var p = document.getElementById(errId);
+    var field = input.closest('.ct-field');
+    if (msg) {
+      if (p) { p.textContent = msg; p.hidden = false; }
+      input.setAttribute('aria-invalid', 'true');
+      if (field) field.classList.add('has-err');
+    } else {
+      if (p) { p.hidden = true; p.textContent = ''; }
+      input.removeAttribute('aria-invalid');
+      if (field) field.classList.remove('has-err');
+    }
+  }
+  var validators = {
+    name:     function () { return trim(F.name).length >= 2 ? '' : 'Please tell us your name.'; },
+    business: function () { return trim(F.business).length >= 2 ? '' : 'What\u2019s your business called?'; },
+    email:    function () { var v = trim(F.email); if (!v) return 'We need an email to reply to.'; return EMAIL_RE.test(v) ? '' : 'That email doesn\u2019t look right. Check for typos.'; },
+    phone:    function () { var d = trim(F.phone).replace(/\D/g, ''); if (!d) return 'A phone number lets us call you back.'; return d.length >= 7 && d.length <= 15 ? '' : 'That number looks too short or too long.'; },
+    trade:    function () { return trim(F.trade) ? '' : 'Pick your trade so we scope this right.'; },
+    other:    function () { if (trim(F.trade) !== 'other') return ''; return trim(F.other).length >= 2 ? '' : 'Tell us what you do.'; },
+    website:  function () {
+      var v = trim(F.website); if (!v) return '';
+      var url = /^https?:\/\//i.test(v) ? v : 'https://' + v;
+      try { var u = new URL(url); return u.hostname.indexOf('.') > -1 ? '' : 'That link doesn\u2019t look right.'; }
+      catch (e) { return 'That link doesn\u2019t look right.'; }
+    }
+  };
+  var errIds = { name:'err-name', business:'err-business', email:'err-email', phone:'err-phone', trade:'err-trade', other:'err-other', website:'err-website' };
+
+  function validateField(key, show) {
+    var msg = validators[key]();
+    if (show || !msg) setErr(F[key], errIds[key], msg);
+    return !msg;
+  }
+  function validateStep1(show) {
+    var keys = ['name', 'business', 'email', 'phone', 'trade', 'other', 'website'];
+    var firstBad = null;
+    keys.forEach(function (k) {
+      if (k === 'other' && trim(F.trade) !== 'other') { setErr(F.other, errIds.other, ''); return; }
+      var ok = validateField(k, show);
+      if (!ok && !firstBad) firstBad = F[k];
+    });
+    if (firstBad && show) {
+      firstBad.focus();
+      var field = firstBad.closest('.ct-field');
+      if (field && !reduce) { field.classList.add('ct-shake'); setTimeout(function(){ field.classList.remove('ct-shake'); }, 500); }
+    }
+    return !firstBad;
+  }
+
+  Object.keys(validators).forEach(function (k) {
+    var el = F[k]; if (!el) return;
+    var ev = el.tagName === 'SELECT' ? 'change' : 'input';
+    el.addEventListener(ev, function () {
+      if (el.getAttribute('aria-invalid') === 'true') validateField(k, true);
+    });
+  });
+
+  /* ---------- Step machine ---------- */
+  function announce(msg) { if (live) live.textContent = msg; }
+
+  function goto(n, opts) {
+    opts = opts || {};
+    if (n > 1 && !validateStep1(true)) { n = 1; }
+    step = n;
+    panels.forEach(function (p) {
+      var on = parseInt(p.getAttribute('data-step'), 10) === n;
+      p.hidden = !on;
+      p.classList.toggle('is-active', on);
+    });
+    psteps.forEach(function (b) {
+      var s = parseInt(b.getAttribute('data-goto'), 10);
+      b.classList.toggle('is-current', s === n);
+      b.classList.toggle('is-done', s < n);
+      if (s === n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+    });
+    if (n === 3) { var r = renderEstimate(); buildReview(r.d, r.e); }
+    if (sendErr) sendErr.hidden = true;
+
+    $$('.ct-next .ct-btn-label', form).forEach(function (lbl) {
+      var panel = lbl.closest('.ct-panel');
+      var s = parseInt(panel.getAttribute('data-step'), 10);
+      if (returnToReview) lbl.textContent = 'Save & back to review';
+      else lbl.textContent = s === 1 ? 'Next: your project' : 'Next: review';
+    });
+
+    announce('Step ' + n + ' of 3: ' + STEP_NAMES[n - 1]);
+    if (!opts.silent) {
+      var heading = $('.ct-panel-title', panels[n - 1]);
+      var target = document.getElementById('ct-progress');
+      if (target) target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      if (heading) setTimeout(function () { heading.focus({ preventScroll: true }); }, reduce ? 0 : 350);
+    }
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (step === 1) {
+      if (!validateStep1(true)) return;
+      if (returnToReview) { returnToReview = false; goto(3); } else goto(2);
+    } else if (step === 2) {
+      if (returnToReview) { returnToReview = false; goto(3); } else goto(3);
+    } else {
+      send();
+    }
+  });
+
+  $$('.ct-back', form).forEach(function (b) {
+    b.addEventListener('click', function () { goto(Math.max(1, step - 1)); });
+  });
+  psteps.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var n = parseInt(b.getAttribute('data-goto'), 10);
+      if (n === step) return;
+      if (n > step && !validateStep1(true)) return;
+      returnToReview = false;
+      goto(n);
+    });
+  });
+  $$('.ct-edit', form).forEach(function (b) {
+    b.addEventListener('click', function () {
+      returnToReview = true;
+      goto(parseInt(b.getAttribute('data-edit'), 10));
+    });
+  });
+
+  /* ---------- Inputs ---------- */
+  F.trade.addEventListener('change', function () {
+    var isOther = trim(F.trade) === 'other';
+    F.otherWrap.hidden = !isOther;
+    if (!isOther) setErr(F.other, errIds.other, '');
+    if (isOther) setTimeout(function () { F.other.focus(); }, 60);
+  });
+
+  F.phone.addEventListener('blur', function () {
+    var d = trim(F.phone).replace(/\D/g, '');
+    if (d.length === 10) F.phone.value = '(' + d.slice(0,3) + ') ' + d.slice(3,6) + '-' + d.slice(6);
+    else if (d.length === 11 && d.charAt(0) === '1') F.phone.value = '+1 (' + d.slice(1,4) + ') ' + d.slice(4,7) + '-' + d.slice(7);
+  });
+
+  F.notes.addEventListener('input', function () {
+    if (notesCount) notesCount.textContent = String(F.notes.value.length);
+  });
+
+  $$('.ct-step-btn', form).forEach(function (b) {
+    b.addEventListener('click', function () {
+      var k = b.getAttribute('data-kind'), dir = parseInt(b.getAttribute('data-dir'), 10);
+      var next = counts[k] + dir;
+      if (next < 0 || next > MAX[k]) return;
+      counts[k] = next;
+      changed();
+    });
+  });
+
+  /* ---------- Draft ---------- */
+  var saveTimer = null, pillTimer = null;
+  function showPill(text) {
+    if (!draftPill) return;
+    draftText.textContent = text;
+    draftPill.hidden = false;
+    clearTimeout(pillTimer);
+    pillTimer = setTimeout(function () { draftPill.hidden = true; }, 2200);
+  }
+  function saveDraft() {
+    try {
+      var d = collect();
+      d._tradeRaw = trim(F.trade);
+      d._v = 1;
+      localStorage.setItem(DKEY, JSON.stringify(d));
+      showPill('Draft saved');
+    } catch (e) {}
+  }
+  function queueSave() { clearTimeout(saveTimer); saveTimer = setTimeout(saveDraft, 700); }
+  function loadDraft() {
+    try {
+      var raw = localStorage.getItem(DKEY);
+      if (!raw) return false;
+      var d = JSON.parse(raw);
+      if (!d || d._v !== 1) return false;
+      F.name.value = d.name || ''; F.business.value = d.business || '';
+      F.email.value = d.email || ''; F.phone.value = d.phone || '';
+      F.trade.value = d._tradeRaw || '';
+      F.otherWrap.hidden = F.trade.value !== 'other';
+      F.other.value = (d._tradeRaw === 'other') ? (d.trade === 'Other home service' ? '' : d.trade) : '';
+      F.website.value = d.website || '';
+      if (d.project) { var pr = form.querySelector('input[name="ct-project"][value="' + d.project.replace(/"/g, '\\"') + '"]'); if (pr) pr.checked = true; }
+      $$('input[name="ct-goals"]', form).forEach(function (g) { g.checked = (d.goals || []).indexOf(g.value) > -1; });
+      if (d.timeline) F.timeline.value = d.timeline;
+      if (d.time) F.time.value = d.time;
+      if (d.pref) { var pf = form.querySelector('input[name="ct-pref"][value="' + d.pref + '"]'); if (pf) pf.checked = true; }
+      F.rush.checked = !!d.rush; F.copy.checked = !!d.copy; F.logo.checked = !!d.logo; F.care.checked = !!d.care;
+      counts.pages = Math.min(MAX.pages, Math.max(0, d.pages || 0));
+      counts.towns = Math.min(MAX.towns, Math.max(0, d.towns || 0));
+      F.notes.value = d.notes || '';
+      if (notesCount) notesCount.textContent = String(F.notes.value.length);
+      return true;
+    } catch (e) { return false; }
+  }
+  function clearDraft() { try { localStorage.removeItem(DKEY); } catch (e) {} }
+  if (draftClear) draftClear.addEventListener('click', function () { clearDraft(); showPill('Draft cleared'); });
+
+  function changed() { renderEstimate(); queueSave(); }
+  form.addEventListener('input', changed);
+  form.addEventListener('change', changed);
+
+  /* ---------- Body + mailto (fallback + copy) ---------- */
+  function buildBody(d, e) {
+    var L = [];
+    L.push('QUOTE REQUEST — GEAH Systems');
+    L.push('');
+    L.push('— CONTACT —');
+    L.push('Name: ' + d.name);
+    L.push('Business: ' + d.business);
+    L.push('Email: ' + d.email);
+    L.push('Phone: ' + d.phone);
+    L.push('Trade: ' + d.trade);
+    L.push('Website: ' + (d.website || 'None yet'));
+    L.push('');
+    L.push('— PROJECT —');
+    L.push('Type: ' + d.project);
+    L.push('Goals: ' + (d.goals.length ? d.goals.join(', ') : 'Not specified'));
+    L.push('Start: ' + d.timeline);
+    L.push('Preferred contact: ' + d.pref + (d.pref !== 'Email' ? ' (best time: ' + d.time + ')' : ''));
+    L.push('');
+    L.push('— CONFIGURATION —');
+    L.push('Base build, 8 pages: ' + money(PRICE.base));
+    if (d.pages) L.push('Extra pages × ' + d.pages + ': ' + money(d.pages * PRICE.page));
+    if (d.towns) L.push('Town pages × ' + d.towns + ': ' + money(d.towns * PRICE.town));
+    if (d.rush) L.push('Rush delivery: ' + money(PRICE.rush));
+    if (d.copy) L.push('Copywriting: ' + money(PRICE.copy));
+    if (d.logo) L.push('Logo refresh: ' + money(PRICE.logo));
+    L.push('Care Plan: ' + (d.care ? 'Yes, $49/mo' : 'No'));
+    L.push('');
+    L.push('— ESTIMATE —');
+    L.push('Total (one-time): ' + money(e.total));
+    L.push('Pages: ' + e.pages);
+    L.push('After preview approval (65%): ' + money(e.a));
+    L.push('At launch (35%): ' + money(e.b));
+    L.push('Due today: $0');
+    if (d.notes) { L.push(''); L.push('— NOTES —'); L.push(d.notes); }
+    L.push('');
+    L.push('Sent from the quote form at geahsystems.com/contact.html');
+    return L.join('\n');
+  }
+  function makeMailto(d, e, body) {
+    var subj = 'Quote request · ' + d.business.replace(/[\r\n]+/g, ' ') + ' · ' + money(e.total);
+    return 'mailto:contact@geahsystems.com?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
+  }
+
+  /* ---------- Netlify payload ---------- */
+  function buildPayload(d, e) {
+    var p = new URLSearchParams();
+    p.append('form-name', FORM_NAME);
+    p.append('bot-field', ''); /* honeypot — must stay empty */
+    p.append('subject', 'Quote request · ' + d.business.replace(/[\r\n]+/g, ' ') + ' · ' + money(e.total));
+    p.append('name', d.name);
+    p.append('business', d.business);
+    p.append('email', d.email);
+    p.append('phone', d.phone);
+    p.append('trade', d.trade);
+    p.append('website', d.website || 'None yet');
+    p.append('project-type', d.project);
+    d.goals.forEach(function (g) { p.append('goals', g); });
+    if (!d.goals.length) p.append('goals', 'Not specified');
+    p.append('start-timeline', d.timeline);
+    p.append('preferred-contact', d.pref);
+    p.append('best-time', d.time);
+    p.append('extra-pages', String(d.pages));
+    p.append('town-pages', String(d.towns));
+    p.append('rush-delivery', d.rush ? 'Yes' : 'No');
+    p.append('copywriting', d.copy ? 'Yes' : 'No');
+    p.append('logo-refresh', d.logo ? 'Yes' : 'No');
+    p.append('care-plan', d.care ? 'Yes, $49/mo' : 'No');
+    p.append('pages-total', String(e.pages));
+    p.append('estimate-total', money(e.total));
+    p.append('due-after-preview', money(e.a));
+    p.append('due-at-launch', money(e.b));
+    p.append('notes', d.notes || '—');
+    p.append('message', buildBody(d, e));
+    return p;
+  }
+
+  /* ---------- Copy helper ---------- */
+  function copyText(text, ok, fail) {
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:-1000px;opacity:0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); ok(); } catch (e) { fail(); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok, fallback);
+    } else fallback();
+  }
+  function wireCopy(btn) {
+    if (!btn) return;
+    var span = btn.querySelector('span');
+    var orig = span ? span.textContent : '';
+    var t = null;
+    btn.addEventListener('click', function () {
+      var r = renderEstimate();
+      var text = buildBody(r.d, r.e);
+      copyText(text, function () {
+        btn.classList.add('is-copied');
+        if (span) span.textContent = 'Copied to clipboard';
+        clearTimeout(t);
+        t = setTimeout(function () { btn.classList.remove('is-copied'); if (span) span.textContent = orig; }, 2200);
+      }, function () {
+        if (span) span.textContent = 'Press Ctrl+C to copy';
+        clearTimeout(t);
+        t = setTimeout(function () { if (span) span.textContent = orig; }, 2200);
+      });
+    });
+  }
+  wireCopy(document.getElementById('ct-copy-review'));
+  wireCopy(document.getElementById('ct-copy-again'));
+
+  /* ============================================================
+     THANK-YOU MODAL — auto-closes after 7 seconds
+     Pauses while hovered or focused so nobody gets cut off.
+     ============================================================ */
+  var modalTimer = { id: null, remaining: MODAL_MS, started: 0, open: false };
+  var lastFocus = null;
+
+  function modalStart(ms) {
+    modalTimer.remaining = ms;
+    modalTimer.started = Date.now();
+    clearTimeout(modalTimer.id);
+    modalTimer.id = setTimeout(modalClose, ms);
+    if (modalBar) modalBar.style.animationPlayState = 'running';
+  }
+  function modalPause() {
+    if (!modalTimer.open || !modalTimer.id) return;
+    clearTimeout(modalTimer.id);
+    modalTimer.id = null;
+    modalTimer.remaining -= (Date.now() - modalTimer.started);
+    if (modalTimer.remaining < 400) modalTimer.remaining = 400;
+    if (modalBar) modalBar.style.animationPlayState = 'paused';
+  }
+  function modalResume() {
+    if (!modalTimer.open || modalTimer.id) return;
+    modalStart(modalTimer.remaining);
+  }
+
+  function modalOpen(mode, d, e) {
+    if (!modal) return;
+    lastFocus = document.activeElement;
+    var first = (d.name || 'there').split(' ')[0];
+
+    if (mode === 'email') {
+      modalCard.classList.add('ct-modal-card--email');
+      modalTitle.textContent = 'Almost there, ' + first + '!';
+      modalText.innerHTML = '';
+      modalText.appendChild(document.createTextNode('Your email app opened with the full request addressed to '));
+      var s1 = document.createElement('strong'); s1.textContent = 'contact@geahsystems.com';
+      modalText.appendChild(s1);
+      modalText.appendChild(document.createTextNode('. Press send there and we\u2019ll reply to '));
+      var s2 = document.createElement('strong'); s2.textContent = d.email;
+      modalText.appendChild(s2);
+      modalText.appendChild(document.createTextNode(' within one business day.'));
+    } else {
+      modalCard.classList.remove('ct-modal-card--email');
+      modalTitle.textContent = 'Thanks, ' + first + '!';
+      modalText.innerHTML = '';
+      modalText.appendChild(document.createTextNode('Your quote request landed in our inbox. We\u2019ll reply to '));
+      var s3 = document.createElement('strong'); s3.textContent = d.email;
+      modalText.appendChild(s3);
+      modalText.appendChild(document.createTextNode(' within one business day \u2014 usually the same day.'));
+    }
+
+    if (modalBiz) modalBiz.textContent = d.business || '—';
+    if (modalTotal) modalTotal.textContent = money(e.total);
+
+    /* restart the 7s bar animation */
+    if (modalBar) {
+      modalBar.style.animation = 'none';
+      void modalBar.offsetWidth;
+      modalBar.style.animation = '';
+      modalBar.style.animationPlayState = 'running';
+    }
+
+    modal.hidden = false;
+    modalTimer.open = true;
+    document.documentElement.classList.add('ct-scroll-lock');
+    modalStart(MODAL_MS);
+
+    var x = $('.ct-modal-x', modal);
+    if (x) x.focus({ preventScroll: true });
+    announce(mode === 'email'
+      ? 'Almost done. Your email app opened with the request. This message closes in seven seconds.'
+      : 'Thank you. Your quote request was sent. This message closes in seven seconds.');
+  }
+
+  function modalClose() {
+    if (!modal || !modalTimer.open) return;
+    clearTimeout(modalTimer.id);
+    modalTimer.id = null;
+    modalTimer.open = false;
+    modal.hidden = true;
+    document.documentElement.classList.remove('ct-scroll-lock');
+    var h = document.getElementById('ct-succ-title');
+    if (h) h.focus({ preventScroll: true });
+    else if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+
+  if (modal) {
+    $$('[data-ct-close]', modal).forEach(function (el) {
+      el.addEventListener('click', modalClose);
+    });
+    modalCard.addEventListener('mouseenter', modalPause);
+    modalCard.addEventListener('mouseleave', modalResume);
+    modalCard.addEventListener('focusin', modalPause);
+    modalCard.addEventListener('focusout', function (e) {
+      if (!modalCard.contains(e.relatedTarget)) modalResume();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (!modalTimer.open) return;
+      if (e.key === 'Escape') { e.preventDefault(); modalClose(); return; }
+      if (e.key === 'Tab') {
+        /* simple focus trap */
+        var focusables = $$('button, a[href]', modalCard).filter(function (el) { return !el.hidden; });
+        if (!focusables.length) return;
+        var first = focusables[0], last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+  }
+
+  /* ---------- Sending state ---------- */
+  function setSending(on) {
+    sending = on;
+    if (!submitBtn) return;
+    submitBtn.classList.toggle('is-sending', on);
+    submitBtn.disabled = on;
+    if (sendLabel) sendLabel.textContent = on ? 'Sending\u2026' : 'Send my quote request';
+  }
+
+  function showSendError() {
+    if (sendErr) {
+      if (errMail) errMail.setAttribute('href', lastMailto || 'mailto:contact@geahsystems.com');
+      sendErr.hidden = false;
+      sendErr.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
+    }
+    announce('Could not send automatically. Try again, or send by email instead.');
+  }
+  if (errRetry) errRetry.addEventListener('click', function () {
+    if (sendErr) sendErr.hidden = true;
+    send();
+  });
+
+  /* ---------- Finish (both modes share the success panel) ---------- */
+  function finish(mode, d, e) {
+    clearDraft();
+    setSending(false);
+    if (sendErr) sendErr.hidden = true;
+
+    if (succEmail) succEmail.textContent = d.email;
+    if (succBusiness) succBusiness.textContent = d.business;
+    if (succTotal) succTotal.textContent = money(e.total);
+    if (openAgain) openAgain.setAttribute('href', lastMailto);
+
+    if (mode === 'email') {
+      if (succTitle) succTitle.textContent = 'One last step \u2014 press send';
+      if (succText) {
+        succText.innerHTML = '';
+        succText.appendChild(document.createTextNode('We opened your email app with the full request addressed to '));
+        var b1 = document.createElement('strong'); b1.textContent = 'contact@geahsystems.com';
+        succText.appendChild(b1);
+        succText.appendChild(document.createTextNode('. Press send there and we\u2019ll reply to '));
+        var b2 = document.createElement('strong'); b2.textContent = d.email;
+        succText.appendChild(b2);
+        succText.appendChild(document.createTextNode(' within one business day.'));
+      }
+      if (openAgain) openAgain.hidden = false;
+      if (succFallback) succFallback.textContent = 'Email app didn\u2019t open? Copy the request and send it to contact@geahsystems.com from any email you like.';
+    } else {
+      if (succTitle) succTitle.textContent = 'We\u2019ve got it. Thanks!';
+      if (succText) {
+        succText.innerHTML = '';
+        succText.appendChild(document.createTextNode('Your quote request landed in our inbox. We\u2019ll reply to '));
+        var b3 = document.createElement('strong'); b3.textContent = d.email;
+        succText.appendChild(b3);
+        succText.appendChild(document.createTextNode(' within one business day \u2014 usually the same day.'));
+      }
+      if (openAgain) openAgain.hidden = true;
+      if (succFallback) succFallback.textContent = 'Want a copy for your records? Use the copy button above, or email contact@geahsystems.com any time.';
+    }
+
+    form.hidden = true;
+    if (progress) progress.hidden = true;
+    success.hidden = false;
+    success.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+
+    modalOpen(mode, d, e);
+  }
+
+  /* ---------- Send ---------- */
+  function send() {
+    if (sending) return;
+    if (F.hp && F.hp.value) { return; } /* bot caught in honeypot */
+    if (!validateStep1(true)) { goto(1); return; }
+
+    var d = collect(), e = estimate(d);
+    syncHidden(d, e);
+    lastBody = buildBody(d, e);
+    lastMailto = makeMailto(d, e, lastBody);
+
+    /* Local file preview can't reach Netlify — use the email path instead */
+    if (window.location.protocol === 'file:') {
+      finish('email', d, e);
+      window.location.href = lastMailto;
+      return;
+    }
+
+    setSending(true);
+    if (sendErr) sendErr.hidden = true;
+
+    fetch(NETLIFY_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: buildPayload(d, e).toString()
+    })
+    .then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      finish('netlify', d, e);
+    })
+    .catch(function () {
+      setSending(false);
+      showSendError();
+    });
+  }
+
+  /* ---------- Restart ---------- */
+  if (restartBtn) {
+    restartBtn.addEventListener('click', function () {
+      modalClose();
+      form.reset();
+      counts.pages = 0; counts.towns = 0;
+      returnToReview = false;
+      setSending(false);
+      F.otherWrap.hidden = true;
+      if (notesCount) notesCount.textContent = '0';
+      Object.keys(errIds).forEach(function (k) { setErr(F[k], errIds[k], ''); });
+      clearDraft();
+      success.hidden = true;
+      form.hidden = false;
+      if (progress) progress.hidden = false;
+      renderEstimate();
+      goto(1);
+    });
+  }
+
+  /* ---------- Subnav spy ---------- */
+  (function () {
+    var nav = document.getElementById('ct-subnav');
+    if (!nav || !('IntersectionObserver' in window)) return;
+    var chips = $$('.sv-chip', nav);
+    var blocks = chips.map(function (c) { return document.getElementById(c.getAttribute('data-ct')); }).filter(Boolean);
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        chips.forEach(function (c) { c.classList.toggle('is-current', c.getAttribute('data-ct') === en.target.id); });
+        var cur = nav.querySelector('.sv-chip.is-current');
+        if (cur && window.innerWidth < 1024) cur.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest', inline: 'center' });
+      });
+    }, { rootMargin: '-150px 0px -60% 0px', threshold: 0 });
+    blocks.forEach(function (b) { spy.observe(b); });
+  })();
+
+  /* ---------- Init ---------- */
+  var restored = loadDraft();
+  renderEstimate();
+  goto(1, { silent: true });
+  if (restored) showPill('Draft restored');
+})();
+</script>
+</body>
+</html>
